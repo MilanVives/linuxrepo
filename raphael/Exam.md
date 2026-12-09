@@ -23,7 +23,10 @@ Trial exam
 12. (head -n 1 servers.csv; tail -n +2 servers.csv | sort -t ',' -k4,4nr | head -n 3)
 13. sed 's/Gent/Ghent/g' servers.csv
 14. chmod 750 scripts/backup.sh
+
 r1168128@ubuntu:~/exam$ cat examscript.sh
+
+  GNU nano 7.2                                          examscript.sh
 #!/bin/bash
 
 LOG="$HOME/exam/visitors.log"
@@ -50,7 +53,4 @@ case "$1" in
         echo "Log cleared."
         ;;
     *)
-        echo "Invalid option. Use -s to search or -c to clear."
-        exit 1
-        ;;
-esac
+         
