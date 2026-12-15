@@ -1,18 +1,5 @@
 # 🐧 Fiche Examen Linux — Raphaël
 
-> **Version Markdown (Plan B natif sur GitHub)** — Si GitHub Pages est activé sur le dépôt, ouvre `index.html` via l'URL `github.io/.../raphael/` pour profiter du moteur de recherche instantané et du calculateur `chmod`. Sinon, utilise **Ctrl+F** sur cette page (chaque bloc possède un bouton Copier natif sur GitHub).
-
----
-
-## ⚠️ Règles Critiques (SEB & `exam.txt`)
-
-- **Ne jamais fermer SEB** : fermeture = soumission automatique.
-- **`exam.txt` (via `nano`)** : 1 seule ligne de commande en face de chaque numéro, sans ajouter de lignes. (`Ctrl+O` puis Entrée = sauvegarder, `Ctrl+X` = quitter).
-- **Dossier de travail implicite** : toutes les commandes sont supposées lancées depuis `exam` (`ls *.log` ou `find .` suffit).
-- **Commande la plus courte préférée** : `grep -c` plutôt que `grep | wc -l` ; `sort -u` plutôt que `sort | uniq`.
-- **Survie manuel** : `man find | grep -C 3 modified` (`-C` majuscule = contexte avant/après ; `-c` minuscule = compter).
-- **Script (30 %)** : messages exacts demandés, toujours `$HOME` dans les chemins, `chmod +x script.sh`, ne pas sur-compliquer (`if [ "$#" -gt 1 ]` + `case "$1" in`).
-
 ---
 
 ## A. Globbing, Fichiers, Liens & Archives
