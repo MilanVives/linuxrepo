@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Exam Cheat Sheet — Raphaël</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --card-hover: #243247;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --code-bg: #020617;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .brand span.pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .quick-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tool-btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .tool-btn:hover, .tool-btn.open {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 260px;
+    }
+    #q {
+      width: 100%;
+      padding: 11px 80px 11px 14px;
+      font-size: 15.5px;
+      border-radius: 9px;
+      border: 1px solid #475569;
+      background: var(--surface);
+      color: var(--text);
+    }
+    #q:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 6px;
+      pointer-events: none;
+    }
+    #count {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .chips-row, .cats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .cat-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .cat-btn:hover { border-color: var(--accent); }
+    .cat-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11.5px;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+
+    /* Collapsible utility panels */
+    .panel {
+      display: none;
+      margin: 14px auto 0;
+      max-width: 1240px;
+      padding: 0 18px;
+    }
+    .panel.open { display: block; }
+    .panel-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      font-size: 13px;
+    }
+    .rule-item {
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--warn);
+    }
+    .rule-item strong { color: var(--warn); display: block; margin-bottom: 3px; }
+
+    /* Chmod calculator */
+    .chmod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .chmod-col {
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .chmod-col h3 { margin: 0 0 8px; font-size: 13.5px; color: var(--accent); }
+    .chmod-col label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    .chmod-out {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--code-bg);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+    }
+    .chmod-out code { color: var(--green); }
+
+    /* Main grid */
+    main {
+      max-width: 1240px;
+      margin: 16px auto 60px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.wide { grid-column: 1 / -1; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--accent);
+      line-height: 1.35;
+    }
+    .badge {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .desc {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .cmd-box {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid #1e293b;
+      border-radius: 7px;
+      padding: 10px 68px 10px 12px;
+      overflow-x: auto;
+    }
+    pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.8px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      background: #1e293b;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-btn.copied {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .tip {
+      margin: 0;
+      font-size: 12.2px;
+      color: var(--warn);
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 48px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+    @media (max-width: 520px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <span>🐧 Linux Exam Cheat Sheet</span>
+          <span class="pill">100% Autonome SEB</span>
+        </div>
+        <div class="quick-toggles">
+          <button class="tool-btn" id="btn-rules">⚠ Règles SEB &amp; exam.txt</button>
+          <button class="tool-btn" id="btn-chmod">🔐 Calculateur chmod</button>
+          <button class="tool-btn" id="btn-pipeline">⚡ Méthode 5 étapes</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <input id="q" type="search" placeholder="Tape un besoin FR/EN ou une commande (ex: compter 404, colonne csv, hardlink, chmod, case, awk)..." autofocus>
+          <span class="kbd-hint">/ chercher · Esc vider</span>
+        </div>
+        <span id="count"></span>
+      </div>
+
+      <div class="cats-row" id="cats"></div>
+      <div class="chips-row" id="chips"></div>
+    </div>
+  </header>
+
+  <!-- Panel 1: Rules -->
+  <section class="panel" id="panel-rules">
+    <div class="panel-inner">
+      <div class="rules-grid">
+        <div class="rule-item">
+          <strong>SEB &amp; Compte vide</strong>
+          Ne JAMAIS fermer le navigateur (soumission auto). Nouveau compte vide : pas d'anciens labs.
+        </div>
+        <div class="rule-item">
+          <strong>Format exam.txt (nano)</strong>
+          1 seule ligne de commande en face de chaque numéro. Ne pas ajouter de lignes. Ctrl+O + Entrée = sauver, Ctrl+X = quitter.
+        </div>
+        <div class="rule-item">
+          <strong>Dossier courant = exam</strong>
+          Toutes les commandes sont supposées lancées depuis <code>exam</code> (donc <code>ls *.log</code> ou <code>find .</code> suffit).
+        </div>
+        <div class="rule-item">
+          <strong>Commande la plus courte</strong>
+          Préfère <code>grep -c</code> à <code>grep | wc -l</code>, et <code>sort -u</code> à <code>sort | uniq</code>.
+        </div>
+        <div class="rule-item">
+          <strong>Script (30 % de la note)</strong>
+          Textes d'erreur/confirmation EXACTS. Toujours <code>$HOME</code> dans les chemins. <code>chmod +x</code>. Ne pas sur-compliquer (<code>if [ "$#" -gt 1 ]</code> + <code>case "$1" in</code>).
+        </div>
+        <div class="rule-item">
+          <strong>Survie Manuel (man)</strong>
+          <code>man find | grep -C 3 modified</code> (<code>-C</code> majuscule = contexte, <code>-c</code> minuscule = compter). Dans <code>man</code> : <code>/mot</code>, <code>n</code> suivant, <code>q</code> quitter.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 2: Chmod Calculator -->
+  <section class="panel" id="panel-chmod">
+    <div class="panel-inner">
+      <div class="chmod-grid">
+        <div class="chmod-col">
+          <h3>Owner (u)</h3>
+          <label><input type="checkbox" class="cm" data-role="u" data-val="4" checked> Read (r = 4)</label>
+          <label><input type="checkbox" class="cm" data-role="u" data-val="2" checked> Write (w = 2)</label>
+          <label><input type="checkbox" class="cm" data-role="u" data-val="1" checked> Execute (x = 1)</label>
+        </div>
+        <div class="chmod-col">
+          <h3>Group (g)</h3>
+          <label><input type="checkbox" class="cm" data-role="g" data-val="4" checked> Read (r = 4)</label>
+          <label><input type="checkbox" class="cm" data-role="g" data-val="2"> Write (w = 2)</label>
+          <label><input type="checkbox" class="cm" data-role="g" data-val="1" checked> Execute (x = 1)</label>
+        </div>
+        <div class="chmod-col">
+          <h3>Others (o)</h3>
+          <label><input type="checkbox" class="cm" data-role="o" data-val="4"> Read (r = 4)</label>
+          <label><input type="checkbox" class="cm" data-role="o" data-val="2"> Write (w = 2)</label>
+          <label><input type="checkbox" class="cm" data-role="o" data-val="1"> Execute (x = 1)</label>
+        </div>
+      </div>
+      <div class="chmod-out">
+        <span>Octal : <code id="cm-oct">chmod 750 fichier</code></span>
+        <span>|</span>
+        <span>Symbolique : <code id="cm-sym">chmod u=rwx,g=rx,o= fichier</code></span>
+        <span>|</span>
+        <span>Affichage <code>ls -l</code> : <code id="cm-ls">-rwxr-x---</code></span>
+        <button class="tool-btn" id="cm-copy">Copier octal</button>
+      </div>
+      <p class="tip" style="margin-top:8px;">Rappel dossier : <code>r</code> (4) = lister les noms, <code>x</code> (1) = entrer (<code>cd</code>) / accéder aux fichiers dedans, <code>w</code> (2) = créer/supprimer des fichiers dedans.</p>
+    </div>
+  </section>
+
+  <!-- Panel 3: 5-step pipeline method -->
+  <section class="panel" id="panel-pipeline">
+    <div class="panel-inner">
+      <div class="rules-grid">
+        <div class="rule-item" style="border-left-color: var(--accent);">
+          <strong style="color:var(--accent);">1. Source / Sauter l'en-tête</strong>
+          CSV avec titres : <code>tail -n +2 data.csv</code> (commence à la ligne 2).
+        </div>
+        <div class="rule-item" style="border-left-color: var(--accent);">
+          <strong style="color:var(--accent);">2. Filtrer les LIGNES</strong>
+          <code>grep "motif"</code> (<code>-i</code> casse, <code>-v</code> exclure, <code>-c</code> compter direct).
+        </div>
+        <div class="rule-item" style="border-left-color: var(--accent);">
+          <strong style="color:var(--accent);">3. Isoler les COLONNES</strong>
+          Séparateur fixe : <code>cut -d',' -f3</code> ou <code>-d':'</code>. Espaces multiples : <code>awk '{print $9}'</code>.
+        </div>
+        <div class="rule-item" style="border-left-color: var(--accent);">
+          <strong style="color:var(--accent);">4. Transformer le texte</strong>
+          <code>tr ':' ' '</code>, <code>tr -s ' '</code>, <code>sed 's/ancien/nouveau/g'</code>.
+        </div>
+        <div class="rule-item" style="border-left-color: var(--accent);">
+          <strong style="color:var(--accent);">5. Trier / Compter / Couper</strong>
+          <code>sort -u</code> (unique), <code>sort | uniq -c | sort -nr</code> (top fréquences), <code>head -n 3</code> / <code>tail -n 3</code>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="grid"></main>
+
+  <script>
+    const CARDS = [
+      // ===================== A. GLOBBING, FICHIERS, LIENS & ARCHIVES =====================
+      {
+        cat: "Globbing & Liens",
+        title: "Globbing : * ? [ ] [! ] et fichiers cachés",
+        desc: "Jokers du shell pour filtrer les noms de fichiers.",
+        cmd: `ls *.log          # finit par .log (* = 0, 1 ou plusieurs caractères)
+ls ?a*            # 2e lettre = 'a' (? = exactement 1 caractère)
+ls ?????          # exactement 5 caractères
+ls [a-z]*         # commence par une minuscule
+ls [!0-9]*        # ne commence PAS par un chiffre
+ls -d .*t         # uniquement fichiers cachés finissant par 't'`,
+        tip: "Le -d dans 'ls -d .*t' évite d'afficher le contenu si un dossier caché finit par t.",
+        tags: "globbing joker wildcard star etoile point interrogation cache hidden extension log second letter"
+      },
+      {
+        cat: "Globbing & Liens",
+        title: "Lien symbolique (soft link / raccourci)",
+        desc: "Crée un raccourci nommé current.log qui pointe vers access.log.",
+        cmd: "ln -s access.log current.log",
+        tip: "Ordre : ln -s <CIBLE_EXISTANTE> <NOM_DU_LIEN>. Casse si la cible est renommée ou déplacée.",
+        tags: "ln -s lien symbolique symlink raccourci symbolic link"
+      },
+      {
+        cat: "Globbing & Liens",
+        title: "Lien physique (hard link) qui survit au renommage",
+        desc: "Crée un hard link pointant vers le même inode.",
+        cmd: "ln /bin/testscript.sh myscript.sh",
+        tip: "Sans -s ! Continue de fonctionner même si le fichier source est renommé ou supprimé.",
+        tags: "ln hard link lien physique inode rename renommer survivre myscript"
+      },
+      {
+        cat: "Globbing & Liens",
+        title: "Retrouver un hard link (1 commande ou 2 étapes)",
+        desc: "Trouve tous les fichiers partageant le même inode que /usr/bin/unzip sans erreurs.",
+        cmd: `# En 1 seule commande (idéal pour exam.txt) :
+find / -samefile /usr/bin/unzip 2>/dev/null
+
+# Méthode par numéro d'inode :
+ls -li /usr/bin/unzip
+find / -inum <INODE> 2>/dev/null`,
+        tip: "2>/dev/null masque les erreurs 'Permission denied'.",
+        tags: "hardlink hard link inode find samefile inum unzip retrouver chercher"
+      },
+      {
+        cat: "Globbing & Liens",
+        title: "Archives tar (.tar.gz) : créer, lister, extraire",
+        desc: "Compresser, inspecter ou décompresser une archive gzip.",
+        cmd: `tar -czf logs.tar.gz *.log          # Créer archive gzip (c=create, z=gzip, f=file)
+tar -tvf logs.tar.gz                # Lister le contenu sans extraire
+tar -xvf logs.tar.gz -C /dossier    # Extraire dans un dossier précis`,
+        tip: "f doit toujours être juste avant le nom du fichier archive.",
+        tags: "tar gzip gz archive compresser compress extract extraire lister logs"
+      },
+
+      // ===================== B. FIND, REDIRECTIONS & SYSTÈME =====================
+      {
+        cat: "Find & Système",
+        title: "find : fichiers réguliers, dossiers, nom, date (-mtime)",
+        desc: "Recherche récursive de fichiers par type, nom et date de modification.",
+        cmd: `find . -type f -name "*.sh"         # Fichiers réguliers .sh dans dossier courant
+find . -type d -name "log*"         # Dossiers commençant par log
+find . -type f -mtime -7            # Modifiés il y a MOINS de 7 jours
+find . -type f -mtime +7            # Modifiés il y a PLUS de 7 jours
+find / -name "*.sh" 2>/dev/null     # Depuis la racine sans messages d'erreur`,
+        tip: "Dans le dossier exam, 'find .' suffit. -mtime est en jours (-7 = moins de 7j, +7 = plus de 7j).",
+        tags: "find rechercher chercher fichier regulier type f d mtime days jours modified modifie racine root error"
+      },
+      {
+        cat: "Find & Système",
+        title: "Redirections de flux (>, >>, 2>/dev/null, 2>&1)",
+        desc: "Écraser, ajouter à la fin, masquer les erreurs ou fusionner stdout/stderr.",
+        cmd: `tail -n 3 access.log > last3.txt    # Écrase / crée le fichier (rien à l'écran)
+> fichier.log                       # Vide complètement le fichier
+echo "ligne" >> logging.txt         # Ajoute à la fin sans écraser (append)
+cmd 2>/dev/null                     # Supprime les messages d'erreur (stderr)
+cmd > out.log 2>&1                  # Sortie normale + erreurs dans le même fichier`,
+        tip: "Attention à l'énoncé : 'overwrite' = >, 'without overwriting / append' = >>.",
+        tags: "redirection > >> append ecraser vider clear stderr dev null erreur 2>&1"
+      },
+      {
+        cat: "Find & Système",
+        title: "Opérateurs sur une ligne (; && ||)",
+        desc: "Enchaîner plusieurs commandes conditionnellement sur une seule ligne.",
+        cmd: `cmd1 ; cmd2                                        # Exécute cmd2 dans tous les cas
+mkdir archive && echo "archive ready"              # Exécute cmd2 UNIQUEMENT si cmd1 réussit
+mkdir archive || echo "archive failed"             # Exécute cmd2 UNIQUEMENT si cmd1 échoue
+mkdir archive && echo "ok" || echo "failed"        # Combinaison succès / échec`,
+        tip: "Très fréquent dans exam.txt quand on demande deux actions sur une seule ligne.",
+        tags: "operateur enchainer && || ; et ou reussit succeed fail condition une ligne"
+      },
+      {
+        cat: "Find & Système",
+        title: "Alias, Variables ($USER, $HOME) & Commandes imbriquées",
+        desc: "Créer un alias sans espaces autour du = et afficher des variables/commandes.",
+        cmd: `alias logs='cat access.log'
+echo "User: $USER, Home: $HOME, Host: $(hostname), Date: $(date +%Y-%m-%d)"
+echo "$USER:$(hostname):$(date)" >> logging.txt`,
+        tip: "JAMAIS d'espace autour du = dans un alias ou une variable ! Utilise $(cmd) pour exécuter une commande dans echo. Tape 'env' pour lister les variables d'environnement.",
+        tags: "alias = echo variable user home hostname date logging append env"
+      },
+      {
+        cat: "Find & Système",
+        title: "Utilitaires système récurrents (diff, who, mount, /etc, man)",
+        desc: "Commandes système classiques de l'examen + réflexe manuel.",
+        cmd: `diff -q text1.txt text2.txt         # Affiche uniquement si les fichiers diffèrent
+who                                 # Liste les utilisateurs connectés
+mount | grep config                 # Points de montage contenant 'config'
+ls -la /etc                         # Contenu détaillé + caché des fichiers de config
+man find | grep -C 3 modified       # Chercher une option dans man avec 3 lignes de contexte`,
+        tip: "Piège classique : grep -C 3 (majuscule) = contexte avant/après ; grep -c (minuscule) = compter.",
+        tags: "diff comparer differ who users logged mount config etc nano man manuel help contexte -C"
+      },
+
+      // ===================== C. PIPELINES (NARROW DOWN) =====================
+      {
+        cat: "Pipelines",
+        title: "Compter des occurrences avec grep -c (version courte)",
+        desc: "Compte les lignes contenant un motif directement sans passer par wc -l.",
+        cmd: `grep -c "404" access.log            # Compte les lignes contenant 404
+grep -ic "error" access.log         # Insensible à la casse (-i)
+grep -vc "200" access.log           # Compte les lignes NE contenant PAS 200`,
+        tip: "Le prof préfère grep -c à grep ... | wc -l (commande la plus courte).",
+        tags: "grep compter count nombre lignes occurrences 404 -c -i -v exclure"
+      },
+      {
+        cat: "Pipelines",
+        title: "Ignorer l'en-tête CSV + colonne unique triée (sort -u)",
+        desc: "Saute la ligne de titre, extrait la colonne 3 et affiche les valeurs uniques triées.",
+        cmd: `tail -n +2 servers.csv | cut -d',' -f3 | sort -u`,
+        tip: "sort -u remplace sort | uniq (plus court). tail -n +2 saute la 1re ligne d'en-tête.",
+        tags: "csv header entete tail +2 cut colonne champ unique doublons sort -u alphabetically trier"
+      },
+      {
+        cat: "Pipelines",
+        title: "Top fréquences : compter chaque valeur, plus fréquent d'abord",
+        desc: "Compte combien de fois chaque code HTTP (colonne 2) apparaît dans access.log.",
+        cmd: `cut -d' ' -f2 access.log | sort | uniq -c | sort -nr
+# Si plusieurs espaces entre colonnes, remplace cut par awk :
+awk '{print $2}' access.log | sort | uniq -c | sort -nr`,
+        tip: "TOUJOURS mettre sort AVANT uniq -c ! Ensuite sort -nr trie numériquement (n) en décroissant (r).",
+        tags: "frequence count occur most frequent uniq -c sort -nr status code log top"
+      },
+      {
+        cat: "Pipelines",
+        title: "Trier un CSV sur une colonne numérique (Top N lignes)",
+        desc: "Affiche les lignes complètes des 3 serveurs avec le plus de RAM (colonne 4).",
+        cmd: `tail -n +2 servers.csv | sort -t',' -k4,4nr | head -n 3`,
+        tip: "-t',' = délimiteur virgule ; -k4,4nr = trier sur col 4 uniquement, numérique (n), décroissant (r).",
+        tags: "sort -t -k colonne numeric reverse top 3 head csv ram largest plus grand"
+      },
+      {
+        cat: "Pipelines",
+        title: "awk : colonnes, séparateur, conditions & /etc/passwd",
+        desc: "Indispensable pour séparateurs multiples, /etc/passwd et filtres sur valeurs.",
+        cmd: `awk -F':' '{print $1}' /etc/passwd              # Tous les usernames
+awk -F':' '$3 >= 1000 {print $1, $7}' /etc/passwd  # Condition sur UID (col 3)
+awk '{print $9}' access.log                     # 9e colonne (espaces multiples)
+awk -F',' '$4 > 32 {print $1, $4}' servers.csv  # Filtrer sur une colonne numérique
+awk '{print $NF}' fichier.txt                   # Dernière colonne ($NF)`,
+        tip: "/etc/passwd (séparateur :) -> $1=user, $3=UID, $6=home, $7=shell. /etc/group -> $1=nom du groupe.",
+        tags: "awk colonne champ passwd group users username delimiteur -F condition derniere NF"
+      },
+      {
+        cat: "Pipelines",
+        title: "Transformer le texte avec sed et tr",
+        desc: "Remplacer un mot dans la sortie (sans modifier le fichier) ou remplacer des caractères.",
+        cmd: `sed 's/Gent/Ghent/g' servers.csv    # Remplace Gent par Ghent (affichage seul)
+sed -n '2p' fichier.txt             # Affiche uniquement la ligne 2
+tr ':' ' ' < /etc/passwd            # Remplace : par espace
+tr -s ' '                           # Compresse les espaces multiples en 1 seul
+tr ' ' '\\n'                         # Met un mot par ligne`,
+        tip: "sed sans -i ne modifie PAS le fichier d'origine. Le 'g' remplace toutes les occurrences par ligne.",
+        tags: "sed remplacer replace substitute tr caracteres espaces newline ligne 2p"
+      },
+      {
+        cat: "Pipelines",
+        title: "Compter lignes/mots (wc) et extraire début/fin (head, tail)",
+        desc: "Compter par fichier ou isoler des lignes précises.",
+        cmd: `wc -l ~/*.txt                       # Nombre de lignes pour chaque .txt du home
+head -n 5 fichier.log               # 5 premières lignes
+tail -n 10 customers.txt            # 10 dernières lignes
+head -n 2 liste.txt | tail -n 1     # Uniquement la 2e ligne`,
+        tip: "Pour obtenir uniquement le N-ième élément d'une liste : head -n N | tail -n 1 (ou sed -n 'Np').",
+        tags: "wc -l compter lignes head tail premier dernier second 2e ligne"
+      },
+
+      // ===================== D. PERMISSIONS (CHMOD) =====================
+      {
+        cat: "Permissions",
+        title: "chmod en octal (4=r, 2=w, 1=x) + récursif",
+        desc: "Définir exactement les droits User / Group / Others en chiffres.",
+        cmd: `# 7=rwx  6=rw-  5=r-x  4=r--  0=---
+chmod 750 fichier                   # u=rwx, g=r-x, o=---
+chmod 755 bestanden_o               # Dossier : owner=full, group/others=list+enter
+chmod 740 bestanden_o/*             # Contenu du dossier depuis l'extérieur
+chmod -R 755 dossier                # Récursif sur le dossier ET son contenu`,
+        tip: "Attention à la différence entre 'dossier' (chmod 755 dir) et 'contenu du dossier' (chmod 740 dir/*).",
+        tags: "chmod octal permissions droits rwx 755 750 740 644 recursif -R bestanden_o"
+      },
+      {
+        cat: "Permissions",
+        title: "chmod en symbolique (u, g, o, a avec +, -, =)",
+        desc: "Ajouter, retirer ou fixer des droits avec les lettres.",
+        cmd: `chmod +x monscript.sh               # Rendre exécutable
+chmod a+x ~/script_s.sh             # Tout le monde (all) peut exécuter
+chmod ug+x,o-rwx fichier            # +x pour u et g, retire tout à o
+chmod u=rwx,g=r,o= fichier          # Définit exactement u=rwx, g=r, o=rien`,
+        tip: "u=user (owner), g=group, o=others, a=all.",
+        tags: "chmod symbolique symbolic +x a+x executable script permissions u g o a"
+      },
+
+      // ===================== E. SCRIPTING BASH (30%) =====================
+      {
+        cat: "Scripting Bash",
+        wide: true,
+        title: "⭐ Squelette Universel Examen (Trial Exam : visitors.sh)",
+        desc: "Modèle exact attendu par le prof : $HOME + vérif >1 arg + case \"$1\" in (flux normal, -s, -c, invalide). Ne pas sur-compliquer !",
+        cmd: `#!/bin/bash
+LOG="$HOME/exam/visitors.log"
+
+# 1. Vérifier trop d'arguments (> 1)
+if [ "$#" -gt 1 ]; then
+    echo "Error: too many arguments."
+    exit 1
+fi
+
+# 2. Gérer les 3 flux + option invalide
+case "$1" in
+    "")
+        read -p "Visitor name: " name
+        read -p "Company: " company
+        read -p "Host: " host
+        echo "$name;$company;$host;$(date +%Y-%m-%d)" >> "$LOG"
+        ;;
+    -s)
+        read -p "Host name to search: " host
+        grep "$host" "$LOG"
+        ;;
+    -c)
+        > "$LOG"
+        echo "Log cleared."
+        ;;
+    *)
+        echo "Invalid option."
+        exit 1
+        ;;
+esac`,
+        tip: "ADAPTE : 1) le nom/chemin du fichier avec $HOME, 2) le séparateur (; ou $), 3) les options (-s/-c/-l), 4) les textes EXACTS de l'énoncé ! Puis : chmod +x script.sh && ./script.sh",
+        tags: "script bash template squelette visitors case if $# home read grep clear exit 30% examen"
+      },
+      {
+        cat: "Scripting Bash",
+        title: "Modèle Example Exam : register_customers.sh",
+        desc: "Enregistre client (séparateur $) + date ; -l affiche les 10 derniers ; -s vide le fichier.",
+        cmd: `#!/bin/bash
+FILE="$HOME/customers.txt"
+
+if [ "$#" -gt 1 ]; then
+    echo "Error: too many arguments."
+    exit 1
+fi
+
+case "$1" in
+    "")
+        read -p "Customer name: " name
+        read -p "Phone number: " phone
+        read -p "Email address: " email
+        echo "$name\$$phone\$$email\$$(date)" >> "$FILE"
+        ;;
+    -l)
+        tail -n 10 "$FILE"
+        ;;
+    -s)
+        > "$FILE"
+        echo "Customer list cleared."
+        ;;
+    *)
+        echo "Invalid option."
+        exit 1
+        ;;
+esac`,
+        tip: "Attention au séparateur $ dans des guillemets doubles : il faut l'échapper avec \\$ (ex: \"$name\\$$phone\").",
+        tags: "script bash register_customers customers -l -s tail 10 clear dollar escape"
+      },
+      {
+        cat: "Scripting Bash",
+        title: "Modèle Lab 08 : log_manager.sh",
+        desc: "Ajoute message+nom au log, -c vide/supprime le log, -s affiche les 3 dernières entrées.",
+        cmd: `#!/bin/bash
+LOG="$HOME/lab08/log_manager.log"
+
+if [ "$#" -gt 1 ]; then
+    echo "Error: too many arguments."
+    exit 1
+fi
+
+case "$1" in
+    "")
+        read -p "Enter message: " msg
+        read -p "Enter your name: " name
+        echo "$(date +%Y-%m-%d_%H:%M:%S) - $name: $msg" >> "$LOG"
+        echo "Log entry added"
+        ;;
+    -c|--clear)
+        > "$LOG"
+        echo "Log has been cleared"
+        ;;
+    -s|--show)
+        tail -n 3 "$LOG"
+        ;;
+    *)
+        echo "Only -c or -s are accepted as options."
+        exit 1
+        ;;
+esac`,
+        tip: "Dans case, tu peux combiner plusieurs options avec | (ex: -c|--clear).",
+        tags: "script bash lab08 log_manager -c -s tail 3 clear show"
+      },
+      {
+        cat: "Scripting Bash",
+        title: "Mémo Syntaxe Bash : tests, date, calculs, boucles",
+        desc: "Toutes les briques Bash sans erreur d'espaces.",
+        cmd: `# Variables spéciales : $0 (nom script), $1 $2 (args), $# (nb args), $? (code retour)
+# ESPACES OBLIGATOIRES autour de [ et ] !
+
+# Tests numériques : -eq (==)  -ne (!=)  -lt (<)  -gt (>)  -le (<=)  -ge (>=)
+if [ "$#" -gt 1 ]; then echo "trop"; fi
+
+# Tests texte : =  !=  -z (vide)  -n (non vide)
+if [ "$1" = "-s" ]; then echo "search"; fi
+
+# Tests fichiers : -f (fichier existe)  -d (dossier)  -e (existe)  -r/-w/-x
+if [ ! -f "$LOG" ]; then touch "$LOG"; fi
+
+# Calculs arithmétiques :
+sum=$(( a + b ))
+(( count++ ))
+
+# Formats de date :
+date +%Y-%m-%d           # 2026-12-15 (équivalent : date +%F)
+date +%Y%m%d-%H%M%S      # 20261215-143022 (nom de fichier unique)
+
+# Boucles for :
+for f in *.txt; do echo "$f"; done
+for (( i=1; i<=10; i++ )); do echo "$i"; done`,
+        tip: "Utilise [ ... ] avec un espace après [ et avant ], et n'oublie jamais 'fi' (fin de if) et ';;' puis 'esac' (fin de case).",
+        tags: "bash syntaxe syntax if elif else fi case esac for boucle loop -eq -ne -lt -gt -f -d date format calcul arithmetique"
+      },
+
+      // ===================== F. EXEMPLES D'EXAMENS CORRIGÉS =====================
+      {
+        cat: "Exam Examples",
+        title: "Example Exam Q1–Q5 (users, awk, logging, diff, hardlink)",
+        desc: "Solutions en 1 ligne des questions 1 à 5 de Translated_Example_Exam_Linux.pdf.",
+        cmd: `# 1. 2e utilisateur connecté (ordre alphabétique) :
+who | cut -d' ' -f1 | sort -u | head -n 2 | tail -n 1
+
+# 2. Tous les utilisateurs avec awk (usernames uniquement) :
+awk -F':' '{print $1}' /etc/passwd
+
+# 3. Logger user:hostname:date dans logging.txt sans écraser :
+echo "$USER:$(hostname):$(date)" >> logging.txt
+
+# 4. Vérifier si text1.txt et text2.txt diffèrent (sortie seulement si diff) :
+diff -q text1.txt text2.txt
+
+# 5. Lien vers /bin/testscript.sh nommé myscript.sh qui survit au renommage :
+ln /bin/testscript.sh myscript.sh`,
+        tip: "Q1 peut aussi utiliser sed -n '2p' à la place de head -n 2 | tail -n 1.",
+        tags: "example exam q1 q2 q3 q4 q5 who awk passwd logging diff hardlink myscript"
+      },
+      {
+        cat: "Exam Examples",
+        title: "Example Exam Q6–Q10 (chmod octal/symbolique, /etc, /etc/group)",
+        desc: "Solutions en 1 ligne des questions 6 à 10 de Translated_Example_Exam_Linux.pdf.",
+        cmd: `# 6. Créer bestanden_o + 3 fichiers ; droits octaux sur le dossier (u=full, g/o=lister) :
+mkdir bestanden_o && touch bestanden_o/octfile{1,2,3} && chmod 755 bestanden_o
+
+# 7. Droits du contenu de bestanden_o depuis l'extérieur (u=full, g=read, o=none) :
+chmod 740 bestanden_o/*
+
+# 8. Créer script_s.sh dans $HOME + exécutable pour tous (symbolique) :
+touch ~/script_s.sh && chmod a+x ~/script_s.sh
+
+# 9. Contenu détaillé (+ cachés) du dossier des fichiers de config système :
+ls -la /etc
+
+# 10. Tous les groupes du système (noms uniquement) :
+cut -d':' -f1 /etc/group`,
+        tip: "Pour Q6, si le prof considère 'list only' strictement sans entrer dans le dossier, c'est 744 ; avec accès/ls -l c'est 755.",
+        tags: "example exam q6 q7 q8 q9 q10 bestanden_o octfile chmod script_s etc group"
+      },
+      {
+        cat: "Exam Examples",
+        title: "Example Exam Q11–Q15 (hardlink unzip, mount, find .sh, wc, cachés)",
+        desc: "Solutions en 1 ligne des questions 11 à 15 de Translated_Example_Exam_Linux.pdf.",
+        cmd: `# 11. Trouver le hardlink de /usr/bin/unzip dans le FS sans erreurs :
+find / -samefile /usr/bin/unzip 2>/dev/null
+
+# 12. Points de montage contenant 'config' :
+mount | grep config
+
+# 13. Trouver tous les .sh depuis / sans afficher d'erreurs :
+find / -name "*.sh" 2>/dev/null
+
+# 14. Compter les lignes de chaque .txt dans le répertoire personnel :
+wc -l ~/*.txt
+
+# 15. Afficher uniquement les fichiers cachés du dossier courant finissant par 't' :
+ls -d .*t`,
+        tip: "Q11 fonctionne aussi avec : find / -inum $(stat -c %i /usr/bin/unzip) 2>/dev/null.",
+        tags: "example exam q11 q12 q13 q14 q15 unzip hardlink mount config find sh wc txt hidden cache"
+      },
+      {
+        cat: "Exam Examples",
+        title: "Trial Exam (Audio) : toutes les commandes corrigées en classe",
+        desc: "Les commandes exactes validées par le prof pendant la correction du Trial Exam.",
+        cmd: `ls *.log                                                # Tous les .log
+ls ?a*                                                  # 2e lettre = a
+find . -type f -mtime -7                                # Fichiers réguliers modifiés < 7j
+echo "User: $USER, Home: $HOME"                         # Variables user & home
+grep -c 404 access.log                                  # Nb de lignes 404 (court !)
+tail -n 3 access.log > last3.txt                        # 3 dernières lignes -> fichier
+alias logs='cat access.log'                             # Alias sans espaces autour de =
+mkdir archive && echo "archive ready"                   # Si mkdir réussit -> message
+tar -czf logs.tar.gz *.log                              # Archive gzip des .log
+ln -s access.log current.log                            # Lien symbolique
+tail -n +2 servers.csv | cut -d',' -f3 | sort -u        # Villes uniques triées
+cut -d' ' -f2 access.log | sort | uniq -c | sort -nr    # Fréquence codes HTTP
+tail -n +2 servers.csv | sort -t',' -k4,4nr | head -n 3 # Top 3 serveurs par RAM
+sed 's/Gent/Ghent/g' servers.csv                        # Remplacer Gent -> Ghent`,
+        tip: "En cas de doute pendant l'examen, teste étape par étape dans le terminal avant de copier dans exam.txt.",
+        tags: "trial exam audio correction access.log servers.csv gent ghent ram 404 archive logs.tar.gz"
+      }
+    ];
+
+    const QUICK_CHIPS = [
+      "compter", "colonne", "doublons", "csv", "awk", "sed",
+      "find", "hardlink", "tar", "chmod", "date", "script", "passwd", "exam"
+    ];
+
+    const grid = document.getElementById("grid");
+    const q = document.getElementById("q");
+    const catsEl = document.getElementById("cats");
+    const chipsEl = document.getElementById("chips");
+    const countEl = document.getElementById("count");
+
+    const categories = ["Tout", ...new Set(CARDS.map(c => c.cat))];
+    let activeCat = "Tout";
+
+    function norm(s) {
+      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function escapeHtml(s) {
+      return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        const old = btn.textContent;
+        btn.textContent = "Copié ✓";
+        btn.classList.add("copied");
+        setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1200);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function renderCats() {
+      catsEl.innerHTML = categories.map(c =>
+        `<button class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+      ).join("");
+      catsEl.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          activeCat = btn.dataset.cat;
+          renderCats();
+          render();
+        };
+      });
+    }
+
+    function renderChips() {
+      chipsEl.innerHTML = QUICK_CHIPS.map(w =>
+        `<button class="chip" data-word="${w}">#${w}</button>`
+      ).join("");
+      chipsEl.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          q.value = btn.dataset.word;
+          activeCat = "Tout";
+          renderCats();
+          render();
+          q.focus();
+        };
+      });
+    }
+
+    function render() {
+      const terms = norm(q.value).trim().split(/\s+/).filter(Boolean);
+      const filtered = CARDS.filter(c => {
+        if (activeCat !== "Tout" && c.cat !== activeCat) return false;
+        if (!terms.length) return true;
+        const hay = norm(`${c.cat} ${c.title} ${c.desc} ${c.cmd} ${c.tip || ""} ${c.tags}`);
+        return terms.every(t => hay.includes(t));
+      });
+
+      countEl.textContent = `${filtered.length} / ${CARDS.length} fiches`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">Aucun résultat pour « ${escapeHtml(q.value)} ». Essaie un mot plus court (ex: <code>awk</code>, <code>csv</code>, <code>find</code>) ou clique sur <strong>Tout</strong>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((c, i) => `
+        <article class="card ${c.wide ? "wide" : ""}">
+          <div class="card-head">
+            <h2>${escapeHtml(c.title)}</h2>
+            <span class="badge">${escapeHtml(c.cat)}</span>
+          </div>
+          <p class="desc">${escapeHtml(c.desc)}</p>
+          <div class="cmd-box">
+            <pre>${escapeHtml(c.cmd)}</pre>
+            <button class="copy-btn" data-idx="${i}">Copier</button>
+          </div>
+          ${c.tip ? `<p class="tip">⚠ ${escapeHtml(c.tip)}</p>` : ""}
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".copy-btn").forEach((btn, i) => {
+        btn.onclick = () => copyText(filtered[i].cmd, btn);
+      });
+    }
+
+    // Panel toggles
+    const panels = [
+      ["btn-rules", "panel-rules"],
+      ["btn-chmod", "panel-chmod"],
+      ["btn-pipeline", "panel-pipeline"]
+    ];
+    panels.forEach(([bId, pId]) => {
+      const b = document.getElementById(bId);
+      const p = document.getElementById(pId);
+      b.onclick = () => {
+        const isOpen = p.classList.contains("open");
+        panels.forEach(([ob, op]) => {
+          document.getElementById(ob).classList.remove("open");
+          document.getElementById(op).classList.remove("open");
+        });
+        if (!isOpen) {
+          b.classList.add("open");
+          p.classList.add("open");
+        }
+      };
+    });
+
+    // Chmod calculator
+    function updateChmod() {
+      const vals = { u: 0, g: 0, o: 0 };
+      document.querySelectorAll(".cm:checked").forEach(cb => {
+        vals[cb.dataset.role] += Number(cb.dataset.val);
+      });
+      const toSym = n => `${n & 4 ? "r" : ""}${n & 2 ? "w" : ""}${n & 1 ? "x" : ""}`;
+      const toLs = n => `${n & 4 ? "r" : "-"}${n & 2 ? "w" : "-"}${n & 1 ? "x" : "-"}`;
+      const oct = `${vals.u}${vals.g}${vals.o}`;
+      document.getElementById("cm-oct").textContent = `chmod ${oct} fichier`;
+      document.getElementById("cm-sym").textContent = `chmod u=${toSym(vals.u)},g=${toSym(vals.g)},o=${toSym(vals.o)} fichier`;
+      document.getElementById("cm-ls").textContent = `-${toLs(vals.u)}${toLs(vals.g)}${toLs(vals.o)}`;
+    }
+    document.querySelectorAll(".cm").forEach(cb => cb.onchange = updateChmod);
+    document.getElementById("cm-copy").onclick = function() {
+      copyText(document.getElementById("cm-oct").textContent, this);
+    };
+    updateChmod();
+
+    // Keyboard shortcuts
+    q.addEventListener("input", render);
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && document.activeElement !== q) {
+        e.preventDefault();
+        q.focus();
+        q.select();
+      } else if (e.key === "Escape") {
+        q.value = "";
+        activeCat = "Tout";
+        renderCats();
+        render();
+      }
+    });
+
+    renderCats();
+    renderChips();
+    render();
+  </script>
+</body>
+</html>
