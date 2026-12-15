@@ -1,19 +1,4 @@
 # 🐧 Fiche Examen Linux — Raphaël (Complète)
-
-> **Version interactive GitHub Pages :** ouvre `https://milanvives.github.io/linuxrepo/raphael/` pour l'assistant par intention, la banque de 45+ questions potentielles, l'assembleur de pipelines, le générateur de script Bash et le calculateur `chmod` (avec bits spéciaux).  
-> Ce `README.md` sert de **Plan B complet** consultable directement sur GitHub avec `Ctrl+F`.
-
----
-
-## ⚠️ Règles Critiques (SEB & `exam.txt`)
-
-- **Ne jamais fermer SEB** : fermeture = soumission automatique.
-- **`exam.txt` (via `nano`)** : 1 seule ligne de commande en face de chaque numéro, sans ajouter de lignes (`Ctrl+O` + Entrée = sauvegarder, `Ctrl+X` = quitter).
-- **Dossier courant implicite** : toutes les commandes sont supposées lancées depuis `exam` (`ls *.log` ou `find .` suffit).
-- **Commande la plus courte préférée** : `grep -c` plutôt que `grep | wc -l` ; `sort -u` plutôt que `sort | uniq`.
-- **Survie manuel** : `man find | grep -C 3 modified` (`-C` majuscule = contexte avant/après ; `-c` minuscule = compter).
-- **Script (30 %)** : textes EXACTS demandés, toujours `$HOME` dans les chemins, `chmod +x script.sh`, rester simple (`if [ "$#" -gt 1 ]` + `case "$1" in`).
-
 ---
 
 ## A. Globbing, Fichiers, Liens & Archives
