@@ -1,0 +1,41 @@
+Globbing (4 pts) : List all files in ~/exam whose name ends in .log.
+→ ls *.log
+
+find (4 pts) : Find all regular files in ~/exam (including its subdirectories) that were modified less than 7 days ago.
+→ find ~/exam -type f -mtime -7
+
+Variables (4 pts) : Print exactly this line, using variables for the user name and the home directory : Logged in as <your user name>, home is <your home directory>
+→ echo "Logged in as $USER, home is $HOME"
+
+grep (5 pts) : Count how many lines of access.log contain 404.
+→ grep -c 404 access.log
+
+Redirection (5 pts) : Save the last 3 lines of access.log in a new file last3.txt (nothing on the screen).
+→ tail -n 3 access.log > last3.txt
+
+Alias (5 pts) : Create an alias logs that shows the content of access.log.
+→ alias logs='cat ~/exam/access.log'
+
+Operators (5 pts) : Create the directory archive and, ONLY if that succeeded, print archive ready.
+→ mkdir archive && echo "archive ready"
+
+tar (5 pts) : Create a gzip-compressed archive logs.tar.gz that contains all .log files of ~/exam.
+→ tar -czf logs.tar.gz *.log
+
+Links (5 pts) : Create a symbolic link current.log that points to access.log.
+→ ln -s access.log current.log
+
+cut + sort (6 pts) : servers.csv has the fields name,role,city,ram. Show every city only once, sorted alphabetically.
+→ cut -d, -f3 servers.csv | sort -u
+
+Pipeline (6 pts) : The status code is field 9 of access.log (fields separated by spaces). Count how often each status code occurs, the most frequent first.
+→ cut -d' ' -f9 access.log | sort | uniq -c | sort -nr
+
+sort + head (6 pts) : Show the complete lines of the 3 servers with the most RAM (field 4 of servers.csv), the largest first.
+→ sort -t, -k4 -nr servers.csv | head -n 3
+
+sed (4 pts) : Show servers.csv with every Gent replaced by Ghent (the file itself stays unchanged).
+→ sed 's/Gent/Ghent/g' servers.csv
+
+chmod (6 pts) : Set the permissions of scripts/backup.sh to: owner read, write and execute; group read and execute; others nothing.
+→ chmod 750 scripts/backup.sh
