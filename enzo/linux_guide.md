@@ -1,6 +1,5 @@
 # Guide pratique Linux — commandes et Bash
 
-
 ## Sommaire
 
 - [Repères rapides](#repères-rapides)
@@ -34,18 +33,24 @@
 - [7. Comptes, groupes et connexion](#7-comptes-groupes-et-connexion)
 - [8. Processus, système, réseau, journaux et paquets](#8-processus-système-réseau-journaux-et-paquets)
 - [9. Scripts Bash : entrées, fonctions, tests et erreurs](#9-scripts-bash-entrées-fonctions-tests-et-erreurs)
+- [Compléments de couverture pratique du cours](#compléments-de-couverture-pratique-du-cours)
 - [10. Théorie du cours sans procédure pratique](#10-théorie-du-cours-sans-procédure-pratique)
 - [Fiche de révision par objectif](#fiche-de-révision-par-objectif)
 - [Checklist de couverture du cours](#checklist-de-couverture-du-cours)
 
 ## Repères rapides
 
-| Objectif | Commande |
+| Objectif (aller directement) | Commande / section |
 |---|---|
-| Savoir qui/où | `whoami` · `id` · `pwd` |
-| Aide | `man COMMANDE` · `COMMANDE --help` · `type COMMANDE` |
-| Vérifier une commande | `command -v COMMANDE` · `which COMMANDE` |
-| Retour maison / précédent | `cd` · `cd -` |
+| Compter lignes, mots, fichiers ou occurrences | [Comptages](#sort-uniq-wc-et-comm) · [Modèle de comptage](#compter-lignes-mots-fichiers-et-occurrences) |
+| Trier, classer ou trouver les plus fréquents | [sort/uniq](#sort-uniq-wc-et-comm) · [Une ligne](#énoncé-commande-une-ligne) |
+| Archiver, compresser, inspecter, extraire | [Archives](#archives-compression-et-dd) · [Options avancées](#4-globbing-dd-et-archivage-avancé) |
+| Chercher un fichier / motif dans son contenu | [find](#find-et-locate) · [grep](#grep) |
+| Extraire/transformer des colonnes et texte | [cut/tr](#cut-et-tr) · [sed/awk](#sed-et-awk) |
+| Régler droits, propriétaire et umask | [Permissions](#permissions-chmod-chown-et-umask) |
+| Écrire / déboguer un script Bash | [Modèles](#scripts-bash-modèles-complets) · [Tests avancés](#9-scripts-bash-entrées-fonctions-tests-et-erreurs) |
+| Administrer comptes et groupes | [Comptes/sudo](#utilisateurs-groupes-et-sudo) |
+| Se repérer / aide | [Navigation](#navigation) · [Fichiers et aide](#fichiers-et-aide) |
 
 ```bash
 # Afficher l'utilisateur, groupes et dossier courant
@@ -180,7 +185,8 @@ command -v bash >/dev/null && echo "bash présent"
 | Résumé/fichiers | `-c` compte lignes · `-l` fichiers positifs · `-L` fichiers négatifs |
 | Filtrer | `-v` inverse · `-r` récursif · `-w` mot entier · `-F` littéral |
 | Plusieurs/contextes | `-e motif` · `-A n` après · `-B n` avant · `-C n` autour |
-| Regex | `^début` · `fin$` · `[0-9]` · `grep -E 'a|b'` · `grep -o` correspondances |
+| Regex | `^début` · `fin$` · `[0-9]` · `grep -E 'a|b'` · `egrep 'a|b'` (synonyme historique) · `grep -o` correspondances |
+| Littéral / couleurs | `fgrep 'a.b' fichier` (synonyme historique de `grep -F`) · `grep --color=auto motif fichier` (colorer les correspondances; alias possible) |
 
 ```bash
 # Chercher les erreurs sans tenir compte de la casse, numéro de ligne
@@ -350,7 +356,7 @@ pwd; date; whoami
 
 | Objectif | Commande |
 |---|---|
-| tar | `tar -cf a.tar chemin` · `-czf` gzip · `-cjf` bzip2 · `-cJf` xz · `-tf` lister · `-xf` extraire · `-C dir` · `-v` · `--exclude=PATTERN` |
+| tar | `tar -cf a.tar chemin` · `-czf` gzip · `-cjf` bzip2 · `-cJf` xz · `-tf` lister · `tar -x` extraire · `tar -xf a.tar` · `tar -xzf a.tar.gz` · `-C dir` (destination) · `-v` · `--exclude=PATTERN` |
 | gzip/bzip2 | `gzip fichier` · `gunzip fichier.gz` · `gzip -k` garde source · `bzip2` · `bunzip2` · `zcat` · `bzcat` |
 | zip | `zip -r a.zip dir/` · `zip -9` · `unzip -l` · `unzip -d dir` · `unzip -t` |
 | Fractionner | `split -b 1G archive.tar.gz partie-` |
@@ -363,7 +369,9 @@ tar -czf "projet-$DATE.tar.gz" projet/
 # Inspecter une archive avant extraction
  tar -tzf projet.tar.gz | head
 # Extraire vers un dossier choisi
-mkdir -p restauration && tar -xzf projet.tar.gz -C restauration/
+mkdir -p restauration && tar -xf projet.tar -C restauration/
+# Pour une archive gzip, ajouter z; -C choisit le dossier de destination
+tar -xzf projet.tar.gz -C restauration/
 # Créer un fichier de 1 Mio de zéros
  dd if=/dev/zero of=test.bin bs=1M count=1 status=progress
 ```
@@ -411,6 +419,8 @@ chmod u+x script.sh
 chmod 600 secret.txt && chmod 700 prive/
 # Changer propriétaire et groupe récursivement (droits admin requis)
 sudo chown -R alice:projet partage/
+# Reprendre le groupe du fichier de référence
+chgrp --reference=reference.txt cible.txt
 # Droits en lecture seule pour tout le monde
 chmod 444 archive.tar.gz
 ```
@@ -423,13 +433,15 @@ chmod 444 archive.tar.gz
 |---|---|
 | Identité/groupes | `whoami` · `id` · `groups user` · `getent passwd user` · `getent group groupe` |
 | Sessions | `who` · `w` · `last` |
-| Comptes | `adduser user` · `useradd -m -s /bin/bash user` · `passwd user` |
-| Modifier | `usermod -l nouveau ancien` · `-c` · `-g groupe` · `-aG groupes` · `-d home` · `-s shell` · `-L` · `-U` · `-e date` |
-| Supprimer | `userdel user` · `userdel -r user` |
+| Comptes | `adduser user` · `useradd -m -s /bin/bash user` · `useradd -m -c "Nom complet" user` · `passwd user` |
+| Modifier | `usermod -l nouveau ancien` · `usermod -c "Nom complet" user` · `-g groupe` · `-aG groupes` · `-d home` · `-s shell` · `-L` · `-U` · `-e date` |
+| Supprimer | `userdel user` · `userdel -r user` · Debian: `deluser --remove-home user` |
 | Groupes | `groupadd groupe` · `groupmod -n nouveau ancien` · `groupmod -g GID groupe` · `gpasswd -a/-d user groupe` · `groupdel groupe` |
 | Informations | `cat /etc/passwd` · `sudo cat /etc/shadow` · `cat /etc/group` |
 | Autres | `chsh -s /bin/bash` · `chfn` · `chage -l user` · `chage -M 90 -m 7 -W 7 user` · `chage -d 0 user` · `passwd -S user` · `su - user` · `newgrp groupe` |
 | Privilèges | `sudo commande` · `sudo -u user cmd` · `sudo -i` · `sudo -l` · `sudo -l -U user` (droits d’un autre compte) · `sudo -v` · `visudo` · `visudo -c` |
+| Créer avec commentaire GECOS | `sudo useradd -m -c "Nom complet" nom` |
+| Commentaire GECOS / supprimer (Debian) | `sudo usermod -c "Nom complet" nom` · `sudo deluser --remove-home nom` |
 
 ```bash
 # Créer un utilisateur avec domicile et shell bash (admin)
@@ -451,7 +463,7 @@ sudo visudo
 | Lister/filtrer | `ps aux` · `ps aux | grep motif` · `top` · `htop` |
 | Signaux | `kill PID` · `kill -TERM PID` · `kill -9 PID` · `pkill motif` |
 | Tâches shell | `commande &` · `jobs` · `fg %N` · `bg %N` |
-| Ressources | `free -h` · `df -h` · `df -i` · `du -sh dossier` · `du -sh */` |
+| Ressources | `free -h` · `free -m` (MiB) · `df -h` · `df -i` · `du -sh dossier` · `du -sh */` |
 | Infos système | `uptime` · `uname -a` · `date` · `cal` · `sleep 2` · `time commande` |
 | Services (hors cours) | `systemctl status service` · `start` · `stop` · `restart` |
 | Réseau (hors cours) | `ip addr` · `netstat -tuln` |
@@ -471,13 +483,13 @@ ps aux | sort -k4,4nr | head -n 6
 
 | Objectif | Commande |
 |---|---|
-| Date | `date` · `date '+%Y-%m-%d %H:%M:%S'` · `date -u` · `date -d @TIMESTAMP` |
-| Calendrier/attente | `cal` · `cal 12 2026` · `cal -y` · `sleep 5` · `time commande` |
+| Date | `date` · `date '+%Y-%m-%d %H:%M:%S'` · `date -u` · `date -d @TIMESTAMP` · `date -d yesterday` · `date -d 'next monday'` · `date -d DATE +%s` |
+| Calendrier/attente | `cal` · `cal 1 2024` · `cal 2024` · `cal -3` · `cal -h` (selon système) · `sleep 5`/`1m`/`1h`/`1d` · `time commande` · `/usr/bin/time -v commande` |
 | Information fichier | `stat` · `file` · `basename chemin` |
 | Périphériques/inodes | `df -h` · `df -i` · `tune2fs -l périphérique` |
 | Création image | `dd if=/dev/zero of=fichier bs=1M count=1` · `sync` |
 | Réseau et téléchargement | `ip addr` · `wget URL` · `curl -O URL` |
-| Paquets Debian (hors cours) | `sudo apt update` · `sudo apt install paquet` · `apt search mot` |
+| Paquets Debian (hors cours) | `sudo apt update` · `sudo apt upgrade` · `sudo apt install paquet` · `apt search mot` |
 
 ```bash
 # Générer une date utilisable dans un nom de sauvegarde
@@ -496,10 +508,10 @@ file archive.tar.gz && stat archive.tar.gz && du -h archive.tar.gz
 | Historique de connexions | `last` · `lastb` · `lastlog` · `who` · `w` |
 | Résoudre réseau | `hostname` · `hostname -I` · `ip addr` · `ifconfig` · `ss -tuln` · `netstat -tuln` · `ping -c 4 hôte` |
 | Services et logs | `systemctl status|start|stop|restart service` · `journalctl -u service -n 50` · `logrotate -f fichier-config` |
-| Comptes/sécurité | `passwd -S user` · `passwd -l/-u user` · `chage -l user` · `lastb` · `pam_tally2 --user user` |
+| Comptes/sécurité | `passwd -S user` · `passwd -l/-u user` · `chage -l user` · `lastb` · `pam_tally2 --user user` · `sudo pam_tally2 --user user --reset` (déverrouiller; si disponible) |
 | ACL | `getfacl fichier` · `setfacl -m u:user:rw fichier` |
 | Attributs | `lsattr fichier` · `chattr +i fichier` · `chattr -i fichier` · `attr -l fichier` · `attr -s nom -V valeur fichier` |
-| Comparer/vérifier | `diff fichier1 fichier2` · `diff -r dir1 dir2` · `md5sum fichier` · `file fichier` |
+| Comparer/vérifier | `diff fichier1 fichier2` · `diff -r dir1 dir2` · `md5sum fichier` · `sha256sum fichier` · `file fichier` |
 | Système/attente | `uname -a` · `hostname` · `timeout 5 commande` · `sleep 2` · `wait` · `seq 1 5` · `yes | head -n 3` · `readlink chemin` |
 | FIFO / arborescence | `mkfifo canal` · `tree -L 2 dossier` |
 | Paquets selon distribution | `apt search paquet` · `sudo apt install paquet` · `sudo dnf install paquet` · `sudo yum install paquet` · `sudo apt install pv` |
@@ -510,8 +522,10 @@ file archive.tar.gz && stat archive.tar.gz && du -h archive.tar.gz
 ```bash
 # Comparer deux fichiers ou dossiers récursivement
 diff -r version1/ version2/
-# Vérifier un checksum et afficher les connexions réseau à l'écoute
-md5sum archive.tar.gz && ss -tuln
+# Calculer / vérifier des sommes de contrôle
+md5sum archive.tar.gz; sha256sum archive.tar.gz
+# Afficher les connexions réseau à l'écoute
+ss -tuln
 # Créer un FIFO; les deux côtés doivent être ouverts en parallèle
 mkfifo canal
 ```
@@ -522,7 +536,7 @@ mkfifo canal
 
 Les modèles suivants sont autonomes, adaptables et syntaxiquement vérifiés avec `bash -n`. Remplacer les chemins d'exemple avant usage.
 
-### Arguments, usage, `$0`, `$1`, `$#`, `$@`, `$?`, codes retour
+### Arguments, usage, `$0`, `$1`, `$#`, `$@`, `$*`, `$?`, `$$`, codes retour
 ```bash
 #!/bin/bash
 # Afficher les arguments et vérifier leur nombre
@@ -831,6 +845,15 @@ mkdir -p extraction && tar -xzf sauvegarde.tar.gz -C extraction
 # Exemple sûr : fichier de test, jamais un périphérique supposé
 ```
 
+```bash
+# Autres opérandes dd documentés; sur un fichier de test seulement
+ dd if=source.img of=copie.img bs=512 count=10 skip=2 conv=noerror
+# Conserver le fichier original avec gzip/bzip2; comparer ZIP avec un niveau choisi
+ gzip -k fichier; bzip2 -k fichier; zip -9 -r archive.zip dossier/
+# Test rapide avec progression (pv doit être installé)
+ tar -cf - dossier/ | pv | gzip > archive.tar.gz
+```
+
 ⚠️ Piège : `dd of=/dev/sdX` écrase un périphérique ; ne pas exécuter une commande destructive sans identifier explicitement la cible. Tar : `-z` gzip, `-j` bzip2, `-J` xz.
 
 ## 5 Filtres texte et expressions régulières options
@@ -1012,6 +1035,61 @@ shift "$((OPTIND - 1))"
 
 ⚠️ Piège : préférer `"$@"` et `read -r`; `[ ]` nécessite des espaces; `[[ ]]` est une syntaxe Bash non POSIX. `local` s'emploie dans une fonction.
 
+## Compléments de couverture pratique du cours
+
+Cette annexe rassemble les syntaxes réellement montrées dans les exemples détaillés et les labs du cours qui ne tenaient pas dans les tableaux précédents. Les noms et valeurs d'exemple sont à adapter; les commandes d'administration sont à tester uniquement sur une machine d'exercice.
+
+### Commandes, variantes et options complémentaires
+
+| Objectif | Commande / options vues dans le cours |
+|---|---|
+| Affichage et édition de fichiers | `cat -s` (réduire les lignes vides répétées) · `echo -n` (sans saut de ligne) · `printf` · `clear` · `nano` · `strings -n N` |
+| Copie et liste | `cp -p` (préserver attributs) · `cp -l` (lien physique) · `cp -r` · `cp -i` · `cp -v` · `ls -CF` · `ls -n` · `ls -Z` · `ls -li` · `ls -ld` |
+| Alias et découverte | `alias` (liste) · `unalias nom` · `unalias -a` · `type -a nom` · `command -v nom` · `which nom` · `whereis nom` · `\ls` (contourner un alias) |
+| Dates et attente | `date -u` · `date -d @EPOCH` · `date -d 'yesterday'` · `date -d 'next monday'` · `date -d DATE +%s` · `cal -3` · `sleep 2` · `time commande` · `/usr/bin/time -v commande` |
+| Utilisateurs/groupes (options du cours) | `useradd -m -u UID -g GROUPE` · `-G GROUPES` · `-r` · `-e DATE` · `-c GECOS` · `usermod -l` · `-c` · `-g` · `-aG` · `-G` (remplace) · `-d HOME -m` · `-s` · `-L` · `-U` · `userdel -r` · `userdel -r -f` |
+| Mots de passe et groupes | `passwd -e` · `-l` · `-u` · `-S` · `chage -M JOURS -m JOURS -W JOURS` · `chage -d 0` · `groupadd -g GID` · `groupadd -r` · `groupmod -g` · `gpasswd -a/-d` · `gpasswd -A` · `newgrp` |
+| Privilèges | `sudo -s` (shell, environnement différent de `sudo -i`) · `sudo -l -U USER` · `sudo -u USER commande` · `sudo !!` (réexécuter la dernière commande avec sudo, vérifier avant) · `visudo -c` |
+| Archives et compression | `tar -cvf` · `-czf` · `-cjf` · `-cJf` · `-tf` · `-tzf` · `-xvf` · `-xzf` · `-C DIR` · `--exclude=GLOB` · `zip -r` · `zip -9` · `unzip -l/-t/-d` · `gzip -k` · `gunzip -k` · `bzip2 -k` · `bunzip2` · `zcat/zgrep/zless` · `bzcat/bzgrep/bzless` |
+| Fractionner et synchroniser | `split -b TAILLE archive prefixe` · `cat prefixe* > archive` · `sync` après opérations d'écriture (notamment images) |
+| `dd` — opérandes montrés | `if=SOURCE` · `of=CIBLE` · `bs=TAILLE` · `count=N` · `skip=N` · `conv=noerror` · `iflag=direct` · `oflag=direct` · `status=progress`; sources d'exemple `/dev/zero`, `/dev/urandom`; cible `/dev/null` pour test de lecture seulement |
+| Stockage, liens, recherche | `df -h/-i` · `du -sh` · `mount` · `tune2fs -l PÉRIPHÉRIQUE` · `stat -c %i fichier` · `readlink chemin` · `find ... -maxdepth N` · `find ... -perm MODE` · `find ... -exec commande {} \;` ou `{}` `+` |
+| Textes et filtres | `grep -e motif1 -e motif2` · `grep -E/-F/-i/-n/-o/-v/-w/-r/-l/-L/-c/-A/-B/-C` · `cut -c LISTE` · `tr -d/-s/-c` · `sort -t DELIM -k N -n/-r/-u/-h/-i` · `uniq -c/-d/-u/-i/-f N` · `comm -12/-23/-13` · `sed -i/-i.bak/-n/-e` |
+| Réseau, services et journaux du cours | `hostname` · `ip addr` · `ping -c N hôte` · `ss -tuln` · `ifconfig`/`netstat -tuln` si installés · `systemctl status/start/stop/restart` · `journalctl -u SERVICE -n N` · `crontab -e/-l` |
+| Outils divers réellement montrés | `seq DÉBUT FIN` · `yes | head -n N` · `mkfifo NOM` · `diff -r A B` · `md5sum FICHIER` · `xargs` · `pv` (si installé) · `mail` · `mysql -u USER -p BASE` (client SQL, si installé) |
+
+⚠️ Le cours contient aussi des exemples non portables (`pam_tally2`, `tune2fs`, `ifconfig`, certains formats GNU `date`) ou propres à une distribution. Vérifier la page man locale et ne jamais utiliser `dd` vers un disque réel dans un exercice.
+
+### Bash : syntaxes et expansions à connaître
+
+| Besoin | Forme |
+|---|---|
+| Paramètres de script | `$0` nom du script · `$1…$9` positions · `$#` nombre · `"$@"` arguments distincts · `"$*"` chaîne · `shift` · `OPTARG` / `OPTIND` avec `getopts` |
+| Statuts/processus | `$?` dernier statut · `$$` PID du shell · `$!` PID du dernier job de fond · `${PIPESTATUS[@]}` statuts de chaque commande du pipeline · `$LINENO` ligne courante · `$EUID` UID effectif · `$0`…`$9` positions |
+| Expansion de paramètres | `${v:-defaut}` valeur de repli · `${v:=defaut}` affecte le défaut · `${#v}` longueur · `${v:debut:longueur}` sous-chaîne · `${v##*:}` suffixe après le dernier `:` · `${v%%:*}` préfixe avant le premier `:` |
+| Tableaux Bash | `a=(un deux)` · `${a[@]}` éléments séparés · `${a[*]}` expansion groupée · `${#a[@]}` nombre d'éléments · `for x in "${a[@]}"; do ...; done` |
+| Statuts logiques | `true` (succès, code 0) · `false` (échec, code 1) · `:` (commande vide, succès) |
+| Tests | `[ -e chemin ]` existe · `-f` fichier régulier · `-d` dossier · `-L` lien · `-r/-w/-x` accès · `-s` non vide · `-z/-n` chaîne vide/non vide · `=`, `!=` chaînes · `-eq/-ne/-gt/-ge/-lt/-le` nombres · `-nt/-ot/-ef` dates/identité de fichiers |
+| Comparaisons Bash | `[[ $x == motif ]]` · `[[ $x =~ regex ]]` · `[[ A && B ]]` · `[[ A || B ]]` · `! commande` · `[ A ] && [ B ]` |
+| Structures | `if/then/elif/else/fi` · `for/in/do/done` · `while` · `until` · `case/in/;;/esac` · fonctions `nom() { ...; }` · `local` · `return` · `exit` · `break` · `continue` |
+| Entrées et options | `read -r` (ne traite pas les antislashs) · `read -p invite` · `read -s` (secret) · `getopts ':hf:' opt` · `shift $((OPTIND-1))` |
+| Expressions et contrôle | `$(commande)` substitution · `$((calcul))` arithmétique · `{a,b}` et `{1..N}` accolades · `* ? [abc] [!0-9]` glob · `shopt -s extglob/globstar` · `cmd1; cmd2` · `&&` · `||` · `&` · `|` |
+| Redirections | `<` stdin · `>` écrase stdout · `>>` ajoute · `2>`/`2>>` stderr · `2>&1` · `&>` Bash · `<<'FIN'` heredoc littéral · `<<FIN` interpolé · `<<< "$v"` here-string · `>(commande)` / `<(commande)` substitution de processus · `\` continuation de ligne |
+| Options de robustesse | `set -o pipefail` · `set -e` · `set -u` · `set -Eeuo pipefail` · `trap ... ERR` · `IFS= read -r ligne` |
+
+### Fichiers et chemins récurrents dans les exercices
+
+| Chemin | Usage / prudence |
+|---|---|
+| `/`, `/home/USER`, `~`, `/root` | racine, domicile standard, expansion du home, home root |
+| `/bin`, `/usr/bin`, `/usr/local/bin`, `/usr/sbin`, `/usr/local/sbin` | exécutables selon distribution; `PATH` détermine la recherche |
+| `/etc/passwd`, `/etc/group`, `/etc/shadow`, `/etc/sudoers`, `/etc/sudoers.d/` | comptes/groupes et sudo; shadow/sudoers protégés, éditer sudoers via `visudo` |
+| `/etc/profile`, `/etc/bash.bashrc`, `~/.bashrc`, `~/.bash_profile`, `~/.profile`, `~/.bash_history`, `/etc/shells` | configuration, historique et shells autorisés |
+| `/etc/os-release`, `/etc/hostname`, `/etc/hosts`, `/etc/ssh/sshd_config`, `/etc/pam.d/` | identification système et configuration réseau/authentification |
+| `/dev/null`, `/dev/zero`, `/dev/urandom`, `/dev/pts/0`, `/dev/sdX` | poubelle, zéros, aléatoire, terminal pseudo-TTY, périphérique (ne jamais supposer le nom d'un disque) |
+| `/proc/$$/fd`, `/proc/loadavg`, `/proc/stat` | descripteurs du shell, charge et statistiques noyau (pseudo-fichiers) |
+| `/tmp`, `/var/tmp`, `/var/log/`, `/var/mail/`, `/var/spool/cron/`, `/var/www/`, `/usr/share/` | temporaires, logs, courrier, cron, contenu web, données partagées; chemins de logs varient selon distribution |
+
 ## 10. Théorie du cours sans procédure pratique
 
 - Système d'exploitation vs noyau; historique Unix, GNU/GPL, MINIX, naissance de Linux; familles de distributions et usages : repères de contexte du cours, sans commande d'examen à intégrer.
@@ -1061,34 +1139,37 @@ Chaque ligne renvoie à un contenu effectivement présent dans la section indiqu
 | `;`, `&&`, `||`, `&`, `$?`, `jobs`, `fg`, `bg`, `wait`, `$!` | [Citations](#2-citations-expansions-et-opérateurs) |
 | glob `* ? [] [!]`, accolades/plages, extglob, globstar | [Globbing](#globbing-et-expansion), [Globbing avancé](#4-globbing-dd-et-archivage-avancé) |
 | `dd` options `if/of/bs/count/status`, `/dev/zero`, `/dev/urandom`, `sync` | [Archives/dd](#4-globbing-dd-et-archivage-avancé) |
-| tar `c/x/t/f/v/z/j/J/C`, exclusions, split, gzip/bzip2, zip/unzip | [Archives](#4-globbing-dd-et-archivage-avancé) |
+| tar `c/x/t/f/v/z/j/J/C`, extractions `-x`, `-xf`, `-xzf`, exclusions, split, gzip/bzip2, zip/unzip | [Archives](#4-globbing-dd-et-archivage-avancé) |
 | liens physiques/symboliques, limites, inode, `stat`, `df -i` | [Liens](#liens-et-inodes), [Permissions/find](#6-permissions-et-recherche-find-formes-avancées) |
 | `cat`, `tac`, `head`, `tail -f`, `less`, `strings`, `tee` | [Journaux et lecture](#head-tail-cat-tee-et-journaux) |
-| `grep` `-i -n -c -l -L -v -r -E -F -w -q -A/-B/-C` | [grep/options](#5-filtres-texte-et-expressions-régulières-options) — intégré |
+| `grep` `-i -n -c -l -L -v -r -E -F -w -q -A/-B/-C --color`, `egrep`, `fgrep` | [grep/options](#5-filtres-texte-et-expressions-régulières-options) — intégré |
+| `free -m`, `sha256sum`, `pam_tally2 --reset` | [Processus](#8-processus-système-réseau-journaux-et-paquets), [Autres outils](#administration-comptes-et-commandes-complémentaires) — options et disponibilité signalées |
+| Extraction `tar -x`, `-xf`, `-xzf`, `-C` | [Archives](#archives-compression-et-dd), [Archivage avancé](#4-globbing-dd-et-archivage-avancé) |
 | regex `^ $ . [] [:class:] * + ? |`, expressions étendues | [grep/options](#5-filtres-texte-et-expressions-régulières-options) |
 | `cut -c/-d/-f` et plages, `tr` traduction/suppression/squeeze | [Filtres/options](#5-filtres-texte-et-expressions-régulières-options) — intégré |
 | `wc -l/-w/-c/-m`, `sort -r/-n/-k/-t/-u/-f/-h`, `uniq -c/-d/-u/-i/-f` | [Filtres/options](#5-filtres-texte-et-expressions-régulières-options) — intégré |
 | `comm -12/-23/-13`, séd avec `s`, `g`, `d`, `p`, `-n`, `-i` | [Filtres/options](#5-filtres-texte-et-expressions-régulières-options) |
 | awk `-F`, `$1`, `NR`, conditions, `END` et pipelines | [Filtres/options](#5-filtres-texte-et-expressions-régulières-options) |
-| scripts, shebang, commentaires, chmod, exécution/PATH | [Scripts](#scripts-bash-modèles-complets), [Fichiers](#fichiers-et-aide) |
+| scripts, shebang Bash/sh/env, commentaires multilignes, chmod, exécution/PATH | [Scripts](#scripts-bash-modèles-complets), [Fichiers](#fichiers-et-aide) — modèles synthétiques |
 | variables, arithmétique `$(( ))`, substitution `$( )`, guillemets | [Scripts](#9-scripts-bash-entrées-fonctions-tests-et-erreurs) |
 | paramètres `$0`, `$1`, `$@`, `$*`, `$#`, `$?`, `$$`, `$!`, `shift` | [Scripts](#9-scripts-bash-entrées-fonctions-tests-et-erreurs) |
 | `read`, saisie silencieuse, fonctions, `local`, `return`, `exit` | [Scripts](#9-scripts-bash-entrées-fonctions-tests-et-erreurs) |
-| `[ ]`, `[[ ]]`, tests fichiers/chaînes/nombres, `if/elif/else` | [Scripts](#9-scripts-bash-entrées-fonctions-tests-et-erreurs) |
+| `[ ]`, `[[ ]]`, tests fichiers/chaînes/nombres, `if/elif/else`, AND/OR avec `[ A ] && [ B ]` / `[ A ] || [ B ]` | [Scripts](#9-scripts-bash-entrées-fonctions-tests-et-erreurs) |
 | `for`, `while`, `until`, `break`, `continue`, `case`, `getopts`, `OPTIND`, `OPTARG` | [Scripts](#9-scripts-bash-entrées-fonctions-tests-et-erreurs) |
 | `set -e/-u/-o pipefail`, trap, stderr, statuts | [Scripts](#scripts-bash-modèles-complets), [Redirections](#3-redirections-et-flux-avancés) |
-| `/etc/passwd`, `/etc/shadow`, `/etc/group`, UID/GID, GECOS | [Comptes](#7-comptes-groupes-et-connexion) |
-| `useradd`, `adduser`, `usermod -aG`, `userdel -r`, `passwd`, `chage -l/-M/-m/-W/-d` | [Comptes](#7-comptes-groupes-et-connexion) — intégré |
+| `/etc/passwd`, `/etc/shadow`, `/etc/group`, `/etc/sudoers`, fichiers PAM, `/etc/shells`, UID/GID, GECOS | [Comptes](#7-comptes-groupes-et-connexion) — fichiers, commandes et précautions |
+| `useradd -c`, `usermod -c`, `useradd`, `adduser`, `usermod -aG`, `userdel -r`, `deluser --remove-home`, `passwd`, `chage` | [Comptes](#7-comptes-groupes-et-connexion) — intégré |
 | `groupadd`, `groupmod`, `groupdel`, `gpasswd`, `newgrp` | [Comptes](#7-comptes-groupes-et-connexion) |
 | `sudo`, `su -`, `sudo -i/-u/-l/-l -U/-v`, `visudo` | [Comptes](#7-comptes-groupes-et-connexion) — intégré |
-| bits rwx, `chmod` symbolique/octal, `chown`, `chgrp`, SUID/SGID/sticky | [Permissions](#6-permissions-et-recherche-find-formes-avancées), [Permissions de base](#permissions-chmod-chown-et-umask) |
+| bits rwx, `chmod` symbolique/octal, `chown`, `chgrp --reference`, SUID/SGID/sticky | [Permissions](#6-permissions-et-recherche-find-formes-avancées), [Permissions de base](#permissions-chmod-chown-et-umask) |
 | umask, valeurs 022/002/077, héritage SGID | [Permissions](#6-permissions-et-recherche-find-formes-avancées) |
 | find noms/types/tailles/temps/droits, `-user`/`-uid`, `-group`/`-gid`, `-nouser`/`-nogroup`, `-exec`, `-ok`, opérateurs | [find/options](#6-permissions-et-recherche-find-formes-avancées) — intégré |
-| `locate`, `updatedb`, date, cal, sleep, time | [Autres outils](#autres-outils-du-cours) |
+| `locate`, `updatedb`, `date` (formats, UTC, timestamp), `cal`, `sleep`, `time` | [Autres outils](#autres-outils-du-cours) — commandes et options principales |
 | processus, mémoire, disque, uptime, kernel/OS, services | [Processus](#8-processus-système-réseau-journaux-et-paquets) |
 | réseau: `ip`, `ss`, `ping`, `hostname`, `ifconfig`, `netstat` | [Processus/réseau](#8-processus-système-réseau-journaux-et-paquets) |
 | journaux, last/login, cron, paquets et surveillance | [Processus/journaux](#8-processus-système-réseau-journaux-et-paquets) |
 | Labs : navigation, filtrage, archive, comptes, permissions, audit, dashboard | [Sections pratiques ci-dessus](#sommaire); commandes illustrées dans les sections correspondantes |
+| Variantes de commandes, options, syntaxes Bash détaillées et fichiers spéciaux du cours | [Compléments de couverture pratique](#compléments-de-couverture-pratique-du-cours) et sections pratiques correspondantes |
 | Corrigés répétitifs de quiz et théorie historique détaillée | [Omis délibérément](#10-théorie-du-cours-sans-procédure-pratique) |
 
 **Hors cours signalés** : ACL/attributs étendus, `systemctl`/`journalctl` (dans le contexte du support c'est utilisé au chapitre 11), réseau additionnel et commandes paquets. Ces ajouts sont identifiés dans leurs tableaux et ne sont pas comptés comme notions manquantes du cours.
