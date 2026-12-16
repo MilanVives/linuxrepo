@@ -1,0 +1,7099 @@
+INTRO TO LINUX - GROUPED COMMANDS AND SCRIPTS
+
+=== adduser ===
+sudo adduser newuser
+
+=== advanced_script.sh ===
+./advanced_script.sh -d
+
+=== alias ===
+alias ll='ls -la'
+alias la='ls -la'
+alias grep='grep --color=auto'
+alias name='command'
+alias l='ls -CF'
+alias h='history'
+alias c='clear'
+alias ls='ls --color=auto'
+alias df='df -h'
+alias du='du -h'
+alias psg='ps aux | grep'
+alias ports='netstat -tuln'
+alias myip='curl ifconfig.me'
+alias
+alias ll
+alias update='sudo apt update && sudo apt upgrade'
+alias install='sudo apt install'
+alias update='sudo apt update'
+alias upgrade='sudo apt upgrade'
+alias search='apt search'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias home='cd ~'
+alias docs='cd ~/Documents'
+alias cp='cp -i'
+alias mv='mv -i'
+alias rm='rm -i'
+alias mkdir='mkdir -pv'
+alias top='htop'
+alias ps='ps aux'
+alias mount='mount | column -t'
+alias free='free -h'
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git log'
+alias | grep -E '^(ll|h)='
+alias broken='echo "Hello $USER"'
+alias problem='echo 'Hello $USER''
+alias fixed='echo '\''Hello $USER'\'''
+alias date_long="echo Today is $(date)"
+alias date_live='echo Today is $(date)'
+alias ll='ls -lh'
+alias lsize='ls -lhS'
+
+=== analyze_files.sh ===
+./analyze_files.sh
+
+=== apropos ===
+apropos file
+apropos "list directory"
+apropos keyword
+
+=== apt ===
+sudo apt update
+alias update='sudo apt update && sudo apt upgrade'
+sudo apt update && sudo apt install nginx && sudo systemctl start nginx
+sudo apt install libpam-pwquality
+sudo apt install plocate
+sudo apt install ncal
+sudo apt upgrade
+sudo apt install package
+sudo apt remove package
+sudo apt autoremove
+sudo apt search keyword
+sudo apt update && sudo apt upgrade -y
+apt update
+apt install -y nginx
+apt update && apt upgrade -y
+apt install -y fail2ban ufw
+
+=== ask.sh ===
+./ask.sh
+
+=== at ===
+df -h | grep -E '[0-9]+%' | awk '{gsub(/%/, "", $5); if($5 > 90) print $1 " is critically full at " $5 "%"}'
+
+=== awk ===
+grep -v "^Name" employees.csv | awk -F, '{print $2}' | sort | uniq -c | sort -nr
+grep -v "^Name" employees.csv | cut -d, -f3 | \
+awk '{sum+=$1; count++} END {printf "%.2f\n", sum/count}'
+grep -v "^Name" employees.csv | awk -F, '$4 >= 5 {print $1, $4}'
+awk '{for(i=1;i<=NF;i++) if($i ~ /@/) print $i}' mixed_data.txt | tr -d '()'
+awk '{match($0, /ID: ([0-9]+)/, arr); if(arr[1]) print arr[1]}' mixed_data.txt | sort -n
+ps aux | \
+grep -v "^USER" | \
+awk '{print $4, $11}' | \
+sort -nr | \
+head -10
+ps aux | awk 'NR>1 {mem+=$4; count++} END {printf "Average memory usage: %.2f%%\n", mem/count}'
+ps aux | awk 'NR>1 {users[$1]++} END {for(user in users) printf "%s: %d processes\n", user, users[user]}'
+who | awk '{print $1}' | sort | uniq | wc -l
+df -h | awk 'NR>1 && $5+0 > 80 {print "WARNING: " $1 " is " $5 " full"}'
+df -h | grep -E '[0-9]+%' | awk '{gsub(/%/, "", $5); if($5 > 90) print $1 " is critically full at " $5 "%"}'
+awk '{print $1}' access.log | sort | uniq -c | sort -nr
+awk '$9 >= 400 {print $0}' access.log
+awk '{print $6}' access.log | tr -d '"' | sort | uniq -c
+echo "a,b,c" | awk '{print $2}'
+echo "a,b,c" | awk -F, '{print $2}'
+awk -F: '$3 >= 1000 && $3 < 2000 {print $1}' /etc/group
+awk -F: '$3 == 0 {print $1}' /etc/passwd
+awk -F: '$3 == 0 {print $1 ": " $0}' /etc/passwd
+sudo awk -F: '$2 == "" {print $1}' /etc/shadow
+sudo awk -F: '$2 == "*" || $2 == "!" {print $1}' /etc/shadow
+awk -F: '{shells[$7]++} END {for(shell in shells) printf "%s: %d users\n", shell, shells[shell]}' /etc/passwd
+awk -F: '$3 < 1000 {print $1}' /etc/passwd | wc -l
+awk -F: '$3 >= 1000 {print $1}' /etc/passwd | wc -l
+awk -F: '{if(system("test -d " $6) != 0) print $1 ": " $6}' /etc/passwd
+for user in $(awk -F: '$3 >= 1000 {print $1}' /etc/passwd); do
+mount | grep $(df . | tail -1 | awk '{print $1}')
+awk -F: '$3 >= 1000 {print $1}' /etc/passwd
+top -bn1 | grep "Cpu(s)" | awk '{print $2}' | sed 's/%us,//'
+free -h | grep '^Mem:' | awk '{printf "Used: %s/%s (%.1f%%)\n", $3, $2, ($3/$2)*100}'
+df -h / | tail -1 | awk '{printf "Used: %s/%s (%s)\n", $3, $2, $5}'
+ip addr show | grep "inet " | awk '{print $2}' | head -3
+free | awk 'NR==2{printf "%.2f%%\n", $3*100/$2 }' | grep -E '(9[0-9]|100)' && log "WARNING: High memory usage"
+awk '{print $1}' file.txt
+awk -F',' '{print $3}' data.csv
+awk -F',' '{print NR, $2}' data.csv
+awk -F',' '{print "Col 3: (" NR ") " $3 "!"}' data.csv
+awk -F',' '{print "Column 3: (" NR ") " $3 "!"}' data.csv
+awk -F':' '{print $1 " -> " $7}' /etc/passwd
+
+=== backup-folder.sh ===
+./backup-folder.sh Documents
+
+=== bash ===
+bash -c 'echo "Temp: $MY_TEMP, Exported: $MY_EXPORTED"'
+bash hello-world.sh
+bash -x ./backup-folder.sh Documents
+sudo bash -c 'echo "charlie ALL=(ALL) NOPASSWD: /usr/bin/systemctl status *" >> /etc/sudoers.d/charlie'
+sudo bash -c 'echo "%developers ALL=(ALL) /usr/bin/apt update, /usr/bin/apt upgrade" >> /etc/sudoers.d/developers'
+sudo bash -c 'echo "alice ALL=(ALL) NOPASSWD: /bin/systemctl restart nginx" >> /etc/sudoers.d/alice-nginx'
+sudo -u "$username" bash << EOF
+
+=== bg ===
+bg %1
+
+=== bunzip2 ===
+bunzip2 file.txt.bz2
+
+=== bzip2 ===
+bzip2 file.txt
+bzip2 -k file.txt
+
+=== cal ===
+cal
+cal 1 2024
+cal 2024
+cal -3
+
+=== cat ===
+cat filename.txt
+cat hello.sh
+cat
+cat < input.txt
+cat greeting.txt
+cat found.txt
+cat errors.txt
+cat file.txt | \
+grep "pattern" | \
+sort | \
+uniq -c | \
+sort -nr
+cat original.txt
+cat softlink.txt
+cat hardlink.txt
+cat /etc/passwd | grep bash | cut -d: -f1 | sort
+cat file.txt
+cat file1.txt file2.txt file3.txt
+cat file1.txt file2.txt > combined.txt
+cat -n file.txt
+cat -A file.txt
+cat -s file.txt
+cat > newfile.txt
+cat /etc/passwd | tee users_backup.txt | head -5
+cat document.txt |
+cat > sample.log << EOF
+cat > employees.csv << EOF
+cat > mixed_data.txt << EOF
+cat /etc/passwd | wc -l
+cat sample.log
+cat employees.csv
+cat mixed_data.txt
+cat > access.log << EOF
+cat > config.ini << EOF
+cat > greeting.sh << 'EOF'
+cat > interactive.sh << 'EOF'
+cat > count_files.sh << 'EOF'
+cat > file_checker.sh << 'EOF'
+cat > system_monitor.sh << 'EOF'
+cat > system_info.sh << 'EOF'
+cat > analyze_files.sh << 'EOF'
+cat > loop_examples.sh << 'EOF'
+cat > advanced_script.sh << 'EOF'
+cat /etc/passwd
+sudo cat /etc/shadow
+cat /etc/group
+cat /etc/shells
+sudo cat /etc/shadow | grep alice
+sudo cat /etc/sudoers.d/charlie
+cat > create_users.sh << 'EOF'
+cat > cleanup_users.sh << 'EOF'
+cat > password_policy.sh << 'EOF'
+cat private/secret.txt
+cat public/readme.txt
+sudo -u testuser cat private/secret.txt 2>&1 || echo "Expected: Permission denied for private file"
+sudo -u testuser cat public/readme.txt 2>&1 && echo "Success: Public file accessible"
+find . -name "*.log" -exec echo "=== {} ===" \; -exec cat {} \;
+cat > security_report.txt << EOF
+cat security_report.txt
+cat /proc/meminfo
+cat /etc/os-release
+cat > /var/www/html/index.html << 'EOF'
+cat > /usr/local/bin/system-monitor.sh << 'EOF'
+cat > /usr/local/bin/daily-backup.sh << 'EOF'
+cat /etc/os-release | head -5
+cat "$REPORT_FILE"
+cat /tmp/world_writable_files.txt >> "$LOG_FILE"
+cat > system_dashboard.sh << 'EOF'
+cat > system_maintenance.sh << 'EOF'
+cat > system_maintenance_test.sh << 'EOF'
+cat > user_environment_setup.sh << 'EOF'
+cat > test_environment_setup.sh << 'EOF'
+cat > integration_test.sh << 'EOF'
+cat > cleanup_labs.sh << 'EOF'
+cat /etc/passwd | sort
+cat filenames.txt | xargs touch
+cat filenames.txt | xargs -n 1 touch ~/
+cat filenames.txt | xargs -I{} touch ~/{}
+cat newfiles.txt | xargs -I{} touch ~/{}
+cat dirs_to_remove.txt | xargs rmdir
+
+=== cd ===
+cd ~
+cd $HOME
+cd /home/username
+cd
+cd /
+cd /path/to/directory
+cd ..
+cd -
+cd /usr/bin
+cd linux_practice
+cd ~/linux_practice
+cd ../sibling_directory
+cd ../../..
+cd ../../../other_branch/subdirectory
+cd $(printf '../%.0s' {1..N})
+cd /ho<TAB>
+cd ~/mybin
+cd /tmp
+cd "My Documents"
+cd /tmp; ls; pwd
+mkdir test; cd test; touch file.txt
+cd /tmp && ls
+cd /nonexistent || echo "Directory not found"
+cd /tmp && mkdir test && cd test && touch file.txt || echo "Something failed"
+cd /var/log &&
+cd /tmp && pwd || echo "Could not change directory"
+cd /tmp && \
+mkdir lab5 && \
+cd lab5 && \
+touch file1.txt file2.txt && \
+ls -la || \
+echo "Something went wrong"
+cd test/deep/directory
+cd /tmp && \
+mkdir lab5_existing && \
+cd nonexistent_dir && \
+touch file.txt || \
+echo "Chain failed as expected"
+cd ~ && rm -rf /tmp/lab5 /tmp/lab5_existing
+cd /tmp && pwd && cd ~ && pwd
+mkdir globbing_test && cd globbing_test
+mkdir archive_test && cd archive_test
+mkdir links_test && cd links_test
+mkdir dd_test && cd dd_test
+cd ../test_link
+cd - && cd links_test
+mkdir temp_test && cd temp_test
+cd .. && rm -rf temp_test
+mkdir temp_archive && cd temp_archive
+cd .. && rm -rf temp_archive
+mkdir temp_links && cd temp_links
+cd .. && rm -rf temp_links
+mkdir script_test && cd script_test
+cd ~/permission_lab
+cd /opt/shared_project
+cd ~/temp_shared
+cd special_examples
+cd ~/find_lab
+
+=== chage ===
+sudo chage -l username
+sudo chage -M 90 -m 7 -W 7 username
+sudo chage -d 0 username
+sudo chage -E 2027-06-30 username
+sudo chage -l alice
+
+=== chgrp ===
+chgrp developers file.txt
+sudo chgrp -R developers project/
+sudo chgrp developers /opt/project
+sudo chgrp developers /opt/shared_project
+chgrp developers "$PROJECT_DIR"
+chgrp -R developers "$PROJECT_DIR"
+
+=== chmod ===
+chmod +x hello.sh
+chmod +x hello-world.sh
+chmod +x greeting.sh
+chmod +x interactive.sh
+chmod +x count_files.sh
+chmod +x file_checker.sh
+chmod +x system_monitor.sh
+chmod +x system_info.sh
+chmod +x analyze_files.sh
+chmod +x loop_examples.sh
+chmod +x advanced_script.sh
+chmod +x test_script.sh
+sudo chmod 750 /home/username
+chmod +x create_users.sh
+chmod +x cleanup_users.sh
+chmod +x password_policy.sh
+chmod u+x script.sh
+chmod g+w file.txt
+chmod a+r file.txt
+chmod +x script.sh
+chmod o-r file.txt
+chmod g-w file.txt
+chmod u=rw file.txt
+chmod o= file.txt
+chmod u=rwx,g=rx,o= script.sh
+chmod 644 file.txt
+chmod 755 script.sh
+chmod 600 private.txt
+chmod 700 private_dir/
+chmod -R g+w project/
+chmod 700 ~/.ssh/
+chmod 600 ~/.ssh/id_ed25519
+chmod 644 ~/.ssh/id_ed25519.pub
+chmod 444 backup.tar.gz
+chmod 664 shared.txt
+sudo chmod -R g+w /opt/project/
+chmod 2775 project/
+sudo chmod 2775 /opt/project
+chmod 1777 shared_dir/
+chmod 700 private/
+chmod 600 private/secret.txt
+chmod 770 shared/
+chmod 660 shared/team.txt
+chmod 755 public/
+chmod 644 public/readme.txt
+sudo chmod 2775 /opt/shared_project
+chmod 1777 ~/temp_shared
+chmod +x ~/find_lab/scripts/*.sh
+chmod u+x shared/team.txt
+chmod g-w shared/team.txt
+chmod o+r private/secret.txt
+chmod o-r private/secret.txt
+chmod 4755 test_suid.sh
+chmod 755 test_suid.sh
+chmod 2755 sgid_script.sh
+chmod 6644 combined_file
+chmod 7644 combined_file
+chmod +x ~/find_lab/scripts/*.py
+sudo chmod +x /etc/cron.daily/backup
+chmod 2775 "$PROJECT_DIR"
+chmod -R 2775 "$PROJECT_DIR"
+chmod -R 644 /var/www/html
+chmod +x /usr/local/bin/system-monitor.sh
+chmod +x /usr/local/bin/daily-backup.sh
+chmod 644 /etc/passwd
+chmod 600 /etc/shadow
+chmod 644 /etc/group
+chmod +x system_dashboard.sh
+chmod +x system_maintenance.sh
+chmod +x system_maintenance_test.sh
+chmod +x user_environment_setup.sh
+chmod +x test_environment_setup.sh
+chmod +x integration_test.sh
+chmod +x cleanup_labs.sh
+chmod who[+-=]permission[,who[+-=]permission] file
+chmod u=rw,g=r,o= file.txt
+chmod u=,g=r,o=rx script.sh
+chmod a+x script.sh
+chmod 600 private.key
+chmod 502 file.txt
+chmod 644 ~/mydir/*
+chmod 634 ~/executables/*
+chmod u=,g=r,o=rx examenscript.sh
+chmod u+x *.sh
+chmod u-w,o=r file.txt
+chmod 502 report.txt
+
+=== chown ===
+sudo chown alice file.txt
+sudo chown alice:developers file.txt
+sudo chown :developers file.txt
+sudo chown alice: file.txt
+sudo chown -R alice:alice /home/alice
+sudo chown -R www-data:www-data /var/www/html/
+sudo chown -R alice:alice /home/alice/
+sudo chown -R :developers /opt/project/
+chown -R www-data:www-data /var/www/html
+
+=== chpasswd ===
+echo "alice:alice123" | sudo chpasswd
+echo "bob:bob123" | sudo chpasswd
+echo "charlie:charlie123" | sudo chpasswd
+echo "$user:password123" | chpasswd
+echo "webadmin:webpass123" | chpasswd
+
+=== clear ===
+clear
+
+=== column ===
+alias mount='mount | column -t'
+
+=== comm ===
+comm a.txt b.txt
+comm sorted1.txt sorted2.txt
+comm -12 sorted1.txt sorted2.txt
+comm -23 sorted1.txt sorted2.txt
+comm -13 sorted1.txt sorted2.txt
+comm -12 ~/users.txt ~/groups.txt
+comm -23 ~/users.txt ~/groups.txt
+comm -23 ~/users.txt ~/groups.txt | wc -l
+comm file1.txt file2.txt
+comm -12 file1.txt file2.txt
+comm -23 file1.txt file2.txt
+comm -13 file1.txt file2.txt
+comm -12 list_a.txt list_b.txt
+comm -23 list_a.txt list_b.txt
+
+=== command ===
+command --help
+command -v ls
+command > file.txt
+command >> file.txt
+command 2> error.txt
+command 2>> error.txt
+command > output.txt 2>&1
+command &> output.txt
+command > output.txt 2> error.txt
+command > /dev/null
+command 2> /dev/null
+command > /dev/null 2>&1
+command &> /dev/null
+command < file.txt
+command << DELIMITER
+command <<< "input string"
+command -v command_name
+if command -v git > /dev/null; then
+command -v docker && echo "Docker available"
+command -v git && echo "Git available"
+command -v python3 && echo "Python 3 available"
+command &
+command -v python3
+command -v docker
+command -v git
+if command -v git >/dev/null; then
+sudo command
+sudo -u alice command
+if command -v getcap >/dev/null 2>&1; then
+if command -v setfacl >/dev/null 2>&1; then
+if command -v attr >/dev/null 2>&1; then
+if command -v getenforce >/dev/null 2>&1 && [ "$(getenforce 2>/dev/null)" != "Disabled" ]; then
+nohup command &
+nice -n 10 command
+nice -n -5 command
+command | tee file.txt
+command | tee file.txt | next
+command | tee -a file.txt
+
+=== count_files.sh ===
+./count_files.sh
+
+=== count-files.sh ===
+./count-files.sh
+
+=== cp ===
+cp file1.txt file2.txt
+cp report.txt backup.txt
+cp -r directory1 directory2
+cp -r project project-backup
+cp --help
+cp *.txt backup/
+cp -v notes.txt notes_copy.txt
+cp -i notes.txt commands.txt
+cp -r backup/ test_dir/
+cp "old file.txt" "new file.txt"
+cp large_file.iso backup/ &
+mkdir backup && cp file.txt backup/
+cp important.txt backup/ && echo "Backup successful" || echo "Backup failed"
+cp newfile.txt backup.txt && echo "Backup created" || echo "Backup failed"
+cp important.txt backup/ || { echo "Backup failed!"; exit 1; }
+cp *.{txt,doc,pdf} ~/backup/
+cp *.jpg ~/Pictures/
+cp original.txt backup.txt
+cp backup.txt original.txt
+cp "$source_file" "$destination"
+cp -r ~/permission_lab /tmp/
+cp /etc/resolvconf/update.d/libc /tmp/
+cp libc /tmp/
+cp documents/report.pdf backup/
+
+=== crontab ===
+crontab -e
+crontab -l
+crontab -r
+sudo crontab -e -u username
+echo "*/5 * * * * /usr/local/bin/system-monitor.sh" | crontab -
+
+=== cut ===
+cat /etc/passwd | grep bash | cut -d: -f1 | sort
+cut -d: -f1,6 /etc/passwd
+cut -d: -f1 /etc/passwd
+cut -d: -f1,3 /etc/passwd
+cut -d: -f1-3 /etc/passwd
+cut -d: -f6- /etc/passwd
+cut -d, -f2 data.csv
+cut -d' ' -f1 file.txt
+cut -f1 file.txt
+echo "2024-01-15" | cut -c1-4
+cut -c1-5 file.txt
+cut -c1,3,5 file.txt
+cut -c10- file.txt
+cut -c-10 file.txt
+echo "Hello World" | cut -c1-5
+ls -l /etc/passwd | tr -s ' ' | cut -d' ' -f5,9
+echo "https://www.example.com/path" | cut -d/ -f3
+cut -d, -f1,3 data.csv
+cut -d, -f2- data.csv
+echo "2024-01-15" | cut -d- -f1
+df -h | tr -s ' ' | cut -d' ' -f1,5
+cut -d: -f7 /etc/passwd | sort | uniq -c | sort -nr
+cut -d: -f7 /etc/passwd | sort | uniq | wc -l
+cut -d: -f4 /etc/passwd | sort | uniq -d
+grep "ERROR" log.txt | cut -d' ' -f4 | sort | uniq -c
+grep "404" access.log | cut -d' ' -f1 | sort | uniq -c | sort -nr | head -3
+grep "404" access.log | cut -d' ' -f1
+grep "404" access.log | cut -d' ' -f1 | sort
+grep "404" access.log | cut -d' ' -f1 | sort | uniq -c
+cut -d, -f2 |
+grep "/bin/bash$" /etc/passwd | cut -d: -f1 | sort
+ps aux | sort -k4 -nr | head -5 | tr -s ' ' | cut -d' ' -f4,11
+cut -d, -f1,2 employees.csv
+cut -d, -f3 employees.csv | grep -v "Salary"
+cut -d, -f3 |
+cut -d' ' -f2 |
+cut -d' ' -f4,11 |
+who | cut -d' ' -f1 | sort | uniq -c
+cut -d: -f1 /etc/passwd | head -5
+cut -d: -f1,6 /etc/passwd | head -3
+grep '^VERSION' /etc/os-release | cut -d= -f2
+cut -d: -f1 /etc/passwd | cut -c1-3 | head -5
+cut -d: -f1 /etc/passwd | head -5 | tr 'a-z' 'A-Z'
+cut -d: -f1 /etc/passwd | head -5 | tr '[:lower:]' '[:upper:]'
+ls -l /etc/passwd /etc/group /etc/hostname | tr -s ' ' | cut -d' ' -f5,9
+cut -d: -f1 /etc/passwd | sort -r
+sort -t: -k3 -n /etc/passwd | cut -d: -f1,3 | head -5
+cut -d: -f7 /etc/passwd | sort -u | wc -l
+cut -d: -f1 /etc/passwd | sort > ~/users.txt
+head -1 employees.csv && tail -n +2 employees.csv | cut -d, -f1,3
+grep -v "^Name" employees.csv | \
+cut -d, -f2 | \
+sort | \
+uniq -c | \
+sort -nr
+grep -v "^Name" employees.csv | \
+cut -d, -f3 | \
+sort -n | \
+tail -3
+grep -v "^Name" employees.csv | cut -d, -f3 | sort -n | head -1
+grep -v "^Name" employees.csv | cut -d, -f3 | sort -n | tail -1
+grep -v "^Name" employees.csv | cut -d, -f3 | \
+awk '{sum+=$1; count++} END {printf "%.2f\n", sum/count}'
+grep ",IT," employees.csv | cut -d, -f1,3
+grep -o 'ID: [0-9]\+' mixed_data.txt | \
+cut -d' ' -f2 | \
+sort -n
+grep "^host=" config.ini | cut -d= -f2
+echo "name;age,city|country" | tr ';,|' '\t' | cut -f1,3
+echo "a:b:c" | cut -d: -f2
+echo "a:b:c" | cut -d, -f2
+echo "a,b,c" | cut -d, -f2
+my_shell=$(grep "^$USER:" /etc/passwd | cut -d: -f7)
+for user in $(cut -d: -f1 /etc/passwd); do
+cut -d: -f1,3 /etc/passwd | grep ":0$"
+sudo cut -d: -f1,2 /etc/shadow | grep ":$"
+getent passwd alice | cut -d: -f7
+getent passwd charlie | cut -d: -f7
+cut -d: -f1 /etc/group | sort
+getent group sudo | cut -d: -f4 | tr ',' '\n'
+echo "OS: $(cat /etc/os-release | grep PRETTY_NAME | cut -d'"' -f2)"
+cut -d':' -f1 /etc/passwd
+cut -d':' -f1,6 /etc/passwd
+cut -d',' -f2- data.csv
+grep "bash" /etc/passwd | cut -d':' -f1
+grep "^root" /etc/passwd | cut -d':' -f6
+grep "/bin/bash" /etc/passwd | cut -d':' -f6
+grep -v ':$' /etc/group | cut -d':' -f1
+
+=== date ===
+date
+date > current_time.txt
+date >> log.txt
+pwd; ls; date
+pwd; date; whoami
+date | tee -a logfile.txt
+date +%F | tr -d '-'
+date +%F
+date "+%Y-%m-%d %H:%M:%S"
+date "+%A %d %B %Y"
+date -u
+date -d "yesterday"
+date -d "next monday"
+date -d "2024-01-15" +%A
+date +%s
+date -d @1705329000
+DATE=$(date +%Y%m%d_%H%M%S)
+
+=== dd ===
+dd if=input_file of=output_file [options]
+dd if=/dev/zero of=test.img bs=1M count=1
+dd if=/dev/zero of=large.file bs=1M count=100
+dd if=/dev/urandom of=random.dat bs=1K count=10
+dd if=/dev/sda of=disk_backup.img bs=4M
+dd if=/dev/sda1 of=partition_backup.img bs=4M
+dd if=disk_backup.img of=/dev/sda bs=4M
+dd if=/dev/sda bs=4M | pv | dd of=backup.img bs=4M
+dd if=linux.iso of=/dev/sdX bs=4M status=progress
+dd if=/dev/zero of=test.img bs=1M count=1000 oflag=direct
+dd if=test.img of=/dev/null bs=1M iflag=direct
+dd if=/dev/sda of=sda_backup.img bs=4M status=progress
+dd if=/dev/sda of=/dev/sdb bs=4M status=progress
+dd if=/dev/nvme0n1 of=nvme_backup.img bs=4M status=progress
+dd if=/dev/nvme0n1p1 of=nvme_partition1.img bs=4M status=progress
+dd if=ubuntu.iso of=/dev/sdd bs=4M status=progress && sync
+dd if=/dev/mmcblk0 of=sdcard_backup.img bs=4M status=progress
+dd if=/dev/zero of=disk.img bs=1M count=100
+dd if=/dev/zero of=1MB.file bs=1M count=1
+dd if=/dev/zero of=10MB.file bs=1M count=10
+dd if=1MB.file of=copy.file bs=4K
+dd if=/dev/urandom of=random.dat bs=1K count=5
+dd if=/dev/zero of=1MB_4K.file bs=4K count=256
+time dd if=1MB.file of=copy_1K.file bs=1K
+time dd if=1MB.file of=copy_64K.file bs=64K
+dd if=/dev/zero of=sparse.file bs=1M seek=100 count=1
+dd if=/dev/zero of=test.img bs=1M count=50
+dd if=test.img of=backup.img bs=64K
+dd if=/dev/zero of=performance.test bs=1M count=100 oflag=dsync
+dd if=/dev/sda1 of=disk_image.img bs=4M status=progress
+dd if=disk_image.img of=/dev/sdb1 bs=4M
+dd if=/dev/zero of=test bs=1M count=100 status=progress
+dd if=/dev/zero of=test.dat bs=1K count=1 2>/dev/null
+sudo dd if=/dev/sda of=/backup/disk_image.img bs=4M status=progress
+sudo dd if=/dev/sda bs=4M | gzip > /backup/disk_image.img.gz
+sudo gunzip -c /backup/disk_image.img.gz | dd of=/dev/sda bs=4M
+
+=== delgroup ===
+sudo delgroup groupname
+
+=== df ===
+df -i
+df -h | tr -s ' ' | cut -d' ' -f1,5
+df -h | grep -v "^Filesystem" |
+df -h | grep -v "^Filesystem" | \
+sort -k5 -nr | \
+head -5
+df -h | awk 'NR>1 && $5+0 > 80 {print "WARNING: " $1 " is " $5 " full"}'
+df -h | grep -E '[0-9]+%' | awk '{gsub(/%/, "", $5); if($5 > 90) print $1 " is critically full at " $5 "%"}'
+df -h
+df -h | head -5
+df -h / | tail -1 | awk '{printf "Used: %s/%s (%s)\n", $3, $2, $5}'
+df -h | grep -E '(9[0-9]%|100%)' && log "WARNING: High disk usage detected"
+
+=== diff ===
+diff -r project/ restore_test/project/
+diff 1MB.file copy.file
+
+=== dig ===
+dig google.com
+
+=== dnf ===
+sudo dnf update
+sudo dnf install package
+sudo dnf remove package
+
+=== dpkg ===
+dpkg -l
+
+=== du ===
+du -h project.tar*
+du -sh project/
+du -b *.file
+du -sh * | sort -h
+du -sh * | sort -hr | head -5
+du -sh /* 2>/dev/null | sort -hr | head -10
+du -sh directory/
+du -h --max-depth=1
+du -sh /* | sort -hr
+
+=== echo ===
+echo "=== Exercise 1 Verification ==="
+echo "=== Exercise 2 Verification ==="
+echo "=== Exercise 3 Verification ==="
+echo $VARIABLE_NAME
+echo $HOME
+echo $USER
+echo $PATH
+echo $PWD
+echo $PS1
+echo $SHELL
+echo $MY_VARIABLE
+echo "My name is $NAME"
+echo "The answer is $NUMBER"
+echo $PATH | tr ':' '\n'
+echo "Home: $HOME"
+echo "User: $USER"
+echo "Shell: $SHELL"
+echo "Path: $PATH"
+echo "Student: $MY_NAME"
+echo "Course: $MY_COURSE"
+echo '#!/bin/bash' > hello.sh
+echo 'echo "Hello from my script!"' >> hello.sh
+echo "Last command status: $?"
+echo "Shell process ID: $$"
+echo ${#VAR}
+echo ${VAR:0:5}
+echo ${VAR:6}
+echo ${VAR:-"default"}
+echo ${VAR:="default"}
+echo $VAR_NAME
+echo $MY_NAME
+echo "$MY_NAME"
+echo '$MY_NAME'
+echo $PATH | tr ':' '\n' | head -5
+echo ${UNDEFINED_VAR:-"default value"}
+echo ${USER:-"unknown"}
+echo 'export PATH="$HOME/mybin:$PATH"' >> ~/.bashrc
+echo $NONEXISTENT
+echo "${NONEXISTENT:-default}"
+echo "$CORRECT"
+echo $PATH | grep mybin
+echo "=== Environment Variables ==="
+echo "HOME: $HOME"
+echo "USER: $USER"
+echo "SHELL: $SHELL"
+echo "MY_COURSE: $MY_COURSE"
+echo "=== PATH Configuration ==="
+echo "=== Custom Script ==="
+echo "=== History ==="
+echo "Hello World"
+echo "Hello World" > output.txt
+echo "New line" >> file.txt
+echo "Hello World" > greeting.txt
+echo 'Hello $NAME'
+echo 'The cost is $5'
+echo 'Today is $(date)'
+echo "Hello $NAME"
+echo "The cost is \$5"
+echo "Today is $(date)"
+echo "User's home directory: $HOME"
+echo 'Use "double quotes" for variables'
+echo "$MESSAGE 'World' from Linux"
+echo -e "Line 1\nLine 2"
+echo -e "Tab\there"
+echo -e "Bell\a"
+echo -e "Backspace\b"
+echo "Literal\ntext"
+echo -n "No newline"
+echo "Price: $PRICE"
+echo "Windows path: $PATH_WIN"
+echo "He said: $QUOTE"
+echo -e "\033[31mRed text\033[0m"
+echo -e "\033[32mGreen text\033[0m"
+echo -e "\033[33mYellow text\033[0m"
+echo -e "\033[34mBlue text\033[0m"
+echo -e "${RED}Error message${RESET}"
+echo -e "${GREEN}Success message${RESET}"
+echo "Git is installed"
+command -v docker && echo "Docker available"
+command -v git && echo "Git available"
+command -v python3 && echo "Python 3 available"
+cd /nonexistent || echo "Directory not found"
+ping -c1 google.com || echo "No internet connection"
+which python3 || echo "Python 3 not installed"
+echo $?
+echo "Pattern found"
+echo "Pattern not found"
+cd /tmp && mkdir test && cd test && touch file.txt || echo "Something failed"
+cp important.txt backup/ && echo "Backup successful" || echo "Backup failed"
+echo "The price is \$10"
+echo "Path: C:\\Users\\Admin"
+echo "Quote: \"Hello World\""
+echo "Student: $NAME"
+echo 'Student: $NAME'
+echo "Course: \"$COURSE\""
+echo "User's home is: $HOME"
+echo 'Use $HOME for home directory'
+mkdir testdir && echo "Directory created"
+mkdir testdir && echo "Created" || echo "Failed"
+cd /tmp && pwd || echo "Could not change directory"
+cd /tmp && \
+mkdir lab5 && \
+cd lab5 && \
+touch file1.txt file2.txt && \
+ls -la || \
+echo "Something went wrong"
+echo "Welcome, $NAME, to $COURSE"
+echo 'The variable $USER contains:' $USER
+echo "Today is $(date +%A)"
+echo "The user's name is '$USER' and home is '$HOME'"
+echo 'To use variables, write: echo "$VARIABLE"'
+echo "Command: echo 'Hello World'"
+type grep >/dev/null && echo "grep available" || echo "grep not found"
+which python3 && echo "Python3 found" || echo "Python3 not installed"
+echo "Git is available at: $(command -v git)"
+echo "Git is not installed"
+echo "Starting"; sleep 2; echo "Done"
+ls; wc -l *.txt; echo "Files processed"
+touch newfile.txt && echo "File created successfully"
+cp newfile.txt backup.txt && echo "Backup created" || echo "Backup failed"
+rm nonexistent.txt 2>/dev/null || echo "File didn't exist"
+cp important.txt backup/ || { echo "Backup failed!"; exit 1; }
+echo "Process ID: $!"
+cd /tmp && \
+mkdir lab5_existing && \
+cd nonexistent_dir && \
+touch file.txt || \
+echo "Chain failed as expected"
+[ -f "config.txt" ] && source config.txt || echo "No config file"
+echo "Starting process $i"
+echo "All processes completed"
+echo "Operation failed, check operation.log"
+echo "Started process $PID"
+kill $PID 2>/dev/null && echo "Process terminated"
+echo "test" && false || echo "this runs"
+echo "test" && { false || echo "this too"; }
+echo "=== Current Aliases ==="
+echo "=== Directory Navigation Test ==="
+echo "=== Background Jobs ==="
+echo "=== Command Types ==="
+echo "=== Variables and Quotes ==="
+echo "Name: $NAME"
+echo 'Literal: $NAME'
+echo "test content" > original.txt
+echo "Source code" > project/src/main.c
+echo "Documentation" > project/docs/README.md
+echo "settings" > project/config/app.conf
+echo "temp" > project/temp.tmp
+echo "Original content" > original.txt
+echo "Additional content" >> hardlink.txt
+echo "Header file" > project/src/main.h
+echo "User manual" > project/docs/manual.txt
+echo "database_url=localhost" > project/config/db.conf
+echo "Build script" > project/build.sh
+echo "Project metadata" > project/project.info
+echo "Original directory size:"
+echo "backup" > project/backup~
+echo "Via soft link" >> softlink.txt
+echo *.txt
+ls *.txt 2>/dev/null || echo "No .txt files found"
+find . -type l -exec sh -c 'test -e "$1" || echo "Broken: $1"' _ {} \;
+echo "=== Globbing Test ==="
+echo "=== Archive Test ==="
+echo "test" > test.txt
+echo "=== Links Test ==="
+echo "content" > orig.txt
+echo "=== dd Test ==="
+echo "2024-01-15" | cut -c1-4
+echo "Hello World" | cut -c1-5
+echo "https://www.example.com/path" | cut -d/ -f3
+echo "2024-01-15" | cut -d- -f1
+echo "hello world" | tr 'a-z' 'A-Z'
+echo "hello world" | tr '[:lower:]' '[:upper:]'
+echo "HELLO WORLD" | tr 'A-Z' 'a-z'
+echo "hello world" | tr ' ' '_'
+echo "hello,world" | tr ',' ' '
+echo "$PATH" | tr ':' '\n'
+echo "hello world" | tr -d ' '
+echo "abc123def" | tr -d '0-9'
+echo "Hello123World!" | tr -d '[:digit:]'
+echo "Hello, World!" | tr -d '[:punct:]'
+echo "aaaabbbbcccc" | tr -s 'abc'
+echo "file name with spaces.txt" | tr ' ' '_'
+echo "Hello, World! 123" | tr -cd '[:alnum:]'
+echo "hello" | tr 'a-zA-Z' 'n-za-mN-ZA-M'
+echo "User: john@example.com" | sed 's/User: \([^@]*\)@.*/Username: \1/'
+echo $PATH | tr ':' '\n' | wc -l
+echo "Total records: $(wc -l < employees.csv)"
+echo "Lowest salary:"
+echo "Highest salary:"
+echo "Average salary:"
+echo "IT employees:"
+echo "Senior employees (5+ years):"
+wc -lwc *.txt 2>/dev/null || echo "No .txt files found"
+echo "Hello World" | sed 's/\(.*\) \(.*\)/\2, \1/'
+echo "line1\nline2\nline3" | sed '2d'
+echo "apple,banana,cherry" | sed 's/,/\n/g'
+echo "name;age,city|country" | tr ';,|' '\t' | cut -f1,3
+echo '<a href="http://example.com">Link</a>' | grep -o 'https\?://[^"]*'
+echo "a:b:c" | cut -d: -f2
+echo "a:b:c" | cut -d, -f2
+echo "Hello World" | tr 'a-z' 'A-Z'
+echo "Hello World" | tr 'hello' 'HELLO'
+echo -e "10\n2\n1" | sort
+echo -e "10\n2\n1" | sort -n
+echo "a,b,c" | awk '{print $2}'
+echo "a,b,c" | awk -F, '{print $2}'
+echo "=== grep Test ==="
+echo "ERROR: test" | grep "ERROR" && echo "grep working"
+echo "=== cut Test ==="
+echo "a,b,c" | cut -d, -f2
+echo "=== sort Test ==="
+echo -e "3\n1\n2" | sort -n
+echo "=== Pipeline Test ==="
+echo -e "apple\nbanana\napple" | sort | uniq -c | sort -nr
+echo "=== Text Processing ==="
+echo "user@domain.com" | grep -o '@.*'
+echo "Code here"
+echo "Starting backup at $(date)"
+echo "Hello, $name"
+echo "You are $age years old"
+echo "File: ${name}.txt"
+echo "Hello $name"
+echo 'Hello $name'
+echo "Today is: $today"
+echo "Users logged in: $user_count"
+echo "My login shell: $my_shell"
+echo "Sum: $((a + b))"
+echo "Product: $((a * b))"
+echo "Division: $((10 / 3))"
+echo "Current user: $USER"
+echo "Home directory: $HOME"
+echo "What's your name?"
+echo "Hello, $name!"
+echo "Script name: $0"
+echo "Hello $1, you are $2 years old"
+echo "You gave $# arguments: $@"
+echo "Usage: $0 <source> <destination>"
+echo "Copied $source_file to $destination"
+echo "You are an adult"
+echo "You are a teenager"
+echo "You are a child"
+echo "$file is a regular file"
+echo "Backup folder exists"
+echo "Creating backup folder"
+echo "No name provided"
+echo "Welcome, administrator!"
+echo "Please give at least one argument"
+echo "Working age"
+echo "System administrator"
+echo "There is no backup folder"
+echo "Error: file $1 does not exist"
+echo "File found"
+echo "I like $fruit"
+echo "Number: $i"
+echo "Processing: $file"
+echo "User: $user"
+echo "Count: $counter"
+echo "You entered: $input"
+echo "Bye!"
+echo "Even number: $i"
+echo "Counter: $i"
+echo "Line: $line"
+echo "Waiting for /tmp/ready.flag ..."
+echo "Invalid"
+echo "1) Date and time"
+echo "2) Logged in users"
+echo "3) Disk usage"
+echo "Invalid choice: $choice"
+echo "Text document"
+echo "Image file"
+echo "Audio file"
+echo "Unknown file type"
+echo "Usage: $0 <folder>"
+echo "Error: $folder is not a directory"
+echo "Backup created: $backup_file"
+echo "$ext files: $count"
+echo "$(date '+%H:%M:%S') - $1"
+echo "Text content" > file1.txt
+echo "More text" > file2.txt
+echo "PDF content" > document1.pdf
+echo "Image data" > image1.jpg
+echo "Testing file_checker.sh with different targets:"
+echo "content" > content_file.txt
+echo '#!/bin/bash' > test_script.sh
+echo 'echo "Hello"' >> test_script.sh
+echo "Today is $current_date"
+echo "Exit code: $?"
+[ -f "$file" ] && echo "File exists" || echo "File doesn't exist"
+[ -r "$file" ] && echo "File is readable"
+[ -w "$file" ] && echo "File is writable"
+[ -x "$file" ] && echo "File is executable"
+echo "=== Testing Scripts ==="
+echo "✓ greeting.sh is executable"
+echo "✗ greeting.sh is not executable"
+echo "✓ count_files.sh is executable"
+echo "✗ count_files.sh is not executable"
+echo "✓ file_checker.sh is executable"
+echo "✗ file_checker.sh is not executable"
+echo "✓ system_monitor.sh is executable"
+echo "✗ system_monitor.sh is not executable"
+echo
+echo "=== Script Line Counts ==="
+echo "=== Quick Functionality Test ==="
+echo "Testing file_checker.sh with current directory:"
+echo "alias ll='ls -la'" >> ~/.bashrc
+echo "export EDITOR=nano" >> ~/.bashrc
+echo "alice:alice123" | sudo chpasswd
+echo "bob:bob123" | sudo chpasswd
+echo "charlie:charlie123" | sudo chpasswd
+echo "Creating custom sudo rule for charlie..."
+echo "=== Additional sudo Configuration Examples ==="
+echo "=== Comprehensive Security Audit ==="
+echo "1. Password Policy Check:"
+echo "2. Account Status:"
+echo "3. Login Shell Analysis:"
+echo "4. User ID Analysis:"
+echo "Users with UID < 1000 (system users):"
+echo "Users with UID >= 1000 (regular users):"
+echo "5. Home Directory Check:"
+echo "Users without home directories:"
+echo "6. Group Membership Analysis:"
+echo "Users in multiple groups:"
+echo "$user: $(groups "$user" 2>/dev/null)"
+echo "7. Sudo Access Audit:"
+echo "Users with sudo access:"
+echo "8. File Permission Check:"
+echo "Checking critical file permissions:"
+echo "9. SSH Key Check:"
+echo "Users with SSH keys:"
+echo "$user: $key_count SSH public keys"
+echo "10. Recent Security Events:"
+echo "Recent sudo usage:"
+echo "Recent SSH connections:"
+echo "=== User Management Verification ==="
+echo "Test users exist:"
+echo "✓ $user exists"
+echo "✗ $user missing"
+echo "Groups exist:"
+echo "✓ $group exists"
+echo "✗ $group missing"
+echo "Group memberships:"
+echo "Alice groups: $(groups alice 2>/dev/null || echo 'N/A')"
+echo "Bob groups: $(groups bob 2>/dev/null || echo 'N/A')"
+echo "Charlie groups: $(groups charlie 2>/dev/null || echo 'N/A')"
+echo "Sudo access:"
+getent group sudo | grep -q alice && echo "✓ Alice has sudo" || echo "✗ Alice no sudo"
+getent group sudo | grep -q bob && echo "✓ Bob has sudo" || echo "✗ Bob no sudo"
+echo "To clean up test users and groups, run: ./cleanup_users.sh"
+echo "umask 077" >> ~/.bashrc
+echo "=== Security Audit Report: $(date) ==="
+echo "=== SUID files in /usr ==="
+echo "=== World-writable files in /home ==="
+echo "=== Files without an existing owner ==="
+echo "=== Large files (>100MB) in /home ==="
+echo "=== System files changed in the last 24 hours ==="
+echo "=== Audit complete ==="
+echo "Top secret information" > private/secret.txt
+echo "Team collaboration file" > shared/team.txt
+echo "Public documentation" > public/readme.txt
+echo "=== Permission Verification ==="
+echo "Private directory contents:"
+echo "Shared directory contents:"
+echo "Public directory contents:"
+echo "=== Access Testing ==="
+echo "Reading private file as owner:"
+echo "Reading public file:"
+echo "=== Numeric Permissions ==="
+echo "=== Creating Test User for Access Testing ==="
+echo "Test user created successfully"
+echo "Testing access as testuser:"
+sudo -u testuser cat private/secret.txt 2>&1 || echo "Expected: Permission denied for private file"
+sudo -u testuser cat public/readme.txt 2>&1 && echo "Success: Public file accessible"
+echo "Test user cleaned up"
+echo "Cannot create test user (sudo required), skipping access tests"
+echo "=== Additional Permission Examples ==="
+echo "Permissions reset to original values"
+echo "=== Setting up Shared Project Directory ==="
+sudo groupadd developers 2>/dev/null || echo "Developers group already exists"
+echo "=== Testing SGID Functionality ==="
+echo "Test content" > test_file.txt
+echo "=== Setting up Sticky Bit Directory ==="
+echo "=== Testing Sticky Bit ==="
+echo "User 1 content" > user1_file.txt
+echo "Sticky bit prevents users from deleting others' files"
+echo "=== Additional Special Permissions ==="
+echo '#!/bin/bash' > test_suid.sh
+echo 'echo "Running as: $(whoami)"' >> test_suid.sh
+echo 'echo "Real user: $USER"' >> test_suid.sh
+echo "=== Special Permission Summary ==="
+echo "SUID (4000): Runs with file owner's privileges"
+echo "SGID (2000): Runs with file group's privileges (files) or inherits group (directories)"
+echo "Sticky (1000): Only file owner can delete files in directory"
+echo '#!/bin/bash' > sgid_script.sh
+echo 'echo "Group ID: $(id -g)"' >> sgid_script.sh
+echo "=== Creating Test Environment ==="
+echo "This is a text document" > ~/find_lab/docs/file1.txt
+echo "#!/bin/bash" > ~/find_lab/scripts/script1.sh
+echo "echo 'Hello World'" >> ~/find_lab/scripts/script1.sh
+echo "Error: Database connection failed" > ~/find_lab/logs/error.log
+echo "INFO: Application started" > ~/find_lab/logs/app.log
+echo "Test environment created:"
+echo "=== Basic find Commands ==="
+echo "All .txt files:"
+echo "Executable files:"
+echo "Files with content:"
+echo "Empty files:"
+echo "Regular files only:"
+echo "Directories only:"
+echo "=== Advanced find Commands ==="
+echo "Detailed listing of .log files:"
+echo "Content of .log files:"
+echo "Text files larger than 10 bytes:"
+echo "Files with 755 permissions:"
+echo "Files writable by owner:"
+echo "=== Time-based Searches ==="
+echo "Files modified in last minute:"
+echo "Files modified in last hour:"
+echo "Files older than 1 day:"
+echo "Files accessed today:"
+echo "=== Complex find Operations ==="
+echo "Setting executable permissions on shell scripts:"
+echo "Backing up log files:"
+echo "Number of .txt files:"
+echo "Files with sizes:"
+find . -type f -exec echo "{} : $(stat -c%s {} 2>/dev/null || echo 0) bytes" \;
+echo "Files sorted by size:"
+echo "=== Using find with xargs ==="
+echo "File types using xargs:"
+echo "Safe xargs with unusual filenames:"
+echo "Total lines in all .txt files:"
+echo "=== Boolean Operations ==="
+echo "Files ending in .txt OR .log:"
+echo "Executable .sh files:"
+echo "Files NOT ending in .txt:"
+echo "Large executable files OR small text files:"
+echo "=== Security Audit ==="
+echo "SUID files in /usr:"
+echo "SGID files in /usr:"
+echo "Files with both SUID and SGID:"
+echo "World-writable files in /tmp:"
+echo "World-writable directories without sticky bit:"
+echo "Files with no owner in /home:"
+echo "Files with no group:"
+echo "=== Critical File Permissions ==="
+echo "Important system files:"
+echo "SSH daemon configuration:"
+echo "Crontab files:"
+echo "=== umask Settings ==="
+echo "Current umask: $(umask)"
+echo "Current umask (symbolic): $(umask -S)"
+echo "Files created with current umask:"
+echo "umask 022 creates files with 644 permissions"
+echo "umask 002 creates files with 664 permissions"
+echo "umask 077 creates files with 600 permissions"
+echo "=== Advanced Security Checks ==="
+echo "Large files in /tmp (over 100MB):"
+echo "Recently modified files in /etc (last 7 days):"
+echo "Files with 777 permissions (potential security risk):"
+echo "Hidden files in /home directories:"
+echo "Executable files in /tmp:"
+echo "Files with capabilities:"
+echo "=== Security Report Summary ==="
+echo "Security report saved to security_report.txt"
+echo "=== Access Control Lists (ACL) ==="
+echo "Test content" > acl_test.txt
+setfacl -m u:alice:rw acl_test.txt 2>/dev/null || echo "ACL not supported or user alice doesn't exist"
+getfacl acl_test.txt 2>/dev/null || echo "ACL not supported"
+echo "=== Extended Attributes ==="
+echo "=== SELinux Security Context ==="
+ls -Z selinux_test.txt 2>/dev/null || echo "SELinux context not available"
+echo "=== Lab Verification ==="
+echo "Permission lab directory:"
+echo "✓ Permission lab directory exists"
+echo "✗ Permission lab directory missing"
+echo "Find lab directory:"
+echo "✓ Find lab directory exists"
+echo "✗ Find lab directory missing"
+echo "Special permissions test:"
+echo "✓ Shared project directory exists"
+echo "✗ Shared project directory missing"
+echo "Security audit files:"
+echo "✓ Security report generated"
+echo "✗ Security report missing"
+echo "To clean up lab files:"
+echo "rm -rf ~/permission_lab ~/find_lab"
+echo "sudo rm -rf /opt/shared_project"
+echo "rm -f security_report.txt"
+echo "Backed up $dir"
+echo -e "${GREEN}[INFO]${NC} $1"
+echo -e "${YELLOW}[WARN]${NC} $1"
+echo -e "${RED}[ERROR]${NC} $1"
+echo "$user:password123" | chpasswd
+echo "webadmin:webpass123" | chpasswd
+echo "*/5 * * * * /usr/local/bin/system-monitor.sh" | crontab -
+echo "0 2 * * * /usr/local/bin/daily-backup.sh" >> /var/spool/cron/crontabs/root
+echo "=== Linux System Setup Report ==="
+echo "Generated: $(date)"
+echo "=== System Information ==="
+echo "=== Users and Groups ==="
+echo "Regular users:"
+echo "Groups:"
+echo "=== Services Status ==="
+echo "=== Network Information ==="
+echo "=== Disk Usage ==="
+echo "=== Memory Usage ==="
+echo "=== Setup Complete ==="
+echo "=================================="
+echo "=== SYSTEM INFORMATION ==="
+echo "Hostname: $(hostname)"
+echo "OS: $(cat /etc/os-release | grep PRETTY_NAME | cut -d'"' -f2)"
+echo "Kernel: $(uname -r)"
+echo "Uptime: $(uptime -p)"
+echo "=== RESOURCE USAGE ==="
+echo "CPU Usage:"
+echo "Memory Usage:"
+echo "Disk Usage:"
+echo "=== NETWORK ==="
+echo "IP Addresses:"
+echo "Active Connections:"
+echo "=== USER ACTIVITY ==="
+echo "Logged in users: $(who | wc -l)"
+echo "=== SERVICE STATUS ==="
+echo "$service: ✓ Running"
+echo "$service: ✗ Stopped"
+echo "=== RECENT SYSTEM EVENTS ==="
+echo "Last 5 logins:"
+echo "Dashboard updated: $(date)"
+echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
+echo "Usage: setup_user_environment <username> [full_name]"
+echo "User $username created"
+echo "Usage: $0 <username> [full_name]"
+echo "Example: $0 john 'John Doe'"
+echo "Testing system dashboard..."
+echo "For continuous monitoring, run: ./system_dashboard.sh -c"
+echo "Usage: $0 [-h] [-d] [-s] [-t task]"
+echo "Invalid option: -$OPTARG" >&2
+echo "Testing maintenance script (safe version)..."
+echo "Creating sample user setup..."
+echo "Sample user file created. To test:"
+echo "sudo ./user_environment_setup.sh single testuser \"Test User\" \"IT\""
+echo "=== Lab 11 Completed Successfully ==="
+echo "Created scripts:"
+echo "1. system_dashboard.sh - System monitoring dashboard"
+echo "2. system_maintenance.sh - Automated maintenance (requires sudo)"
+echo "3. system_maintenance_test.sh - Safe test version"
+echo "4. user_environment_setup.sh - User environment setup (requires sudo)"
+echo "5. test_environment_setup.sh - Safe test version"
+echo "6. integration_test.sh - Test all components"
+echo "7. cleanup_labs.sh - Clean up test files"
+echo "To run cleanup: ./cleanup_labs.sh"
+echo "Done" >> listing.txt
+echo $(hostname)
+echo "Shell: $(basename $SHELL)"
+echo "$(date): started" >> log.txt
+echo $name
+echo "Hello, ${name}!"
+echo "First argument: $1"
+echo "Total arguments: $#"
+echo "No arguments given."
+echo "Verbose mode"
+-l) echo "Listing mode" ;;
+-d) echo "Delete mode" ;;
+echo "--- end of list ---" >> etcfiles.txt
+echo "$(ps -e --no-headers | wc -l)@$(basename $SHELL)@$(hostname)" >> ~/processinfo.txt
+echo "$USER:$(date +%Y-%m-%d):$(ls /etc | wc -l)" >> ~/sysinfo.txt
+echo "alias mygrep='grep -i --color'" >> ~/.bashrc
+echo "Error: too many arguments."
+echo "Hello, $1!"
+echo "Hello, World!"
+echo "Error: no argument provided."
+echo "Argument received: $1"
+echo "Error: exactly one argument required."
+-r) echo "Read mode" ;;
+-w) echo "Write mode" ;;
+-x) echo "Execute mode" ;;
+echo "${naam}#${tijdslot}#${datum}#${timestamp}" >> "$LOGFILE"
+echo "Log file cleared."
+echo "Error: Incorrect usage. No arguments provided or too many arguments."
+echo "Invalid option! Use -l to view recent entries or -d to clear the log file."
+
+=== env ===
+env
+env | grep MY_VAR
+env | head -20
+env | grep MY_COURSE
+env | grep VAR_NAME
+
+=== exit ===
+cp important.txt backup/ || { echo "Backup failed!"; exit 1; }
+exit 1
+exit 0
+exit
+
+=== export ===
+export MY_GLOBAL_VAR="Available everywhere"
+export MY_VAR
+export DB_HOST="localhost"
+export DB_PORT="5432"
+export DB_NAME="myapp"
+export DB_USER="developer"
+export DB_PASSWORD="dev_password"
+export API_KEY="your_api_key_here"
+export NODE_ENV="development"
+export PATH="/new/directory:$PATH"
+export PATH="$PATH:/new/directory"
+export PATH=".:$PATH"
+export EDITOR=nano
+export BROWSER=firefox
+export PATH="$HOME/bin:$PATH"
+export PS1='\u@\h:\w\$ '
+export MY_COURSE
+export PATH="$HOME/mybin:$PATH"
+export GLOBAL_VAR="Everywhere"
+export MY_EXPORTED="Exported"
+export MY_VAR="visible for child processes"
+
+=== faillock ===
+sudo faillock --user username
+sudo faillock --user username --reset
+
+=== false ===
+echo "test" && false || echo "this runs"
+echo "test" && { false || echo "this too"; }
+
+=== fg ===
+fg %1
+
+=== file ===
+file filename.txt
+file linkname
+file softlink.txt
+file *.file *.dat
+file hardlink.txt
+file="/etc/passwd"
+if [ -f "$file" ]; then
+for file in *.txt; do
+file="test.txt"
+[ -f "$file" ] && echo "File exists" || echo "File doesn't exist"
+[ -r "$file" ] && echo "File is readable"
+[ -w "$file" ] && echo "File is writable"
+[ -x "$file" ] && echo "File is executable"
+
+=== file_checker.sh ===
+./file_checker.sh count_files.sh
+./file_checker.sh .
+./file_checker.sh nonexistent
+./file_checker.sh empty_file.txt
+./file_checker.sh content_file.txt
+./file_checker.sh link_file.txt
+./file_checker.sh . | head -10
+
+=== find ===
+find / -name "*.txt" > found.txt 2> errors.txt
+find /home \
+-name "*.txt" \
+-type f \
+-exec grep -l "pattern" {} \;
+find . -inum $(stat -c %i original.txt)
+find . -inum 123456
+tree project/ || find project/ -type f | sort
+tree restore_test/ || find restore_test/ -type f | sort
+find . -name "*.log" -mtime +7 -exec rm {} \;
+find /usr/bin -type l -exec ls -la {} \; | head -10
+find . -type f -links +1
+find . -type l -exec test ! -e {} \; -print
+find . -type l -exec sh -c 'test -e "$1" || echo "Broken: $1"' _ {} \;
+find /var/log -type f -size +10M 2>/dev/null | head -5
+find /var/log -name "*.log" -exec grep -l "ERROR" {} \; 2>/dev/null | head -5
+find /home -type f -perm -002 -ls 2>/dev/null
+find /usr -perm -4000 2>/dev/null
+find /usr -perm -2000 2>/dev/null
+find / -type d -perm -1000 2>/dev/null
+find /home -name "notes.txt"
+find . -name "*.txt"
+find /home -name "file.txt"
+find /home -iname "FILE.TXT"
+find /home -name "*.txt"
+find /home -name "test?.log"
+find /home /tmp -name "*.conf"
+find /var/log -type f -name "*.log"
+find ~ -type d -name "backup*"
+find /home -size +100M
+find /home -size +10M -size -100M
+find /home -size -1024c
+find /tmp -empty
+find /home -mtime -7
+find /home -mtime +30
+find /tmp -mmin -60
+find /home -user alice
+find /opt -group developers
+find / -nouser 2>/dev/null
+find /var/log -type f -name "*.log" -size +1M
+find ~ -type f -mtime -1 -name "*.sh"
+find /home -perm -002 -type f
+find /usr -perm -4000 -type f
+find ~ -executable -type f
+find /tmp -name "*.tmp" -exec rm {} \;
+find /tmp -name "*.tmp" -delete
+find /home -name "*.bak" -exec rm {} \;
+find /tmp -name "*.tmp" -ok rm {} \;
+find /home -name "*.txt" -exec ls -l {} +
+find /var/log -name "*.log" -mtime +30 -delete
+find /home -name "*.conf" -printf "%p %s bytes\n"
+find ~/find_lab -name "*.txt"
+find ~/find_lab -executable -type f
+find ~/find_lab -size +0c
+find ~/find_lab -name "*.log" -exec ls -la {} \;
+find ~/find_lab -mmin -1
+find ~/find_lab -name "*.sh" -exec chmod 755 {} \;
+sudo find /usr -perm -4000 -type f 2>/dev/null | head -10
+find /tmp -perm -002 -type f 2>/dev/null | head -10
+sudo find /home -nouser 2>/dev/null
+find /usr -perm -4000 -type f 2>/dev/null
+find /home -perm -002 -type f 2>/dev/null | head -20
+find /home -nouser 2>/dev/null
+find /home -size +100M -exec ls -lh {} \; 2>/dev/null
+find /etc -mtime -1 -type f 2>/dev/null
+tree ~/find_lab 2>/dev/null || find ~/find_lab -type f | sort
+find $(pwd) -name "*.txt"
+find . -executable -type f
+find . -type f -perm -111
+find . -size +0c
+find . -size 0
+find . -type f | wc -l
+find . -type d
+find . -name "*.log" -exec ls -la {} \;
+find . -name "*.log" -exec echo "=== {} ===" \; -exec cat {} \;
+find . -name "*.txt" -size +10c
+find . -type f -perm 755
+find . -type f -perm -u+w
+find . -type f -mmin -1
+find . -type f -mtime -1
+find . -type f -mtime +1
+find . -type f -atime 0
+find . -name "*.sh" -exec chmod 755 {} \;
+find . -name "*.sh" -exec ls -la {} \;
+find . -name "*.log" -exec cp {} backup/ \;
+find . -name "*.txt" | wc -l
+find . -type f -exec echo "{} : $(stat -c%s {} 2>/dev/null || echo 0) bytes" \;
+find . -type f -exec stat -c "%s %n" {} \; | sort -n
+find . -type f | xargs file
+find . -type f -print0 | xargs -0 ls -la | head -5
+find . -name "*.txt" | xargs wc -l
+find . \( -name "*.txt" -o -name "*.log" \)
+find . -name "*.sh" -executable
+find . -type f ! -name "*.txt"
+find . \( -type f -executable -size +50c \) -o \( -name "*.txt" -size -100c \)
+sudo find /usr -perm -2000 -type f 2>/dev/null | head -10
+sudo find /usr -perm -6000 -type f 2>/dev/null
+find /tmp -type d -perm -002 ! -perm -1000 2>/dev/null
+sudo find /home -nouser 2>/dev/null | head -5
+sudo find /home -nogroup 2>/dev/null | head -5
+find /tmp -type f -size +100M 2>/dev/null | head -5
+sudo find /etc -type f -mtime -7 2>/dev/null | head -10
+find /home -type f -perm 777 2>/dev/null | head -5
+sudo find /home -name ".*" -type f 2>/dev/null | head -10
+find /tmp -type f -executable 2>/dev/null | head -5
+sudo find /usr -type f -exec getcap {} \; 2>/dev/null | grep -v "=" | head -5
+find ~/find_lab -type f | wc -l | xargs echo "Files created:"
+find "$BACKUP_DIR" -name "*.tar.gz" -mtime +7 -delete
+find /var/www/html -type d -exec chmod 755 {} \;
+find /tmp -type f -atime +7 -delete
+find /var/tmp -type f -atime +7 -delete
+find /home -perm -002 -type f > /tmp/world_writable_files.txt
+find <start-path> [options]
+find /etc -type f -size 16c 2>/dev/null
+find /etc -inum 98765
+find /var/log -type f -size +1M 2>/dev/null
+find /etc 2>/dev/null
+find /etc 2> errors.txt
+find /etc -type f 2>/dev/null | wc -l
+find ~/mydir -type f -exec chmod 644 {} \;
+find ~ -maxdepth 1 -type f -name '[A-Z]*.txt'
+find /boot -type f -name '*.cfg' 2>/dev/null
+find /etc -type f 2> find_errors.txt
+find /etc -name "*.conf" 2>/dev/null | tee conf_files.txt | wc -l
+find /boot -type f 2>/dev/null | sed 's/.*\.//' | sort | uniq -c | sort -nr
+find /var/log -type f 2>/dev/null | wc -l
+find ~/project -type f -exec chmod 644 {} \;
+
+=== free ===
+free -h
+free -h | grep '^Mem:' | awk '{printf "Used: %s/%s (%.1f%%)\n", $3, $2, ($3/$2)*100}'
+free | awk 'NR==2{printf "%.2f%%\n", $3*100/$2 }' | grep -E '(9[0-9]|100)' && log "WARNING: High memory usage"
+
+=== getent ===
+getent passwd alice
+getent group sudo
+getent group developers
+getent group
+getent group groupname
+getent passwd alice | cut -d: -f7
+getent passwd charlie | cut -d: -f7
+getent group | grep -E "(developers|testers|project-alpha)"
+getent group testers
+getent group project-alpha
+getent group admin 2>/dev/null
+getent group sudo | cut -d: -f4 | tr ',' '\n'
+if getent group "$group" >/dev/null 2>&1; then
+getent group sudo | grep -q alice && echo "✓ Alice has sudo" || echo "✗ Alice no sudo"
+getent group sudo | grep -q bob && echo "✓ Bob has sudo" || echo "✗ Bob no sudo"
+getent group developers webadmin
+
+=== getfacl ===
+getfacl acl_test.txt 2>/dev/null || echo "ACL not supported"
+
+=== getopts ===
+while getopts "hdst:" opt; do
+
+=== git ===
+if command -v git > /dev/null; then
+command -v git && echo "Git available"
+command -v git
+if command -v git >/dev/null; then
+git --version
+
+=== gpasswd ===
+sudo gpasswd -A alice developers
+sudo gpasswd -M alice,bob developers
+
+=== greet.sh ===
+./greet.sh Alice 25
+
+=== greeting.sh ===
+./greeting.sh
+
+=== grep ===
+grep --help
+ls -la | grep -E "(bin|etc|home|usr|var|tmp)"
+env | grep MY_VAR
+history | grep keyword
+env | grep MY_COURSE
+set | grep VAR_NAME
+env | grep VAR_NAME
+echo $PATH | grep mybin
+alias psg='ps aux | grep'
+grep "pattern" file.txt
+cat file.txt | \
+grep "pattern" | \
+sort | \
+uniq -c | \
+sort -nr
+alias | grep -E '^(ll|h)='
+tar -tzf clean_project.tar.gz | grep -E '\.(tmp|~)$'
+stat original.txt hardlink.txt | grep Size
+cat /etc/passwd | grep bash | cut -d: -f1 | sort
+grep "error" /var/log/syslog
+ls -l /etc | grep "conf"
+grep -i "error" logfile.txt
+grep -v "^#" config.txt
+grep -c "bash" /etc/passwd
+grep -n "root" /etc/passwd
+grep -e "ERROR" -e "WARNING" file.txt
+grep -A 3 "pattern" file.txt
+grep -B 3 "pattern" file.txt
+grep -C 3 "pattern" file.txt
+grep -F "192.168.1.1" file.txt
+grep "^start" file.txt
+grep "end$" file.txt
+grep "^$" file.txt
+grep "[0-9]" file.txt
+grep "[A-Z]" file.txt
+grep -E "colou?r" file.txt
+grep -E "(ERROR|WARNING)" file.txt
+grep -E "^[0-9]{1,3}\." file.txt
+grep "colou\?r" file.txt
+grep "ERROR\|WARNING" file.txt
+grep "Failed password" /var/log/auth.log
+grep -i "error" /var/log/syslog
+grep -rn "TODO" ~/code/
+grep -n -e "TODO" -e "FIXME" *.py
+grep -v "^#" /etc/ssh/sshd_config | grep -v "^$"
+grep "error" log.txt | wc -l
+grep "ERROR" log.txt | cut -d' ' -f4 | sort | uniq -c
+grep "404" access.log | cut -d' ' -f1 | sort | uniq -c | sort -nr | head -3
+grep "404" access.log
+grep "404" access.log | cut -d' ' -f1
+grep "404" access.log | cut -d' ' -f1 | sort
+grep "404" access.log | cut -d' ' -f1 | sort | uniq -c
+grep -v "^#" data.csv |
+grep -v "^$" |
+grep "/bin/bash$" /etc/passwd | cut -d: -f1 | sort
+grep "^$(date +%F)" /var/log/syslog | grep -i "error" | wc -l
+grep "ERROR" sample.log
+grep -i "error" sample.log
+grep -n "INFO" sample.log
+grep -c "2024-01-15" sample.log
+grep -v "INFO" sample.log
+grep "^2024" sample.log
+grep "completed$" sample.log
+grep -E "(ERROR|WARNING)" sample.log
+cut -d, -f3 employees.csv | grep -v "Salary"
+grep -v "^Name" employees.csv |
+grep -o '[a-zA-Z0-9._%+-]\+@[a-zA-Z0-9.-]\+\.[a-zA-Z]\{2,\}' mixed_data.txt
+grep -o 'ID: [0-9]\+' mixed_data.txt |
+grep "Username:"
+ps aux | grep -v "^USER" | sort -k4 -nr | head -5
+grep -v "^USER" |
+df -h | grep -v "^Filesystem" |
+grep '^root:' /etc/passwd
+grep -c '/bin/bash$' /etc/passwd
+grep -v 'nologin' /etc/passwd
+grep -in 'ubuntu' /etc/os-release
+grep '^VERSION' /etc/os-release | cut -d= -f2
+grep -w "User" sample.log
+grep -l "ERROR" sample.log
+grep -A 1 "ERROR" sample.log
+grep -B 1 "ERROR" sample.log
+grep -C 1 "ERROR" sample.log
+grep "10:3[0-5]" sample.log
+grep -E "\b[A-Z]{4,}\b" sample.log
+grep -E "User (login|logout)" sample.log
+grep -v "^Name" employees.csv | \
+cut -d, -f2 | \
+sort | \
+uniq -c | \
+sort -nr
+grep -v "^Name" employees.csv | awk -F, '{print $2}' | sort | uniq -c | sort -nr
+grep -v "^Name" employees.csv | \
+cut -d, -f3 | \
+sort -n | \
+tail -3
+grep -v "^Name" employees.csv | cut -d, -f3 | sort -n | head -1
+grep -v "^Name" employees.csv | cut -d, -f3 | sort -n | tail -1
+grep -v "^Name" employees.csv | cut -d, -f3 | \
+awk '{sum+=$1; count++} END {printf "%.2f\n", sum/count}'
+grep ",IT," employees.csv | cut -d, -f1,3
+grep -v "^Name" employees.csv | awk -F, '$4 >= 5 {print $1, $4}'
+grep -oE '[^[:space:]]+@[^[:space:]]+' mixed_data.txt
+grep -o '@[a-zA-Z0-9.-]\+\.[a-zA-Z]\{2,\}' mixed_data.txt | sort | uniq -c
+grep -o 'ID: [0-9]\+' mixed_data.txt | \
+cut -d' ' -f2 | \
+sort -n
+sed 's/User: \([^@]*\)@.*/Username: \1/' mixed_data.txt | \
+grep "Username:"
+ps aux | \
+grep -v "^USER" | \
+awk '{print $4, $11}' | \
+sort -nr | \
+head -10
+df -h | grep -v "^Filesystem" | \
+sort -k5 -nr | \
+head -5
+df -h | grep -E '[0-9]+%' | awk '{gsub(/%/, "", $5); if($5 > 90) print $1 " is critically full at " $5 "%"}'
+grep "^host=" config.ini | cut -d= -f2
+echo '<a href="http://example.com">Link</a>' | grep -o 'https\?://[^"]*'
+grep -i "pattern" file.txt
+grep -F "pattern" file.txt
+echo "ERROR: test" | grep "ERROR" && echo "grep working"
+echo "user@domain.com" | grep -o '@.*'
+grep "/bin/bash\|/bin/sh" /etc/passwd
+cut -d: -f1,3 /etc/passwd | grep ":0$"
+sudo cut -d: -f1,2 /etc/shadow | grep ":$"
+sudo grep "Failed password" /var/log/auth.log | tail -10
+grep username /etc/passwd
+grep -E "(alice|bob|charlie)" /etc/passwd
+ls -la /home/ | grep -E "(alice|bob|charlie)"
+sudo cat /etc/shadow | grep alice
+getent group | grep -E "(developers|testers|project-alpha)"
+grep -E "(developers|testers|project-alpha)" /etc/group
+sudo tail -10 /var/log/auth.log | grep sudo
+grep -E "/bin/(bash|sh|zsh|fish|csh|tcsh)$" /etc/passwd
+grep -E "/bin/(bash|sh|zsh|fish|csh|tcsh)$" /etc/passwd | wc -l
+grep -E "^(sudo|admin|wheel):" /etc/group
+sudo grep "sudo:" /var/log/auth.log | tail -5
+sudo grep "sshd.*Accepted" /var/log/auth.log | tail -5
+getent group sudo | grep -q alice && echo "✓ Alice has sudo" || echo "✗ Alice no sudo"
+getent group sudo | grep -q bob && echo "✓ Bob has sudo" || echo "✗ Bob no sudo"
+locate /etc/ | grep ssh
+sudo find /usr -type f -exec getcap {} \; 2>/dev/null | grep -v "=" | head -5
+mount | grep $(df . | tail -1 | awk '{print $1}')
+ps aux | grep username
+lsof | grep deleted
+ip addr show | grep "inet " | head -3
+echo "OS: $(cat /etc/os-release | grep PRETTY_NAME | cut -d'"' -f2)"
+top -bn1 | grep "Cpu(s)" | awk '{print $2}' | sed 's/%us,//'
+free -h | grep '^Mem:' | awk '{printf "Used: %s/%s (%.1f%%)\n", $3, $2, ($3/$2)*100}'
+ip addr show | grep "inet " | awk '{print $2}' | head -3
+df -h | grep -E '(9[0-9]%|100%)' && log "WARNING: High disk usage detected"
+free | awk 'NR==2{printf "%.2f%%\n", $3*100/$2 }' | grep -E '(9[0-9]|100)' && log "WARNING: High memory usage"
+ls /etc | grep "conf"
+ps aux | grep bash | wc -l
+grep "error" file.txt
+grep -i "error" file.txt
+grep -v "error" file.txt
+grep -c "error" file.txt
+grep -m 1 "error" file.txt
+grep -n "error" file.txt
+grep "bash" /etc/passwd | cut -d':' -f1
+grep "^root" /etc/passwd | cut -d':' -f6
+grep -i "error" app.log | wc -l
+grep -m 1 -i "error" /var/log/dpkg.log
+grep -v "nologin" /etc/passwd
+grep "/bin/bash" /etc/passwd | cut -d':' -f6
+grep -v ':$' /etc/group | cut -d':' -f1
+grep -i "error" /var/log/dpkg.log | wc -l
+grep -ci "error" /var/log/dpkg.log
+
+=== groupadd ===
+sudo groupadd developers
+sudo groupadd -g 2000 projectx
+sudo groupadd -r servicegroup
+sudo groupadd testers
+sudo groupadd project-alpha
+sudo groupadd developers 2>/dev/null || echo "Developers group already exists"
+groupadd -f developers
+groupadd -f webadmin
+
+=== groupmod ===
+sudo groupmod -n newname oldname
+sudo groupmod -g 2500 groupname
+
+=== groups ===
+uid=1000(student) gid=1000(student) groups=1000(student),27(sudo)
+groups
+groups alice
+groups bob
+groups charlie
+groups username
+
+=== gunzip ===
+gunzip file.txt.gz
+gunzip -k file.txt.gz
+sudo gunzip -c /backup/disk_image.img.gz | dd of=/dev/sda bs=4M
+
+=== gzip ===
+gzip file.txt
+gzip -k file.txt
+gzip *.txt
+sudo dd if=/dev/sda bs=4M | gzip > /backup/disk_image.img.gz
+
+=== head ===
+head filename.txt
+head -20 filename.txt
+ls | head -20
+env | head -20
+printenv | head -20
+echo $PATH | tr ':' '\n' | head -5
+ls /usr/bin | head -10
+head -c 100 1MB.file | hexdump -C
+find /usr/bin -type l -exec ls -la {} \; | head -10
+cat /etc/passwd | tee users_backup.txt | head -5
+du -sh * | sort -hr | head -5
+ls -l | sort -k5 -nr | head -5
+ps aux | sort -k4 -nr | head -5
+grep "404" access.log | cut -d' ' -f1 | sort | uniq -c | sort -nr | head -3
+head -10
+head -20 > word_frequency.txt
+ps aux | sort -k4 -nr | head -5 | tr -s ' ' | cut -d' ' -f4,11
+ps aux | head -n 1
+ps aux | grep -v "^USER" | sort -k4 -nr | head -5
+head -5
+cut -d: -f1 /etc/passwd | head -5
+cut -d: -f1,6 /etc/passwd | head -3
+cut -d: -f1 /etc/passwd | cut -c1-3 | head -5
+cut -d: -f1 /etc/passwd | head -5 | tr 'a-z' 'A-Z'
+cut -d: -f1 /etc/passwd | head -5 | tr '[:lower:]' '[:upper:]'
+sort -t: -k3 -n /etc/passwd | cut -d: -f1,3 | head -5
+head -1 employees.csv && tail -n +2 employees.csv | cut -d, -f1,3
+grep -v "^Name" employees.csv | cut -d, -f3 | sort -n | head -1
+ps aux --sort=-%mem | head -6
+ps aux --sort=-%cpu | head -6
+ps aux | \
+grep -v "^USER" | \
+awk '{print $4, $11}' | \
+sort -nr | \
+head -10
+last | head -10
+df -h | grep -v "^Filesystem" | \
+sort -k5 -nr | \
+head -5
+du -sh /* 2>/dev/null | sort -hr | head -10
+find /var/log -type f -size +10M 2>/dev/null | head -5
+find /var/log -name "*.log" -exec grep -l "ERROR" {} \; 2>/dev/null | head -5
+./file_checker.sh . | head -10
+sudo -V | head -5
+sudo find /usr -perm -4000 -type f 2>/dev/null | head -10
+find /tmp -perm -002 -type f 2>/dev/null | head -10
+find /home -perm -002 -type f 2>/dev/null | head -20
+find . -type f -print0 | xargs -0 ls -la | head -5
+sudo find /usr -perm -2000 -type f 2>/dev/null | head -10
+sudo find /home -nouser 2>/dev/null | head -5
+sudo find /home -nogroup 2>/dev/null | head -5
+ls -la /var/spool/cron/crontabs/* 2>/dev/null | head -3
+find /tmp -type f -size +100M 2>/dev/null | head -5
+sudo find /etc -type f -mtime -7 2>/dev/null | head -10
+find /home -type f -perm 777 2>/dev/null | head -5
+sudo find /home -name ".*" -type f 2>/dev/null | head -10
+find /tmp -type f -executable 2>/dev/null | head -5
+sudo find /usr -type f -exec getcap {} \; 2>/dev/null | grep -v "=" | head -5
+ls -la ~/permission_lab/ | head -5
+ps aux --sort=-%cpu | head -10
+ps aux --sort=-%mem | head -10
+cat /etc/os-release | head -5
+ip addr show | grep "inet " | head -3
+df -h | head -5
+ip addr show | grep "inet " | awk '{print $2}' | head -3
+head -n 5 file.txt
+ls -lS /var/log | head -n 11
+
+=== hello-world.sh ===
+./hello-world.sh
+
+=== hello.sh ===
+./hello.sh
+
+=== hexdump ===
+head -c 100 1MB.file | hexdump -C
+
+=== history ===
+history
+history 10
+history -c
+history | grep keyword
+history | tail -5
+history | tail -10
+
+=== host ===
+host google.com
+
+=== hostname ===
+done < /etc/hostname
+
+=== htop ===
+htop
+
+=== id ===
+id
+id alice
+id username
+id bob
+if id "$user" >/dev/null 2>&1; then
+if ! id "$user" &>/dev/null; then
+if ! id "webadmin" &>/dev/null; then
+if ! id "$username" &>/dev/null; then
+
+=== ifconfig ===
+ifconfig
+
+=== info ===
+info command
+
+=== integration_test.sh ===
+./integration_test.sh
+
+=== interactive.sh ===
+./interactive.sh
+
+=== iostat ===
+iostat 1
+iostat -x 1 10
+
+=== ip ===
+ip addr show
+ip a
+ip route show
+sudo ip addr add 192.168.1.100/24 dev eth0
+sudo ip route add default via 192.168.1.1
+sudo ip link set eth0 up
+sudo ip link set eth0 down
+ip addr show | grep "inet " | head -3
+ip addr show | grep "inet " | awk '{print $2}' | head -3
+
+=== jobs ===
+jobs
+jobs -l
+
+=== journalctl ===
+sudo journalctl
+sudo journalctl -u ssh
+sudo journalctl -f
+sudo journalctl --since "1 hour ago"
+
+=== kill ===
+kill $PID 2>/dev/null && echo "Process terminated"
+kill PID
+kill -9 PID
+kill -STOP PID
+kill -CONT PID
+
+=== killall ===
+killall firefox
+
+=== last ===
+last | head -10
+last
+last username
+last -n 20
+last -n 5
+
+=== less ===
+less filename.txt
+
+=== ln ===
+ln original.txt hardlink.txt
+ln -s original.txt softlink.txt
+ln -s /path/to/directory linkname
+ln -s ../config/app.conf current_config
+ln original.txt link1.txt link2.txt
+ln -s /etc/nginx/sites-available/mysite /etc/nginx/sites-enabled/
+ln -s /opt/java/jdk-11 /opt/java/current
+ln important.txt backup_hardlink.txt
+ln -s ~/Documents/Projects ~/Desktop/Projects
+ln -s /var/log/application.log ~/current.log
+ln -s ../links_test ../test_link
+ln -s /etc/passwd system_passwd
+ln -s nonexistent.txt broken_link
+ln orig.txt hard.txt
+ln -s orig.txt soft.txt
+ln -s content_file.txt link_file.txt
+ln -s /bin/bash ~/myShell
+ln -s $(which bash) ~/myShell
+ln /etc/hostname ~/backup.conf
+
+=== local ===
+local username="$1"
+local fullname="$2"
+
+=== locate ===
+locate bash
+locate passwd
+locate -i readme
+locate -n 10 ".conf"
+locate -e filename
+locate /etc/ | grep ssh
+locate filename
+
+=== log ===
+log() {
+log "Starting system maintenance"
+log "System updates completed"
+log "Cleaning temporary files"
+log "Temporary file cleanup completed"
+log "Rotating logs"
+log "Log rotation completed"
+log "Running security scan"
+log "WARNING: World-writable files found"
+log "Backing up configurations"
+log "Configuration backup completed"
+log "Performing system health check"
+df -h | grep -E '(9[0-9]%|100%)' && log "WARNING: High disk usage detected"
+free | awk 'NR==2{printf "%.2f%%\n", $3*100/$2 }' | grep -E '(9[0-9]|100)' && log "WARNING: High memory usage"
+log "Maintenance completed"
+log "INFO" "Maintenance report generated: $report_file"
+log "INFO" "Starting automated system maintenance"
+log "SUCCESS" "Automated maintenance completed successfully"
+log "INFO" "Debug mode enabled"
+
+=== logrotate ===
+sudo logrotate -f /etc/logrotate.conf
+logrotate -f /etc/logrotate.conf
+
+=== loop_examples.sh ===
+./loop_examples.sh
+
+=== ls ===
+ls
+ls -la
+ls -l
+ls --help
+ls -lh
+ls | head -20
+ls | wc -l
+ls -la backup/
+ls -a
+ls -lah
+ls -la | grep -E "(bin|etc|home|usr|var|tmp)"
+ls backup/
+ls /target/path
+ls ../relative/path
+ls -l /path/to/command
+command -v ls
+ls -la hello.sh
+ls /nonexistent
+ls /nonexistent 2> error.txt
+ls -la /proc/$$/fd
+ls > directory_listing.txt
+ls /nonexistent 2> errors.txt
+ls > /dev/null
+ls /nonexistent 2> /dev/null
+ls "Program Files"
+\ls
+/bin/ls
+pwd; ls; date
+cd /tmp; ls; pwd
+cd /tmp && ls
+ls /home
+ls -la &&
+ls file\ with\ spaces.txt
+cd /tmp && \
+mkdir lab5 && \
+cd lab5 && \
+touch file1.txt file2.txt && \
+ls -la || \
+echo "Something went wrong"
+ls /usr/bin | head -10
+ls; wc -l *.txt; echo "Files processed"
+ls *
+ls *.txt
+ls *.pdf
+ls *.jpg
+ls test*
+ls backup*
+ls *config*
+ls *2024*
+ls file?.txt
+ls test?
+ls ?.conf
+ls file??.txt
+ls file[123].txt
+ls [abc]*
+ls file[0-9].txt
+ls [A-Z]*
+ls [a-z]*
+ls [0-9a-f]*
+ls [!0-9]*
+ls file[!a-c].txt
+ls +(*.txt|*.doc)
+ls @(*.jpg|*.png)
+ls *(backup)
+ls ?(test)*.txt
+ls !(*.tmp)
+ls */*.txt
+ls **/*.txt
+ls **/*.py
+ls *-01-*
+ls *.conf
+ls /etc/*.conf
+ls *.{jpg,jpeg,png,gif}
+ls *.log
+ls /var/log/*.log
+ls -l /dev/sd*
+ls -l /dev/nvme*
+ls -li file*
+ls -i file.txt
+ls -li directory/
+ls -li original.txt hardlink.txt
+ls -li original.txt softlink.txt
+ls file[1-5].txt
+ls *{1,5}*
+ls *.{txt,log}
+ls file[!1-3].txt
+ls *{jpg,png}
+ls */*.c
+ls **/*
+ls -lh project.tar*
+ls -li
+ls -lh *.file
+ls file[13579].txt
+ls *[0-9][0-9]*
+ls ???.txt
+ls */*.{md,txt}
+ls -lh project.zip
+ls -li original.txt
+ls -la softlink.txt
+ls -la ../test_link
+ls **/*.{py,sh} 2>/dev/null | wc -l
+ls *.txt 2>/dev/null || echo "No .txt files found"
+ls *.txt | wc -l
+ls file[1-3].* | wc -l
+ls -lh test.dat
+ls -l | tee output.txt
+ls -l | tee file1.txt file2.txt
+ls -la | tee directory_listing.txt | wc -l
+ls -l /etc | grep "conf"
+ls -l /etc/passwd | tr -s ' ' | cut -d' ' -f5,9
+ls /etc | wc -l
+ls -l | sort -k5 -nr | head -5
+ls -l /etc/passwd /etc/group /etc/hostname | tr -s ' ' | cut -d' ' -f5,9
+ls /etc > /dev/null
+ls /does-not-exist
+ls -A /etc/skel
+ls -ld /home/username
+ls -l problematic_file
+ls -la /home/ | grep -E "(alice|bob|charlie)"
+ls -la /etc/passwd /etc/shadow /etc/group /etc/sudoers
+ls -l file.txt
+ls -ld directory/
+ls -l /usr/bin/passwd
+ls -ld /opt/project
+ls -ld /tmp
+ls -ld test_file test_dir
+time ls -la /etc
+ls -la private/ shared/ public/
+sudo -u testuser ls /tmp/permission_lab/private
+ls -la test_file.txt
+ls -ld ~/temp_shared
+ls -la /etc/passwd /etc/shadow /etc/sudoers
+ls -la test_umask_*
+ls -l /etc/passwd /etc/shadow /etc/sudoers
+ls -ld /home/* /tmp
+ls -la private/
+ls -la shared/
+ls -la public/
+ls -la restrictive_file.txt
+ls -la standard_file.txt
+ls -la shared/team.txt private/secret.txt
+ls -ld /opt/shared_project
+ls -ld test_subdir
+ls -la user1_file.txt
+ls -la test_suid.sh
+ls -la sgid_script.sh combined_file
+ls -la /etc/passwd /etc/shadow /etc/group /etc/sudoers 2>/dev/null
+ls -la /etc/ssh/sshd_config
+ls -la /etc/crontab 2>/dev/null
+ls -la /var/spool/cron/crontabs/* 2>/dev/null | head -3
+ls -Z selinux_test.txt 2>/dev/null || echo "SELinux context not available"
+ls -la filename
+ls -la script.sh
+ls -la ~/permission_lab/ | head -5
+ls -lha /usr/share
+ls -li /tmp
+ls -la /etc | sort -k5 -n
+ls /etc > listing.txt
+ls /etc | grep "conf"
+ls -la /usr/share | tee listing.txt | sort -k5 -n
+ls -l /tmp | sort -k5 -n
+ls -l /tmp | sort -k5 -rn
+ls -ltr /tmp | tail -n +2
+ls -li /etc
+ls -la /usr/share | tee details.txt | sort -k5 -n
+ls /etc > etcfiles.txt
+ls -lS /var/log | head -n 11
+ls /usr/bin | wc -l
+ls -l /var/log | sort -k5 -rn
+ls -li ~/backup.conf /etc/hostname
+
+=== lsblk ===
+lsblk
+lsblk -f
+lsblk -o NAME,SIZE,TYPE,MOUNTPOINT
+
+=== lsof ===
+lsof | grep deleted
+lsof -p PID
+
+=== man ===
+man ls
+man cp
+man mv
+man chmod
+man -k copy
+man ls > ls-manual.txt
+man 5 passwd
+man 1 passwd
+man command_name
+man -k keyword
+man command
+
+=== mkdir ===
+mkdir dirname
+mkdir project
+mkdir -p path/to/nested/directories
+mkdir -p project/src/main/java
+mkdir linux_practice
+mkdir backup
+mkdir test_dir
+mkdir ~/mybin
+mkdir test; cd test; touch file.txt
+mkdir backup && cp file.txt backup/
+cd /tmp && mkdir test && cd test && touch file.txt || echo "Something failed"
+mkdir "My Documents"
+mkdir testdir && echo "Directory created"
+mkdir testdir && echo "Created" || echo "Failed"
+cd /tmp && \
+mkdir lab5 && \
+cd lab5 && \
+touch file1.txt file2.txt && \
+ls -la || \
+echo "Something went wrong"
+mkdir -p test/deep/directory
+cd /tmp && \
+mkdir lab5_existing && \
+cd nonexistent_dir && \
+touch file.txt || \
+echo "Chain failed as expected"
+mkdir -p project/{src,docs,tests}/{2023,2024}
+mkdir globbing_test && cd globbing_test
+mkdir {src,docs,test}
+mkdir archive_test && cd archive_test
+mkdir -p project/{src,docs,config}
+mkdir restore_test
+mkdir links_test && cd links_test
+mkdir dd_test && cd dd_test
+mkdir extract_tar && tar -xf project.tar -C extract_tar/
+mkdir extract_bz2 && tar -xjf project.tar.bz2 -C extract_bz2/
+mkdir extract_zip && unzip project.zip -d extract_zip/
+mkdir temp_test && cd temp_test
+mkdir temp_archive && cd temp_archive
+mkdir temp_links && cd temp_links
+mkdir "$HOME/backup"
+mkdir -p "$backup_dir"
+mkdir script_test && cd script_test
+sudo mkdir /opt/project
+mkdir ~/permission_lab
+mkdir private shared public
+sudo mkdir /opt/shared_project
+mkdir ~/temp_shared
+mkdir -p ~/find_lab/{docs,images,scripts,logs}
+mkdir test_umask_dir
+sudo mkdir -p /opt/shared_project
+mkdir test_subdir
+mkdir special_examples
+mkdir -p "$PROJECT_DIR"
+mkdir -p "$PROJECT_DIR"/{src,docs,config,logs}
+mkdir -p "$BACKUP_DIR"
+
+=== mkhomedir_helper ===
+sudo mkhomedir_helper username
+
+=== more ===
+more filename.txt
+More content
+
+=== mount ===
+mount | grep $(df . | tail -1 | awk '{print $1}')
+
+=== mv ===
+mv oldname.txt newname.txt
+mv report.txt final-report.txt
+mv file.txt /path/to/destination/
+mv document.txt ~/Documents/
+mv report.txt ../archive/
+mv notes.txt ../
+
+=== mysql ===
+mysql -u root -p database_name < backup.sql
+
+=== mysqldump ===
+mysqldump -u root -p database_name > backup.sql
+mysqldump -u root -p --all-databases > all_databases.sql
+
+=== nano ===
+nano filename.txt
+nano ~/.bashrc
+nano hello-world.sh
+sudo nano /etc/systemd/system/myapp.service
+sudo nano /etc/cron.daily/backup
+
+=== nc ===
+NC='\033[0m'
+
+=== netstat ===
+netstat -tuln
+
+=== nice ===
+nice -n 10 command
+nice -n -5 command
+
+=== nmcli ===
+nmcli device status
+
+=== node ===
+node app.js
+
+=== nohup ===
+nohup command &
+
+=== nslookup ===
+nslookup google.com
+
+=== passwd ===
+my_shell=$(grep "^$USER:" /etc/passwd | cut -d: -f7)
+sudo passwd newuser
+passwd
+sudo passwd username
+sudo passwd -l username
+sudo passwd -u username
+sudo passwd -S username
+sudo passwd -e username
+sudo passwd alice
+sudo passwd bob
+sudo passwd charlie
+grep -E "(alice|bob|charlie)" /etc/passwd
+grep -E "/bin/(bash|sh|zsh|fish|csh|tcsh)$" /etc/passwd
+grep -E "/bin/(bash|sh|zsh|fish|csh|tcsh)$" /etc/passwd | wc -l
+sudo passwd -S alice bob charlie
+
+=== pgrep ===
+pgrep firefox
+pgrep -l ssh
+
+=== ping ===
+ping -c1 google.com || echo "No internet connection"
+ping google.com
+ping -c 4 google.com
+
+=== pkill ===
+pkill firefox
+sudo pkill -u username
+
+=== printenv ===
+printenv | head -20
+
+=== printf ===
+grep -v "^Name" employees.csv | cut -d, -f3 | \
+awk '{sum+=$1; count++} END {printf "%.2f\n", sum/count}'
+ps aux | awk 'NR>1 {mem+=$4; count++} END {printf "Average memory usage: %.2f%%\n", mem/count}'
+
+=== ps ===
+ps aux > processes.txt
+ps aux | wc -l
+ps aux | sort -k4 -nr | head -5
+ps aux | sort -k4 -nr | head -5 | tr -s ' ' | cut -d' ' -f4,11
+ps aux | head -n 1
+ps aux | grep -v "^USER" | sort -k4 -nr | head -5
+ps aux |
+ps aux --sort=-%mem | head -6
+ps aux --sort=-%cpu | head -6
+ps aux | \
+grep -v "^USER" | \
+awk '{print $4, $11}' | \
+sort -nr | \
+head -10
+ps aux | awk 'NR>1 {mem+=$4; count++} END {printf "Average memory usage: %.2f%%\n", mem/count}'
+ps aux | awk 'NR>1 {users[$1]++} END {for(user in users) printf "%s: %d processes\n", user, users[user]}'
+ps aux
+ps -ef
+ps aux --forest
+ps -u username
+ps aux | grep username
+ps aux --sort=-%cpu | head -10
+ps aux --sort=-%mem | head -10
+ps aux | grep bash | wc -l
+ps -e --no-headers | wc -l
+
+=== pv ===
+dd if=/dev/sda bs=4M | pv | dd of=backup.img bs=4M
+
+=== pwd ===
+pwd
+pwd; ls; date
+cd /tmp; ls; pwd
+pwd; date; whoami
+cd /tmp && pwd || echo "Could not change directory"
+cd /tmp && pwd && cd ~ && pwd
+
+=== python3 ===
+command -v python3 && echo "Python 3 available"
+command -v python3
+
+=== read ===
+read name
+read -p "Enter your age: " age
+read -p "Enter your name: " name
+read -p "Enter 'quit' to exit: " input
+while read -r line; do
+read -p "Enter your choice (1-3): " choice
+read -p "Enter a file extension: " ext
+read -p "Enter name: " name
+read -p "Name: " naam
+read -p "Time slot (e.g. 14:00-16:00): " tijdslot
+read -p "Date (YYYY-MM-DD): " datum
+read -p "How many recent entries to show? " aantal
+
+=== readlink ===
+readlink softlink.txt
+readlink ../test_link
+
+=== renice ===
+renice 5 PID
+renice -5 -u username
+
+=== rm ===
+rm filename.txt
+rm -i filename.txt
+rm -r directory_with_contents
+rm -rf directory
+rm nonexistent.txt 2>/dev/null || echo "File didn't exist"
+cd ~ && rm -rf /tmp/lab5 /tmp/lab5_existing
+rm *.tmp *~ *.bak
+rm hardlink.txt
+rm softlink.txt
+rm original.txt
+rm -rf globbing_test
+cd .. && rm -rf temp_test
+cd .. && rm -rf temp_archive
+cd .. && rm -rf temp_links
+rm test.dat
+rm ~/users.txt ~/groups.txt
+sudo rm -f /etc/sudoers.d/charlie
+sudo rm -f /etc/sudoers.d/developers
+sudo rm -f /etc/sudoers.d/alice-nginx
+rm -rf special_examples
+rm -f test_umask_*
+rm -f acl_test.txt
+rm -f xattr_test.txt
+rm -f selinux_test.txt
+
+=== rmdir ===
+rmdir empty_directory
+
+=== route ===
+route -n
+
+=== rpm ===
+rpm -qa
+
+=== rsync ===
+rsync -av --delete /home/ /backup/home/
+rsync -av /home/ user@backup-server:/backups/home/
+
+=== sar ===
+sar 1 10
+sar -u 1 10
+
+=== script.sh ===
+./script.sh
+
+=== sed ===
+sed 's/cat/dog/g'
+sed 's/old/new/' file.txt
+sed 's/old/new/g' file.txt
+sed 's/old/new/2' file.txt
+sed 's/old/new/gi' file.txt
+sed '/pattern/d' file.txt
+sed '1d' file.txt
+sed '$d' file.txt
+sed '1,5d' file.txt
+sed -n '1,5p' file.txt
+sed -n '/pattern/p' file.txt
+sed -i 's/old/new/g' file.txt
+sed -i.bak 's/old/new/g' file.txt
+sed -e 's/old1/new1/g' -e 's/old2/new2/g' file.txt
+sed 's|/old/path|/new/path|g' file.txt
+sed '1i\New first line' file.txt
+sed '$a\New last line' file.txt
+echo "User: john@example.com" | sed 's/User: \([^@]*\)@.*/Username: \1/'
+sed 's/User: \([^@]*\)@.*/Username: \1/' mixed_data.txt |
+sed -n 's/.*ID: \([0-9]\+\).*/\1/p' mixed_data.txt | sort -n
+sed 's/User: \([^@]*\)@.*/Username: \1/' mixed_data.txt | \
+grep "Username:"
+sed 's/\(User\|Admin\|Guest\): \([^@]*\)@\([^[:space:]]*\).*/Role: \1, Name: \2, Domain: \3/' mixed_data.txt
+sed 's/^\([^:]*\):.*/\1/' mixed_data.txt | sort | uniq -c
+echo "Hello World" | sed 's/\(.*\) \(.*\)/\2, \1/'
+echo "line1\nline2\nline3" | sed '2d'
+echo "apple,banana,cherry" | sed 's/,/\n/g'
+top -bn1 | grep "Cpu(s)" | awk '{print $2}' | sed 's/%us,//'
+find /boot -type f 2>/dev/null | sed 's/.*\.//' | sort | uniq -c | sort -nr
+
+=== service ===
+[Service]
+for service in "${services[@]}"; do
+
+=== set ===
+set
+set | grep VAR_NAME
+
+=== setfacl ===
+if command -v setfacl >/dev/null 2>&1; then
+setfacl -m u:alice:rw acl_test.txt 2>/dev/null || echo "ACL not supported or user alice doesn't exist"
+
+=== sh ===
+for ext in txt pdf jpg sh; do
+sh files: 1
+grep "/bin/bash\|/bin/sh" /etc/passwd
+grep -E "/bin/(bash|sh|zsh|fish|csh|tcsh)$" /etc/passwd
+grep -E "/bin/(bash|sh|zsh|fish|csh|tcsh)$" /etc/passwd | wc -l
+
+=== shell syntax ===
+MY_VARIABLE="Hello World"
+NAME="Linux Student"
+NUMBER=42
+MY_VAR="test"
+source ~/.bashrc
+. ~/.bashrc
+MY_NAME="Your Name"
+MY_COURSE="Linux Introduction"
+LOCAL_VAR="Only here"
+VAR="Hello World"
+MY_TEMP="Temporary"
+WRONG=Hello World
+CORRECT="Hello World"
+NAME="Linux"
+MESSAGE="Hello"
+PRICE="\$10"
+PATH_WIN="C:\\Users\\Admin"
+QUOTE='"Hello World"'
+RED='\033[31m'
+GREEN='\033[32m'
+RESET='\033[0m'
+fi
+if [ $? -eq 0 ]; then
+else
+COURSE="Introduction to Linux"
+for i in {1..3}; do
+done
+{
+}
+PID=$!
+NAME="Test User"
+name="Linux User"
+age=25
+name="Alice"
+today=$(date +%F)
+a=5
+b=3
+counter=1
+counter=$((counter + 1))
+username=${1:-guest}
+if [ $# -lt 2 ]; then
+source_file="$1"
+destination="$2"
+if [ "$age" -ge 18 ]; then
+elif [ "$age" -ge 13 ]; then
+if [ -d "$HOME/backup" ]; then
+if [ -z "$name" ]; then
+elif [ "$name" = "admin" ]; then
+if [ $# -lt 1 ]; then
+if [ "$age" -ge 18 ] && [ "$age" -le 65 ]; then
+if [ "$name" = "admin" ] || [ "$name" = "root" ]; then
+if [ ! -d "$HOME/backup" ]; then
+if [ ! -f "$1" ]; then
+for fruit in apple orange banana; do
+for i in {1..5}; do
+while [ $counter -le 5 ]; do
+if [ "$input" = "quit" ]; then
+for i in {0..20..2}; do
+for ((i=1; i<=5; i++)); do
+case $choice in
+case $ext in
+if [ $# -ne 1 ]; then
+folder="$1"
+backup_dir="$HOME/backups"
+if [ ! -d "$folder" ]; then
+backup_file="$backup_dir/$(basename "$folder")-$today.tar.gz"
+name="John"
+current_date=$(date)
+current_date=`date`
+if [ -x greeting.sh ]; then
+if [ -x count_files.sh ]; then
+if [ -x file_checker.sh ]; then
+if [ -x system_monitor.sh ]; then
+for user in alice bob charlie; do
+if [ "$group_count" -gt 2 ]; then
+for home in /home/*; do
+if [ -d "$home/.ssh" ]; then
+user=$(basename "$home")
+for group in developers testers project-alpha; do
+if [ -f /etc/ssh/sshd_config ]; then
+if [ -d ~/permission_lab ]; then
+if [ -d ~/find_lab ]; then
+if [ -d /opt/shared_project ]; then
+if [ -f security_report.txt ]; then
+[Unit]
+Description=My Application
+After=network.target
+User=myuser
+WorkingDirectory=/opt/myapp
+ExecStart=/opt/myapp/start.sh
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+[Install]
+WantedBy=multi-user.target
+BACKUP_DIR="/backups"
+SOURCE_DIRS="/home /etc /opt"
+for dir in $SOURCE_DIRS; do
+if [ -d "$dir" ]; then
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+if [ "$EUID" -ne 0 ]; then
+PROJECT_DIR="/opt/shared_project"
+REPORT_FILE="/tmp/system-setup-report.txt"
+services=("ssh" "nginx" "cron")
+LOG_FILE="/var/log/maintenance.log"
+BACKUP_DIR="/maintenance_backups"
+if [ -s /tmp/world_writable_files.txt ]; then
+if [ -z "$username" ]; then
+if [ $# -eq 0 ]; then
+case $opt in
+DEBUG=true
+case "$OPTARG" in
+if [[ condition ]]; then
+elif [[ condition ]]; then
+if [[ $# -eq 0 ]]; then
+if [[ "$1" == "-v" ]]; then
+case "$variable" in
+case "$1" in
+if [[ $# -gt 1 ]]; then
+elif [[ $# -eq 1 ]]; then
+elif [[ $# -gt 1 ]]; then
+if [[ $# -ne 1 ]]; then
+LOGFILE="/home/$USER/studylog.txt"
+timestamp=$(date "+%Y-%m-%d %H:%M")
+elif [[ "$1" == "-l" && $# -eq 1 ]]; then
+elif [[ "$1" == "-d" && $# -eq 1 ]]; then
+
+=== shopt ===
+shopt -s extglob
+shopt -s globstar
+
+=== sleep ===
+sleep 30 &
+sleep 10 &
+sleep 5 &
+echo "Starting"; sleep 2; echo "Done"
+sleep 15 &
+sleep $((i*2)) &
+sleep 5
+sleep 10&
+sleep 3 &
+sleep 1
+sleep 2m
+
+=== sort ===
+sort < unsorted.txt
+cat file.txt | \
+grep "pattern" | \
+sort | \
+uniq -c | \
+sort -nr
+tree project/ || find project/ -type f | sort
+tree restore_test/ || find restore_test/ -type f | sort
+cat /etc/passwd | grep bash | cut -d: -f1 | sort
+sort file.txt
+sort -r file.txt
+sort -n numbers.txt
+sort -nr numbers.txt
+sort -u file.txt
+sort -f names.txt
+sort -t: -k3 -n /etc/passwd
+sort -t, -k2 data.csv
+sort -k2 file.txt
+du -sh * | sort -h
+du -sh * | sort -hr | head -5
+ls -l | sort -k5 -nr | head -5
+ps aux | sort -k4 -nr | head -5
+sort logfile.txt
+sort fruit.txt | uniq -c | sort -nr
+sort file.txt | uniq
+sort file.txt | uniq -c
+sort file.txt | uniq -d
+sort file.txt | uniq -u
+cut -d: -f7 /etc/passwd | sort | uniq -c | sort -nr
+cut -d: -f7 /etc/passwd | sort | uniq | wc -l
+cut -d: -f4 /etc/passwd | sort | uniq -d
+grep "ERROR" log.txt | cut -d' ' -f4 | sort | uniq -c
+sort file1.txt > sorted1.txt
+sort file2.txt > sorted2.txt
+grep "404" access.log | cut -d' ' -f1 | sort | uniq -c | sort -nr | head -3
+grep "404" access.log | cut -d' ' -f1 | sort
+grep "404" access.log | cut -d' ' -f1 | sort | uniq -c
+sort |
+sort -nr |
+grep "/bin/bash$" /etc/passwd | cut -d: -f1 | sort
+ps aux | sort -k4 -nr | head -5 | tr -s ' ' | cut -d' ' -f4,11
+sort -nr
+sort -n |
+sort -n
+ps aux | grep -v "^USER" | sort -k4 -nr | head -5
+who | cut -d' ' -f1 | sort | uniq -c
+sort -k5 -nr |
+cut -d: -f1 /etc/passwd | sort -r
+sort -t: -k3 -n /etc/passwd | cut -d: -f1,3 | head -5
+cut -d: -f7 /etc/passwd | sort -u | wc -l
+cut -d: -f1 /etc/passwd | sort > ~/users.txt
+grep -v "^Name" employees.csv | \
+cut -d, -f2 | \
+sort | \
+uniq -c | \
+sort -nr
+grep -v "^Name" employees.csv | awk -F, '{print $2}' | sort | uniq -c | sort -nr
+grep -v "^Name" employees.csv | \
+cut -d, -f3 | \
+sort -n | \
+tail -3
+grep -v "^Name" employees.csv | cut -d, -f3 | sort -n | head -1
+grep -v "^Name" employees.csv | cut -d, -f3 | sort -n | tail -1
+grep -o '@[a-zA-Z0-9.-]\+\.[a-zA-Z]\{2,\}' mixed_data.txt | sort | uniq -c
+grep -o 'ID: [0-9]\+' mixed_data.txt | \
+cut -d' ' -f2 | \
+sort -n
+sed -n 's/.*ID: \([0-9]\+\).*/\1/p' mixed_data.txt | sort -n
+awk '{match($0, /ID: ([0-9]+)/, arr); if(arr[1]) print arr[1]}' mixed_data.txt | sort -n
+sed 's/^\([^:]*\):.*/\1/' mixed_data.txt | sort | uniq -c
+ps aux | \
+grep -v "^USER" | \
+awk '{print $4, $11}' | \
+sort -nr | \
+head -10
+who | awk '{print $1}' | sort | uniq | wc -l
+df -h | grep -v "^Filesystem" | \
+sort -k5 -nr | \
+head -5
+du -sh /* 2>/dev/null | sort -hr | head -10
+awk '{print $1}' access.log | sort | uniq -c | sort -nr
+awk '{print $6}' access.log | tr -d '"' | sort | uniq -c
+echo -e "10\n2\n1" | sort
+echo -e "10\n2\n1" | sort -n
+echo -e "3\n1\n2" | sort -n
+echo -e "apple\nbanana\napple" | sort | uniq -c | sort -nr
+cut -d: -f1 /etc/group | sort
+tree ~/find_lab 2>/dev/null || find ~/find_lab -type f | sort
+find . -type f -exec stat -c "%s %n" {} \; | sort -n
+du -sh /* | sort -hr
+ls -la /etc | sort -k5 -n
+cat /etc/passwd | sort
+ls -la /usr/share | tee listing.txt | sort -k5 -n
+sort -n file.txt
+sort -nr file.txt
+sort -t':' -k3 -n file.txt
+sort file.txt | uniq -c | sort -nr
+ls -l /tmp | sort -k5 -n
+ls -l /tmp | sort -k5 -rn
+ls -la /usr/share | tee details.txt | sort -k5 -n
+sort words.txt | uniq -c | sort -nr
+find /boot -type f 2>/dev/null | sed 's/.*\.//' | sort | uniq -c | sort -nr
+ls -l /var/log | sort -k5 -rn
+
+=== ss ===
+ss -tuln
+ss -tup
+ss -tuln | wc -l
+
+=== stat ===
+stat filename.txt
+stat original.txt
+stat file.txt
+stat hardlink.txt
+stat softlink.txt
+stat original.txt hardlink.txt | grep Size
+stat -c%s *.file
+stat -c "%a %n" private/ private/secret.txt
+stat -c "%a %n" shared/ shared/team.txt
+stat -c "%a %n" public/ public/readme.txt
+stat -c "%a %n" /opt/shared_project
+stat -c "File: %n, Group: %G" test_file.txt
+stat -c "%a %n" ~/temp_shared
+
+=== su ===
+su - alice
+su -
+sudo su
+sudo su -
+su - $USER
+
+=== sudo ===
+sudo su
+sudo apt update
+sudo -u postgres psql
+sudo -i
+sudo -s
+alias update='sudo apt update && sudo apt upgrade'
+sudo apt update && sudo apt install nginx && sudo systemctl start nginx
+sudo cat /etc/shadow
+sudo : x : 27 : john,alice
+sudo adduser newuser
+sudo useradd -m -s /bin/bash newuser
+sudo passwd newuser
+sudo useradd -m -s /bin/bash -c "Alice Johnson" alice
+sudo useradd -m -s /bin/bash -G sudo,developers newuser
+sudo passwd username
+sudo passwd -l username
+sudo passwd -u username
+sudo passwd -S username
+sudo passwd -e username
+sudo usermod -aG developers username
+sudo usermod -c "New Name" username
+sudo usermod -s /bin/zsh username
+sudo usermod -L username
+sudo usermod -U username
+sudo usermod -l newname oldname
+sudo usermod -d /new/home -m username
+sudo usermod -g newgroup username
+sudo usermod -e 2027-06-30 username
+sudo userdel username
+sudo userdel -r username
+sudo groupadd developers
+sudo usermod -aG developers alice
+sudo usermod -aG developers bob
+sudo usermod -aG developers student
+sudo usermod -aG developers "$user"
+sudo groupadd -g 2000 projectx
+sudo groupadd -r servicegroup
+sudo groupmod -n newname oldname
+sudo groupmod -g 2500 groupname
+sudo gpasswd -A alice developers
+sudo delgroup groupname
+sudo command
+sudo -u alice command
+sudo !!
+sudo -l
+sudo su -
+sudo usermod -aG sudo alice
+sudo visudo
+sudo visudo -f /etc/sudoers.d/charlie
+sudo visudo -c
+sudo useradd -m -s /bin/bash alice
+sudo useradd -m -s /bin/bash bob
+sudo useradd -m -s /bin/bash charlie
+sudo passwd alice
+sudo passwd bob
+sudo passwd charlie
+sudo usermod -c "Alice Johnson" alice
+sudo usermod -aG sudo bob
+sudo groupadd testers
+sudo groupadd project-alpha
+sudo usermod -aG testers charlie
+sudo usermod -aG project-alpha alice
+sudo usermod -aG project-alpha charlie
+sudo whoami
+sudo -u charlie sudo systemctl status ssh
+sudo cut -d: -f1,2 /etc/shadow | grep ":$"
+sudo grep "Failed password" /var/log/auth.log | tail -10
+sudo usermod -L -s /usr/sbin/nologin username
+sudo usermod -U -s /bin/bash username
+sudo chage -l username
+sudo chage -M 90 -m 7 -W 7 username
+sudo chage -d 0 username
+sudo chage -E 2027-06-30 username
+sudo apt install libpam-pwquality
+sudo faillock --user username
+sudo faillock --user username --reset
+sudo chmod 750 /home/username
+sudo -l -U username
+echo "alice:alice123" | sudo chpasswd
+echo "bob:bob123" | sudo chpasswd
+echo "charlie:charlie123" | sudo chpasswd
+sudo cat /etc/shadow | grep alice
+sudo usermod -s /bin/zsh charlie
+sudo usermod -e 2024-12-31 alice
+sudo -u bob sudo whoami
+sudo chage -l alice
+sudo gpasswd -M alice,bob developers
+sudo -V | head -5
+sudo -u alice sudo whoami
+sudo -u alice sudo -l
+sudo bash -c 'echo "charlie ALL=(ALL) NOPASSWD: /usr/bin/systemctl status *" >> /etc/sudoers.d/charlie'
+sudo cat /etc/sudoers.d/charlie
+sudo bash -c 'echo "%developers ALL=(ALL) /usr/bin/apt update, /usr/bin/apt upgrade" >> /etc/sudoers.d/developers'
+sudo bash -c 'echo "alice ALL=(ALL) NOPASSWD: /bin/systemctl restart nginx" >> /etc/sudoers.d/alice-nginx'
+sudo tail -10 /var/log/auth.log | grep sudo
+sudo rm -f /etc/sudoers.d/charlie
+sudo rm -f /etc/sudoers.d/developers
+sudo rm -f /etc/sudoers.d/alice-nginx
+sudo awk -F: '$2 == "" {print $1}' /etc/shadow
+sudo awk -F: '$2 == "*" || $2 == "!" {print $1}' /etc/shadow
+sudo passwd -S alice bob charlie
+sudo grep "sudo:" /var/log/auth.log | tail -5
+sudo grep "sshd.*Accepted" /var/log/auth.log | tail -5
+sudo usermod -aG sudo username
+sudo mkhomedir_helper username
+sudo userdel username && sudo useradd -m username
+sudo chown alice file.txt
+sudo chown alice:developers file.txt
+sudo chown :developers file.txt
+sudo chown alice: file.txt
+sudo chown -R alice:alice /home/alice
+sudo chgrp -R developers project/
+sudo chown -R www-data:www-data /var/www/html/
+sudo chown -R alice:alice /home/alice/
+sudo chown -R :developers /opt/project/
+sudo chmod -R g+w /opt/project/
+sudo mkdir /opt/project
+sudo chgrp developers /opt/project
+sudo chmod 2775 /opt/project
+sudo apt install plocate
+sudo updatedb
+sudo timedatectl set-time "2024-01-15 14:30:00"
+sudo apt install ncal
+sudo useradd -m -s /bin/bash testuser
+sudo -u testuser ls /tmp/permission_lab/private
+sudo usermod -aG developers $USER
+sudo mkdir /opt/shared_project
+sudo chgrp developers /opt/shared_project
+sudo chmod 2775 /opt/shared_project
+sudo find /usr -perm -4000 -type f 2>/dev/null | head -10
+sudo find /home -nouser 2>/dev/null
+if sudo useradd -m testuser 2>/dev/null; then
+sudo -u testuser cat private/secret.txt 2>&1 || echo "Expected: Permission denied for private file"
+sudo -u testuser cat public/readme.txt 2>&1 && echo "Success: Public file accessible"
+sudo userdel -r testuser 2>/dev/null
+sudo mkdir -p /opt/shared_project
+sudo groupadd developers 2>/dev/null || echo "Developers group already exists"
+sudo find /usr -perm -2000 -type f 2>/dev/null | head -10
+sudo find /usr -perm -6000 -type f 2>/dev/null
+sudo find /home -nouser 2>/dev/null | head -5
+sudo find /home -nogroup 2>/dev/null | head -5
+sudo find /etc -type f -mtime -7 2>/dev/null | head -10
+sudo find /home -name ".*" -type f 2>/dev/null | head -10
+sudo find /usr -type f -exec getcap {} \; 2>/dev/null | grep -v "=" | head -5
+sudo pkill -u username
+sudo systemctl start ssh
+sudo systemctl stop ssh
+sudo systemctl restart ssh
+sudo systemctl reload ssh
+sudo systemctl enable ssh
+sudo systemctl disable ssh
+sudo systemctl enable --now ssh
+sudo nano /etc/systemd/system/myapp.service
+sudo systemctl daemon-reload
+sudo systemctl enable myapp
+sudo systemctl start myapp
+sudo systemctl set-default multi-user.target
+sudo systemctl set-default graphical.target
+sudo systemctl isolate rescue.target
+sudo systemctl isolate multi-user.target
+sudo crontab -e -u username
+sudo nano /etc/cron.daily/backup
+sudo chmod +x /etc/cron.daily/backup
+sudo ip addr add 192.168.1.100/24 dev eth0
+sudo ip route add default via 192.168.1.1
+sudo ip link set eth0 up
+sudo ip link set eth0 down
+sudo systemctl status ssh
+sudo ufw status
+sudo ufw enable
+sudo ufw allow ssh
+sudo ufw allow 80/tcp
+sudo ufw deny 23/tcp
+sudo tail -f /var/log/syslog
+sudo journalctl
+sudo journalctl -u ssh
+sudo journalctl -f
+sudo journalctl --since "1 hour ago"
+sudo logrotate -f /etc/logrotate.conf
+sudo apt upgrade
+sudo apt install package
+sudo apt remove package
+sudo apt autoremove
+sudo apt search keyword
+sudo yum update
+sudo dnf update
+sudo dnf install package
+sudo dnf remove package
+sudo unattended-upgrade --dry-run
+sudo apt update && sudo apt upgrade -y
+sudo dd if=/dev/sda of=/backup/disk_image.img bs=4M status=progress
+sudo dd if=/dev/sda bs=4M | gzip > /backup/disk_image.img.gz
+sudo gunzip -c /backup/disk_image.img.gz | dd of=/dev/sda bs=4M
+sudo -u "$username" bash << EOF
+
+=== sync ===
+sync
+dd if=ubuntu.iso of=/dev/sdd bs=4M status=progress && sync
+SYNC
+
+=== system_dashboard.sh ===
+./system_dashboard.sh
+
+=== system_info.sh ===
+./system_info.sh
+
+=== system_maintenance_test.sh ===
+./system_maintenance_test.sh
+
+=== system_monitor.sh ===
+./system_monitor.sh
+
+=== systemctl ===
+sudo apt update && sudo apt install nginx && sudo systemctl start nginx
+sudo -u charlie sudo systemctl status ssh
+systemctl status ssh
+systemctl status nginx
+systemctl status --all
+sudo systemctl start ssh
+sudo systemctl stop ssh
+sudo systemctl restart ssh
+sudo systemctl reload ssh
+sudo systemctl enable ssh
+sudo systemctl disable ssh
+sudo systemctl enable --now ssh
+systemctl list-units --type=service
+systemctl list-units --state=failed
+systemctl list-unit-files --type=service
+sudo systemctl daemon-reload
+sudo systemctl enable myapp
+sudo systemctl start myapp
+systemctl get-default
+sudo systemctl set-default multi-user.target
+sudo systemctl set-default graphical.target
+sudo systemctl isolate rescue.target
+sudo systemctl isolate multi-user.target
+systemctl status NetworkManager
+sudo systemctl status ssh
+systemctl enable nginx
+systemctl start nginx
+systemctl enable fail2ban
+systemctl start fail2ban
+systemctl is-active nginx ssh cron
+if systemctl is-active --quiet "$service"; then
+
+=== tail ===
+tail filename.txt
+tail -20 filename.txt
+history | tail -5
+history | tail -10
+tail -f syslog
+tail -f /var/log/*.log
+tail -3
+head -1 employees.csv && tail -n +2 employees.csv | cut -d, -f1,3
+grep -v "^Name" employees.csv | \
+cut -d, -f3 | \
+sort -n | \
+tail -3
+grep -v "^Name" employees.csv | cut -d, -f3 | sort -n | tail -1
+sudo grep "Failed password" /var/log/auth.log | tail -10
+sudo tail -10 /var/log/auth.log | grep sudo
+sudo grep "sudo:" /var/log/auth.log | tail -5
+sudo grep "sshd.*Accepted" /var/log/auth.log | tail -5
+mount | grep $(df . | tail -1 | awk '{print $1}')
+sudo tail -f /var/log/syslog
+df -h / | tail -1 | awk '{printf "Used: %s/%s (%s)\n", $3, $2, $5}'
+tail -n 5 file.txt
+tail -n +3 file.txt
+ls -ltr /tmp | tail -n +2
+tail -n 3 /var/log/dpkg.log
+tail -n "$aantal" "$LOGFILE"
+
+=== tar ===
+tar -cf archive.tar file1 file2 directory/
+tar -czf archive.tar.gz file1 file2 directory/
+tar -czf archive.tgz file1 file2 directory/
+tar -cjf archive.tar.bz2 file1 file2 directory/
+tar -cJf archive.tar.xz file1 file2 directory/
+tar -tf archive.tar
+tar -tzf archive.tar.gz
+tar -xf archive.tar
+tar -xzf archive.tar.gz
+tar -xzf archive.tar.gz -C /path/to/destination/
+tar -xzf archive.tar.gz file1.txt directory/file2.txt
+tar -czf home_backup_$(date +%Y%m%d).tar.gz ~
+tar -czf backup.tar.gz --exclude='*.tmp' --exclude='*.log' /home/user/
+tar -xzf large_archive.tar.gz -v
+tar -czf archive.tar.gz files/ && tar -tzf archive.tar.gz
+tar -czf - large_directory/ | split -b 1G - archive.tar.gz.part_
+tar -cf project.tar project/
+tar -czf project.tar.gz project/
+tar -cjf project.tar.bz2 project/
+tar -xzf project.tar.gz -C restore_test/
+tar -czf clean_project.tar.gz --exclude='*.tmp' project/
+tar -cvf project_verbose.tar project/
+mkdir extract_tar && tar -xf project.tar -C extract_tar/
+mkdir extract_bz2 && tar -xjf project.tar.bz2 -C extract_bz2/
+tar -czf clean_project.tar.gz --exclude='*.tmp' --exclude='*~' project/
+tar -tzf clean_project.tar.gz | grep -E '\.(tmp|~)$'
+tar -czf source_only.tar.gz --exclude='docs' --exclude='config' project/
+tar -czf docs_only.tar.gz project/docs/
+tar -czf backup_$(date +%Y%m%d_%H%M%S).tar.gz \
+--exclude-vcs \
+--exclude='*.tmp' \
+--exclude='*.log' \
+~/important_project/
+tar -xzf archive.tar.gz --keep-old-files
+tar -czf test.tar.gz test.txt
+tar -tzf test.tar.gz
+tar -czf "$backup_file" "$folder"
+tar -czf /backups/daily-$(date +%Y%m%d).tar.gz /home /etc
+tar -czf backup-$(date +%Y%m%d).tar.gz /home /etc
+tar --exclude='*.tmp' --exclude='*.log' -czf backup.tar.gz /home
+tar -czf "$BACKUP_DIR/$(basename $dir)_$DATE.tar.gz" "$dir"
+tar -czf "$BACKUP_DIR/config_backup_$(date +%Y%m%d).tar.gz" /etc
+
+=== tee ===
+ls -l | tee output.txt
+ls -l | tee file1.txt file2.txt
+date | tee -a logfile.txt
+ls -la | tee directory_listing.txt | wc -l
+cat /etc/passwd | tee users_backup.txt | head -5
+echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
+command | tee file.txt
+command | tee file.txt | next
+command | tee -a file.txt
+ls -la /usr/share | tee listing.txt | sort -k5 -n
+ls -la /usr/share | tee details.txt | sort -k5 -n
+find /etc -name "*.conf" 2>/dev/null | tee conf_files.txt | wc -l
+
+=== test_environment_setup.sh ===
+./test_environment_setup.sh
+
+=== test_script.sh ===
+./test_script.sh
+
+=== test_suid.sh ===
+./test_suid.sh
+
+=== time ===
+time dd if=1MB.file of=copy_1K.file bs=1K
+time dd if=1MB.file of=copy_64K.file bs=64K
+time ls -la /etc
+
+=== timedatectl ===
+sudo timedatectl set-time "2024-01-15 14:30:00"
+
+=== top ===
+top
+top -o %CPU
+top -bn1 | grep "Cpu(s)" | awk '{print $2}' | sed 's/%us,//'
+
+=== touch ===
+touch filename.txt
+touch file1.txt file2.txt file3.txt
+touch notes.txt commands.txt practice.txt
+touch my file.txt
+touch "my file.txt"
+touch 'my file.txt'
+touch my\ file.txt
+mkdir test; cd test; touch file.txt
+cd /tmp && mkdir test && cd test && touch file.txt || echo "Something failed"
+touch file\ with\ spaces.txt
+touch "important file.txt"
+cd /tmp && \
+mkdir lab5 && \
+cd lab5 && \
+touch file1.txt file2.txt && \
+ls -la || \
+echo "Something went wrong"
+touch my\ important\ file.txt
+touch 'another file.txt'
+touch newfile.txt && echo "File created successfully"
+cd /tmp && \
+mkdir lab5_existing && \
+cd nonexistent_dir && \
+touch file.txt || \
+echo "Chain failed as expected"
+touch file{1,2,3}.txt
+touch {backup,config,log}.txt
+touch file{1..10}.txt
+touch test{001..100}.log
+touch file{a..z}.txt
+touch {backup,restore}_{2023,2024}.txt
+touch {backup,config,temp}.log
+touch test{a..e}.dat
+touch image{01..05}.{jpg,png}
+touch src/*.c docs/*.md test/*.py
+touch src/main.c src/utils.c src/header.h
+touch docs/readme.md docs/manual.pdf docs/changelog.txt
+touch test/test1.py test/test2.py test/runner.sh
+touch file{1..5}.{txt,log}
+touch file{1..5}.txt
+touch document{1..3}.pdf
+touch image{1..2}.jpg
+touch data{1..2}.csv
+touch script{1..2}.sh
+touch empty_file.txt
+touch test_file
+touch private/secret.txt shared/team.txt public/readme.txt
+touch test_file.txt
+touch ~/find_lab/docs/file{1..5}.txt
+touch ~/find_lab/images/photo{1..3}.jpg
+touch ~/find_lab/scripts/script{1..2}.sh
+touch ~/find_lab/logs/app.log ~/find_lab/logs/error.log
+touch test_umask_file
+touch restrictive_file.txt
+touch standard_file.txt
+touch user1_file.txt
+touch combined_file
+touch ~/find_lab/docs/manual.pdf
+touch ~/find_lab/docs/readme.md
+touch ~/find_lab/images/image{4..6}.png
+touch ~/find_lab/scripts/backup.py
+touch ~/find_lab/logs/access.log
+touch ~/find_lab/logs/debug.log
+touch -t 202401150800 ~/find_lab/old_file.txt
+touch ~/find_lab/new_file.txt
+touch acl_test.txt
+touch xattr_test.txt
+touch selinux_test.txt
+
+=== tr ===
+echo $PATH | tr ':' '\n'
+echo $PATH | tr ':' '\n' | head -5
+ls -l /etc/passwd | tr -s ' ' | cut -d' ' -f5,9
+tr 'abc' 'xyz'
+echo "hello world" | tr 'a-z' 'A-Z'
+echo "hello world" | tr '[:lower:]' '[:upper:]'
+echo "HELLO WORLD" | tr 'A-Z' 'a-z'
+echo "hello world" | tr ' ' '_'
+echo "hello,world" | tr ',' ' '
+echo "$PATH" | tr ':' '\n'
+echo "hello world" | tr -d ' '
+echo "abc123def" | tr -d '0-9'
+echo "Hello123World!" | tr -d '[:digit:]'
+echo "Hello, World!" | tr -d '[:punct:]'
+tr -s ' '
+echo "aaaabbbbcccc" | tr -s 'abc'
+df -h | tr -s ' ' | cut -d' ' -f1,5
+tr -d '\r' < windows.txt > linux.txt
+tr '\t' ',' < data.tsv
+echo "file name with spaces.txt" | tr ' ' '_'
+tr -s '\n' < file.txt
+echo "Hello, World! 123" | tr -cd '[:alnum:]'
+echo "hello" | tr 'a-zA-Z' 'n-za-mN-ZA-M'
+tr '[:upper:]' '[:lower:]' |
+tr -d '[:punct:]' |
+tr ' ' '\n' |
+ps aux | sort -k4 -nr | head -5 | tr -s ' ' | cut -d' ' -f4,11
+tr '[:lower:]' '[:upper:]' < mixed_data.txt |
+tr -d '()' |
+tr -s ' ' |
+cut -d: -f1 /etc/passwd | head -5 | tr 'a-z' 'A-Z'
+cut -d: -f1 /etc/passwd | head -5 | tr '[:lower:]' '[:upper:]'
+echo $PATH | tr ':' '\n' | wc -l
+date +%F | tr -d '-'
+ls -l /etc/passwd /etc/group /etc/hostname | tr -s ' ' | cut -d' ' -f5,9
+awk '{for(i=1;i<=NF;i++) if($i ~ /@/) print $i}' mixed_data.txt | tr -d '()'
+tr '[:lower:]' '[:upper:]' < mixed_data.txt | \
+tr -d '()' | \
+tr -s ' '
+tr -d '[:digit:]' < mixed_data.txt
+tr '[:space:]' '_' < mixed_data.txt
+tr -c '[:alnum:]\n' ' ' < mixed_data.txt
+tr -cd '[:alpha:]' < mixed_data.txt | wc -c
+tr -cd '[:digit:]' < mixed_data.txt | wc -c
+awk '{print $6}' access.log | tr -d '"' | sort | uniq -c
+echo "name;age,city|country" | tr ';,|' '\t' | cut -f1,3
+echo "Hello World" | tr 'a-z' 'A-Z'
+echo "Hello World" | tr 'hello' 'HELLO'
+getent group sudo | cut -d: -f4 | tr ',' '\n'
+tr 'a-z' 'A-Z' < file.txt
+tr ' ' '_' < file.txt
+tr -d '\n' < file.txt
+tr -d ' ' < file.txt
+tr -s ' ' < file.txt
+tr 'a-z' 'A-Z' < names.txt > upper.txt
+tr -d '\n' < sentence.txt | tr ' ' '_' > oneline.txt
+tr -d ':' < data.txt
+
+=== traceroute ===
+traceroute google.com
+
+=== tree ===
+tree project/ || find project/ -type f | sort
+tree restore_test/ || find restore_test/ -type f | sort
+tree ~/find_lab 2>/dev/null || find ~/find_lab -type f | sort
+
+=== true ===
+while true; do
+true
+
+=== type ===
+type command_name
+type ls
+type cd
+type -a command_name
+type ll
+type -a echo
+type bash
+type echo
+type -a test
+type -t ls
+type -t cd
+type grep >/dev/null && echo "grep available" || echo "grep not found"
+type ls cd echo which
+Type=simple
+
+=== ufw ===
+sudo ufw status
+sudo ufw enable
+sudo ufw allow ssh
+sudo ufw allow 80/tcp
+sudo ufw deny 23/tcp
+ufw --force enable
+ufw allow ssh
+ufw allow http
+ufw allow https
+
+=== umask ===
+umask
+umask -S
+umask 022
+umask 077
+
+=== unalias ===
+unalias ll
+unalias grep
+unalias -a
+unalias c
+unalias ll h
+
+=== uname ===
+uname -a
+
+=== unattended-upgrade ===
+sudo unattended-upgrade --dry-run
+
+=== uniq ===
+cat file.txt | \
+grep "pattern" | \
+sort | \
+uniq -c | \
+sort -nr
+sort fruit.txt | uniq -c | sort -nr
+sort file.txt | uniq
+sort file.txt | uniq -c
+sort file.txt | uniq -d
+sort file.txt | uniq -u
+cut -d: -f7 /etc/passwd | sort | uniq -c | sort -nr
+cut -d: -f7 /etc/passwd | sort | uniq | wc -l
+cut -d: -f4 /etc/passwd | sort | uniq -d
+grep "ERROR" log.txt | cut -d' ' -f4 | sort | uniq -c
+grep "404" access.log | cut -d' ' -f1 | sort | uniq -c | sort -nr | head -3
+grep "404" access.log | cut -d' ' -f1 | sort | uniq -c
+uniq -c |
+who | cut -d' ' -f1 | sort | uniq -c
+grep -v "^Name" employees.csv | \
+cut -d, -f2 | \
+sort | \
+uniq -c | \
+sort -nr
+grep -v "^Name" employees.csv | awk -F, '{print $2}' | sort | uniq -c | sort -nr
+grep -o '@[a-zA-Z0-9.-]\+\.[a-zA-Z]\{2,\}' mixed_data.txt | sort | uniq -c
+sed 's/^\([^:]*\):.*/\1/' mixed_data.txt | sort | uniq -c
+who | awk '{print $1}' | sort | uniq | wc -l
+awk '{print $1}' access.log | sort | uniq -c | sort -nr
+awk '{print $6}' access.log | tr -d '"' | sort | uniq -c
+echo -e "apple\nbanana\napple" | sort | uniq -c | sort -nr
+sort file.txt | uniq -c | sort -nr
+sort words.txt | uniq -c | sort -nr
+find /boot -type f 2>/dev/null | sed 's/.*\.//' | sort | uniq -c | sort -nr
+
+=== unzip ===
+unzip archive.zip
+unzip archive.zip -d destination/
+unzip -l archive.zip
+unzip -t archive.zip
+mkdir extract_zip && unzip project.zip -d extract_zip/
+
+=== updatedb ===
+sudo updatedb
+
+=== uptime ===
+uptime
+
+=== user_environment_setup.sh ===
+./user_environment_setup.sh sample
+
+=== useradd ===
+sudo useradd -m -s /bin/bash newuser
+sudo useradd -m -s /bin/bash -c "Alice Johnson" alice
+sudo useradd -m -s /bin/bash -G sudo,developers newuser
+sudo useradd -m -s /bin/bash alice
+sudo useradd -m -s /bin/bash bob
+sudo useradd -m -s /bin/bash charlie
+sudo userdel username && sudo useradd -m username
+sudo useradd -m -s /bin/bash testuser
+if sudo useradd -m testuser 2>/dev/null; then
+useradd -m -s /bin/bash -G developers "$user"
+useradd -m -s /bin/bash -G webadmin webadmin
+useradd -m -s /bin/bash -c "$fullname" "$username"
+
+=== userdel ===
+sudo userdel username
+sudo userdel -r username
+sudo userdel username && sudo useradd -m username
+sudo userdel -r testuser 2>/dev/null
+
+=== usermod ===
+sudo usermod -aG developers username
+sudo usermod -c "New Name" username
+sudo usermod -s /bin/zsh username
+sudo usermod -L username
+sudo usermod -U username
+sudo usermod -l newname oldname
+sudo usermod -d /new/home -m username
+sudo usermod -g newgroup username
+sudo usermod -e 2027-06-30 username
+sudo usermod -aG developers alice
+sudo usermod -aG developers bob
+sudo usermod -aG developers student
+sudo usermod -aG developers "$user"
+sudo usermod -aG sudo alice
+sudo usermod -c "Alice Johnson" alice
+sudo usermod -aG sudo bob
+sudo usermod -aG testers charlie
+sudo usermod -aG project-alpha alice
+sudo usermod -aG project-alpha charlie
+sudo usermod -L -s /usr/sbin/nologin username
+sudo usermod -U -s /bin/bash username
+sudo usermod -s /bin/zsh charlie
+sudo usermod -e 2024-12-31 alice
+sudo usermod -aG sudo username
+sudo usermod -aG developers $USER
+usermod -aG sudo webadmin
+
+=== visudo ===
+sudo visudo
+sudo visudo -f /etc/sudoers.d/charlie
+sudo visudo -c
+
+=== vmstat ===
+vmstat 1
+vmstat 1 10
+vmstat -m
+
+=== w ===
+w
+
+=== wait ===
+wait
+
+=== wc ===
+ls | wc -l
+wc -l processes.txt
+wc < textfile.txt
+ls; wc -l *.txt; echo "Files processed"
+ls **/*.{py,sh} 2>/dev/null | wc -l
+ls *.txt | wc -l
+ls file[1-3].* | wc -l
+ls -la | tee directory_listing.txt | wc -l
+wc /etc/hostname
+wc file.txt
+wc -l file.txt
+wc -w file.txt
+wc -c file.txt
+wc -m file.txt
+wc -l *.txt
+wc -l /etc/passwd
+wc -l < /etc/passwd
+ps aux | wc -l
+grep "error" log.txt | wc -l
+ls /etc | wc -l
+cut -d: -f7 /etc/passwd | sort | uniq | wc -l
+grep "^$(date +%F)" /var/log/syslog | grep -i "error" | wc -l
+cat /etc/passwd | wc -l
+wc /etc/os-release
+wc -l -w -c /etc/os-release
+echo $PATH | tr ':' '\n' | wc -l
+cut -d: -f7 /etc/passwd | sort -u | wc -l
+comm -23 ~/users.txt ~/groups.txt | wc -l
+wc -l sample.log
+tr -cd '[:alpha:]' < mixed_data.txt | wc -c
+tr -cd '[:digit:]' < mixed_data.txt | wc -c
+who | awk '{print $1}' | sort | uniq | wc -l
+who | wc -l
+wc -lwc *.txt 2>/dev/null || echo "No .txt files found"
+user_count=$(who | wc -l)
+wc -l "$file"
+count=$(ls *.$ext 2>/dev/null | wc -l)
+wc -l *.sh
+grep -E "/bin/(bash|sh|zsh|fish|csh|tcsh)$" /etc/passwd | wc -l
+awk -F: '$3 < 1000 {print $1}' /etc/passwd | wc -l
+awk -F: '$3 >= 1000 {print $1}' /etc/passwd | wc -l
+group_count=$(groups "$user" 2>/dev/null | wc -w)
+key_count=$(find "$home/.ssh" -name "*.pub" 2>/dev/null | wc -l)
+find . -type f | wc -l
+find . -name "*.txt" | wc -l
+find ~/find_lab -type f | wc -l | xargs echo "Files created:"
+wc -l security_report.txt
+ss -tuln | wc -l
+echo "Logged in users: $(who | wc -l)"
+ps aux | grep bash | wc -l
+grep -i "error" app.log | wc -l
+ps -e --no-headers | wc -l
+find /etc -type f 2>/dev/null | wc -l
+ls /usr/bin | wc -l
+find /etc -name "*.conf" 2>/dev/null | tee conf_files.txt | wc -l
+echo "$(ps -e --no-headers | wc -l)@$(basename $SHELL)@$(hostname)" >> ~/processinfo.txt
+echo "$USER:$(date +%Y-%m-%d):$(ls /etc | wc -l)" >> ~/sysinfo.txt
+find /var/log -type f 2>/dev/null | wc -l
+grep -i "error" /var/log/dpkg.log | wc -l
+
+=== wget ===
+wget https://example.com/file.txt
+wget -O newname.txt https://example.com/file.txt
+wget --progress=bar https://example.com/largefile.zip
+
+=== whatis ===
+whatis command
+
+=== whereis ===
+whereis ls
+
+=== which ===
+which ls
+which command_name
+which python
+which cat
+which bash
+which hello.sh
+which python3
+which grep
+which python3 || echo "Python 3 not installed"
+which nonexistent
+which python3 && echo "Python3 found" || echo "Python3 not installed"
+
+=== who ===
+who
+who am i
+who | cut -d' ' -f1 | sort | uniq -c
+who -u
+who | awk '{print $1}' | sort | uniq | wc -l
+who | wc -l
+
+=== whoami ===
+whoami
+pwd; date; whoami
+sudo whoami
+sudo -u bob sudo whoami
+sudo -u alice sudo whoami
+
+=== xargs ===
+find . -type f | xargs file
+find . -type f -print0 | xargs -0 ls -la | head -5
+find . -name "*.txt" | xargs wc -l
+find ~/find_lab -type f | wc -l | xargs echo "Files created:"
+cat filenames.txt | xargs touch
+cat filenames.txt | xargs -n 1 touch ~/
+cat filenames.txt | xargs -I{} touch ~/{}
+cat newfiles.txt | xargs -I{} touch ~/{}
+cat dirs_to_remove.txt | xargs rmdir
+
+=== yum ===
+sudo yum update
+
+=== zip ===
+zip archive.zip file1 file2 directory/
+zip -9 archive.zip file1 file2
+zip archive.zip newfile.txt
+zip -r project.zip project/
+
+=== SCRIPTS ===
+#!/bin/bash
+
+echo "Code here"
+#!/bin/bash
+
+echo "Starting backup at $(date)"
+#!/bin/bash
+
+name="Linux User"
+age=25
+
+echo "Hello, $name"
+echo "You are $age years old"
+echo "File: ${name}.txt"
+name="Alice"
+echo "Hello $name"
+echo 'Hello $name'
+#!/bin/bash
+
+today=$(date +%F)
+user_count=$(who | wc -l)
+my_shell=$(grep "^$USER:" /etc/passwd | cut -d: -f7)
+
+echo "Today is: $today"
+echo "Users logged in: $user_count"
+echo "My login shell: $my_shell"
+#!/bin/bash
+
+a=5
+b=3
+echo "Sum: $((a + b))"
+echo "Product: $((a * b))"
+echo "Division: $((10 / 3))"
+
+counter=1
+counter=$((counter + 1))
+echo "Current user: $USER"
+echo "Home directory: $HOME"
+export MY_VAR="visible for child processes"
+
+username=${1:-guest}
+#!/bin/bash
+
+echo "What's your name?"
+read name
+echo "Hello, $name!"
+
+read -p "Enter your age: " age
+echo "You are $age years old"
+./ask.sh
+#!/bin/bash
+
+echo "Script name: $0"
+echo "Hello $1, you are $2 years old"
+echo "You gave $# arguments: $@"
+./greet.sh Alice 25
+#!/bin/bash
+
+if [ $# -lt 2 ]; then
+    echo "Usage: $0 <source> <destination>"
+    exit 1
+fi
+
+source_file="$1"
+destination="$2"
+
+cp "$source_file" "$destination"
+echo "Copied $source_file to $destination"
+#!/bin/bash
+
+read -p "Enter your age: " age
+
+if [ "$age" -ge 18 ]; then
+    echo "You are an adult"
+elif [ "$age" -ge 13 ]; then
+    echo "You are a teenager"
+else
+    echo "You are a child"
+fi
+if [ "$age" -ge 18 ]; then
+#!/bin/bash
+
+file="/etc/passwd"
+
+if [ -f "$file" ]; then
+    echo "$file is a regular file"
+fi
+
+if [ -d "$HOME/backup" ]; then
+    echo "Backup folder exists"
+else
+    echo "Creating backup folder"
+    mkdir "$HOME/backup"
+fi
+#!/bin/bash
+
+read -p "Enter your name: " name
+
+if [ -z "$name" ]; then
+    echo "No name provided"
+elif [ "$name" = "admin" ]; then
+    echo "Welcome, administrator!"
+else
+    echo "Hello, $name"
+fi
+if [ $# -lt 1 ]; then
+    echo "Please give at least one argument"
+fi
+if [ "$age" -ge 18 ] && [ "$age" -le 65 ]; then
+    echo "Working age"
+fi
+
+if [ "$name" = "admin" ] || [ "$name" = "root" ]; then
+    echo "System administrator"
+fi
+
+if [ ! -d "$HOME/backup" ]; then
+    echo "There is no backup folder"
+fi
+ls /etc > /dev/null
+echo $?
+
+ls /does-not-exist
+echo $?
+if [ ! -f "$1" ]; then
+    echo "Error: file $1 does not exist"
+    exit 1
+fi
+echo "File found"
+exit 0
+for fruit in apple orange banana; do
+     echo "I like $fruit"
+ done
+#!/bin/bash
+
+for fruit in apple orange banana; do
+    echo "I like $fruit"
+done
+
+for i in {1..5}; do
+    echo "Number: $i"
+done
+
+for file in *.txt; do
+    echo "Processing: $file"
+    wc -l "$file"
+done
+#!/bin/bash
+
+for user in $(cut -d: -f1 /etc/passwd); do
+    echo "User: $user"
+done
+#!/bin/bash
+
+counter=1
+while [ $counter -le 5 ]; do
+    echo "Count: $counter"
+    counter=$((counter + 1))
+done
+#!/bin/bash
+
+while true; do
+    read -p "Enter 'quit' to exit: " input
+    if [ "$input" = "quit" ]; then
+        break
+    fi
+    echo "You entered: $input"
+done
+echo "Bye!"
+for i in {0..20..2}; do
+    echo "Even number: $i"
+done
+
+for ((i=1; i<=5; i++)); do
+    echo "Counter: $i"
+done
+
+while read -r line; do
+    echo "Line: $line"
+done < /etc/hostname
+
+until [ -f "/tmp/ready.flag" ]; do
+    echo "Waiting for /tmp/ready.flag ..."
+    sleep 1
+done
+case $choice in
+         date
+         who
+         echo "Invalid"
+#!/bin/bash
+
+echo "1) Date and time"
+echo "2) Logged in users"
+echo "3) Disk usage"
+read -p "Enter your choice (1-3): " choice
+
+case $choice in
+        date
+        who
+        df -h
+        echo "Invalid choice: $choice"
+        exit 1
+esac
+#!/bin/bash
+
+read -p "Enter a file extension: " ext
+
+case $ext in
+        echo "Text document"
+        echo "Image file"
+        echo "Audio file"
+        echo "Unknown file type"
+esac
+#!/bin/bash
+
+if [ $# -ne 1 ]; then
+    echo "Usage: $0 <folder>"
+    exit 1
+fi
+
+folder="$1"
+backup_dir="$HOME/backups"
+today=$(date +%F)
+
+if [ ! -d "$folder" ]; then
+    echo "Error: $folder is not a directory"
+    exit 1
+fi
+
+mkdir -p "$backup_dir"
+
+backup_file="$backup_dir/$(basename "$folder")-$today.tar.gz"
+tar -czf "$backup_file" "$folder"
+
+echo "Backup created: $backup_file"
+./backup-folder.sh Documents
+#!/bin/bash
+
+for ext in txt pdf jpg sh; do
+    count=$(ls *.$ext 2>/dev/null | wc -l)
+    echo "$ext files: $count"
+done
+./count-files.sh
+ sh files: 1
+bash -x ./backup-folder.sh Documents
+#!/bin/bash
+
+log_message() {
+    echo "$(date '+%H:%M:%S') - $1"
+}
+
+log_message "Script started"
+log_message "Doing some work ..."
+log_message "Script finished"
+cat > greeting.sh << 'EOF'
+
+echo "Hello! Welcome to shell scripting!"
+echo "Today is: $(date)"
+echo "You are logged in as: $USER"
+echo "Your home directory is: $HOME"
+EOF
+
+chmod +x greeting.sh
+./greeting.sh
+
+cat > interactive.sh << 'EOF'
+
+read -p "What's your name? " name
+read -p "What's your favorite color? " color
+
+echo "Hello, $name!"
+echo "Your favorite color is $color."
+echo "Nice to meet you!"
+EOF
+
+chmod +x interactive.sh
+./interactive.sh
+mkdir script_test && cd script_test
+touch file{1..5}.txt
+touch document{1..3}.pdf
+touch image{1..2}.jpg
+
+cat > count_files.sh << 'EOF'
+
+echo "File Statistics for: $(pwd)"
+echo "===================="
+
+for ext in txt pdf jpg; do
+    count=$(ls *.$ext 2>/dev/null | wc -l)
+    echo "$ext files: $count"
+done
+
+echo "===================="
+echo "Total files: $(ls -1 | wc -l)"
+EOF
+
+chmod +x count_files.sh
+./count_files.sh
+cat > file_checker.sh << 'EOF'
+
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <file_or_directory>"
+    exit 1
+fi
+
+TARGET="$1"
+
+echo "Checking: $TARGET"
+echo "=================="
+
+if [ -e "$TARGET" ]; then
+    echo "✓ Exists"
+
+    if [ -f "$TARGET" ]; then
+        echo "✓ Is a file"
+        echo "  Size: $(wc -c < "$TARGET") bytes"
+
+        if [ -r "$TARGET" ]; then
+            echo "  ✓ Readable"
+        fi
+
+        if [ -w "$TARGET" ]; then
+            echo "  ✓ Writable"
+        fi
+
+        if [ -x "$TARGET" ]; then
+            echo "  ✓ Executable"
+        fi
+
+    elif [ -d "$TARGET" ]; then
+        echo "✓ Is a directory"
+        file_count=$(ls -1 "$TARGET" 2>/dev/null | wc -l)
+        echo "  Contains: $file_count items"
+    fi
+else
+    echo "✗ Does not exist"
+fi
+EOF
+
+chmod +x file_checker.sh
+
+./file_checker.sh count_files.sh
+./file_checker.sh .
+./file_checker.sh nonexistent
+cat > system_monitor.sh << 'EOF'
+
+echo "System Monitor"
+echo "============="
+
+for i in {1..5}; do
+    echo "Iteration $i/5"
+    echo "Time: $(date)"
+    echo "Load: $(cut -d' ' -f1-3 /proc/loadavg)"
+    echo "Memory used: $(free -m | grep '^Mem:' | tr -s ' ' | cut -d' ' -f3) MB"
+    echo "---"
+
+    if [ $i -lt 5 ]; then
+        sleep 2
+    fi
+done
+
+echo "Monitoring complete!"
+EOF
+
+chmod +x system_monitor.sh
+./system_monitor.sh
+cat > greeting.sh << 'EOF'
+
+echo "Hello! Welcome to shell scripting!"
+echo "Today is: $(date)"
+echo "You are logged in as: $USER"
+echo "Your home directory is: $HOME"
+echo "Current directory: $(pwd)"
+echo "System uptime: $(uptime -p)"
+EOF
+
+chmod +x greeting.sh
+./greeting.sh
+
+cat > interactive.sh << 'EOF'
+
+echo "=== User Information Collector ==="
+read -p "What's your name? " name
+read -p "What's your favorite color? " color
+read -p "What's your age? " age
+
+echo
+echo "=== Summary ==="
+echo "Hello, $name!"
+echo "Your favorite color is $color."
+echo "You are $age years old."
+echo "Nice to meet you!"
+
+echo "Creating profile file..."
+cat > user_profile.txt << PROFILE
+Name: $name
+Favorite Color: $color
+Age: $age
+Date Created: $(date)
+PROFILE
+
+echo "Profile saved to user_profile.txt"
+EOF
+
+chmod +x interactive.sh
+
+cat > system_info.sh << 'EOF'
+
+echo "=== System Information ==="
+echo "Hostname: $(hostname)"
+echo "Operating System: $(uname -o)"
+echo "Kernel Version: $(uname -r)"
+echo "Architecture: $(uname -m)"
+echo "Current User: $USER"
+echo "Shell: $SHELL"
+echo "Home Directory: $HOME"
+echo "Current Path: $PWD"
+echo "Date and Time: $(date)"
+echo "Uptime: $(uptime -p)"
+echo "Load Average: $(uptime | awk -F'load average:' '{print $2}')"
+
+echo
+echo "=== Memory Information ==="
+free -h
+
+echo
+echo "=== Disk Usage ==="
+df -h | head -5
+
+echo
+echo "=== Network Information ==="
+hostname -I | awk '{print "IP Address: " $1}'
+EOF
+
+chmod +x system_info.sh
+./system_info.sh
+mkdir script_test && cd script_test
+touch file{1..5}.txt
+touch document{1..3}.pdf
+touch image{1..2}.jpg
+touch data{1..2}.csv
+touch script{1..2}.sh
+
+echo "Text content" > file1.txt
+echo "More text" > file2.txt
+echo "PDF content" > document1.pdf
+echo "Image data" > image1.jpg
+
+cat > count_files.sh << 'EOF'
+
+echo "File Statistics for: $(pwd)"
+echo "===================="
+echo "Generated on: $(date)"
+echo
+
+total_files=0
+
+for ext in txt pdf jpg csv sh; do
+    count=$(ls *.$ext 2>/dev/null | wc -l)
+    echo "$ext files: $count"
+    total_files=$((total_files + count))
+done
+
+echo "===================="
+echo "Total files: $total_files"
+echo "Directory size: $(du -sh . | cut -f1)"
+
+echo
+echo "Largest files:"
+ls -lhS | head -6
+
+echo
+echo "=== File Details ==="
+for ext in txt pdf jpg; do
+    files=$(ls *.$ext 2>/dev/null)
+    if [ -n "$files" ]; then
+        echo
+        echo "$ext files:"
+        for file in $files; do
+            size=$(stat -c%s "$file" 2>/dev/null || echo "0")
+            echo "  $file ($size bytes)"
+        done
+    fi
+done
+EOF
+
+chmod +x count_files.sh
+./count_files.sh
+
+cat > analyze_files.sh << 'EOF'
+
+echo "=== Advanced File Analysis ==="
+echo "Directory: $(pwd)"
+echo "Analysis Date: $(date)"
+echo
+
+count_by_extension() {
+    local ext="$1"
+    find . -name "*.$ext" -type f 2>/dev/null | wc -l
+}
+
+size_by_extension() {
+    local ext="$1"
+    find . -name "*.$ext" -type f -exec stat -c%s {} \; 2>/dev/null | \
+        awk '{sum+=$1} END {print (sum ? sum : 0)}'
+}
+
+extensions=("txt" "pdf" "jpg" "csv" "sh" "log")
+
+echo "Extension | Count | Total Size (bytes)"
+echo "----------|-------|------------------"
+
+for ext in "${extensions[@]}"; do
+    count=$(count_by_extension "$ext")
+    size=$(size_by_extension "$ext")
+    printf "%-9s | %-5s | %-15s\n" "$ext" "$count" "$size"
+done
+
+echo
+echo "=== File Age Analysis ==="
+echo "Files modified in last 24 hours:"
+find . -type f -mtime -1 | wc -l
+
+echo "Files older than 7 days:"
+find . -type f -mtime +7 | wc -l
+
+echo
+echo "=== Permission Analysis ==="
+echo "Executable files:"
+find . -type f -executable | wc -l
+
+echo "Readable files:"
+find . -type f -readable | wc -l
+
+echo "Writable files:"
+find . -type f -writable | wc -l
+
+echo
+echo "=== Empty Files ==="
+empty_files=$(find . -type f -empty)
+if [ -n "$empty_files" ]; then
+    echo "Empty files found:"
+    echo "$empty_files"
+else
+    echo "No empty files found"
+fi
+EOF
+
+chmod +x analyze_files.sh
+./analyze_files.sh
+cat > file_checker.sh << 'EOF'
+
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <file_or_directory>"
+    echo "This script analyzes files and directories"
+    exit 1
+fi
+
+TARGET="$1"
+
+echo "Checking: $TARGET"
+echo "=================="
+
+if [ -e "$TARGET" ]; then
+    echo "✓ Exists"
+
+    if [ -f "$TARGET" ]; then
+        echo "✓ Is a file"
+
+        if command -v stat >/dev/null 2>&1; then
+            size=$(stat -c%s "$TARGET" 2>/dev/null || stat -f%z "$TARGET" 2>/dev/null)
+            echo "  Size: $size bytes"
+        else
+            size=$(ls -l "$TARGET" | awk '{print $5}')
+            echo "  Size: $size bytes"
+        fi
+
+        if [ -r "$TARGET" ]; then
+            echo "  ✓ Readable"
+        else
+            echo "  ✗ Not readable"
+        fi
+
+        if [ -w "$TARGET" ]; then
+            echo "  ✓ Writable"
+        else
+            echo "  ✗ Not writable"
+        fi
+
+        if [ -x "$TARGET" ]; then
+            echo "  ✓ Executable"
+        else
+            echo "  ✗ Not executable"
+        fi
+
+        if [ -s "$TARGET" ]; then
+            echo "  ✓ Contains data"
+        else
+            echo "  ⚠ Empty file"
+        fi
+
+        if command -v file >/dev/null 2>&1; then
+            file_type=$(file -b "$TARGET")
+            echo "  Type: $file_type"
+        fi
+
+    elif [ -d "$TARGET" ]; then
+        echo "✓ Is a directory"
+
+        if [ -r "$TARGET" ]; then
+            file_count=$(ls -1 "$TARGET" 2>/dev/null | wc -l)
+            echo "  Contains: $file_count items"
+
+            dir_count=$(find "$TARGET" -maxdepth 1 -type d 2>/dev/null | wc -l)
+            dir_count=$((dir_count - 1))  # Subtract the directory itself
+            file_count_actual=$(find "$TARGET" -maxdepth 1 -type f 2>/dev/null | wc -l)
+
+            echo "  Subdirectories: $dir_count"
+            echo "  Files: $file_count_actual"
+        else
+            echo "  ✗ Cannot read directory contents"
+        fi
+
+        if [ -r "$TARGET" ]; then
+            echo "  ✓ Readable"
+        else
+            echo "  ✗ Not readable"
+        fi
+
+        if [ -w "$TARGET" ]; then
+            echo "  ✓ Writable"
+        else
+            echo "  ✗ Not writable"
+        fi
+
+        if [ -x "$TARGET" ]; then
+            echo "  ✓ Accessible"
+        else
+            echo "  ✗ Not accessible"
+        fi
+
+    elif [ -L "$TARGET" ]; then
+        echo "✓ Is a symbolic link"
+
+        if command -v readlink >/dev/null 2>&1; then
+            link_target=$(readlink "$TARGET")
+            echo "  Points to: $link_target"
+
+            if [ -e "$link_target" ]; then
+                echo "  ✓ Link target exists"
+            else
+                echo "  ✗ Broken link"
+            fi
+        fi
+
+    else
+        echo "✓ Is a special file (device, socket, etc.)"
+    fi
+
+    echo
+    echo "Timestamps:"
+    if command -v stat >/dev/null 2>&1; then
+        echo "  Modified: $(stat -c %y "$TARGET" 2>/dev/null || stat -f %Sm "$TARGET" 2>/dev/null)"
+        echo "  Accessed: $(stat -c %x "$TARGET" 2>/dev/null || stat -f %Sa "$TARGET" 2>/dev/null)"
+    else
+        echo "  Modified: $(ls -l "$TARGET" | awk '{print $6, $7, $8}')"
+    fi
+
+else
+    echo "✗ Does not exist"
+
+    parent_dir=$(dirname "$TARGET")
+    if [ -d "$parent_dir" ]; then
+        echo "  Parent directory exists: $parent_dir"
+        if [ -w "$parent_dir" ]; then
+            echo "  ✓ Parent directory is writable"
+        else
+            echo "  ✗ Parent directory is not writable"
+        fi
+    else
+        echo "  ✗ Parent directory does not exist: $parent_dir"
+    fi
+fi
+
+echo
+echo "Analysis completed at: $(date)"
+EOF
+
+chmod +x file_checker.sh
+
+echo "Testing file_checker.sh with different targets:"
+./file_checker.sh count_files.sh
+./file_checker.sh .
+./file_checker.sh nonexistent
+
+touch empty_file.txt
+echo "content" > content_file.txt
+ln -s content_file.txt link_file.txt
+
+./file_checker.sh empty_file.txt
+./file_checker.sh content_file.txt
+./file_checker.sh link_file.txt
+cat > system_monitor.sh << 'EOF'
+
+echo "System Monitor"
+echo "============="
+echo "Starting monitoring at: $(date)"
+echo
+
+get_memory_usage() {
+    if command -v free >/dev/null 2>&1; then
+        free | grep '^Mem:' | awk '{printf "%.1f%%", $3/$2 * 100}'
+    else
+        echo "N/A"
+    fi
+}
+
+get_load_average() {
+    if [ -f /proc/loadavg ]; then
+        cat /proc/loadavg | cut -d' ' -f1-3
+    else
+        uptime | awk -F'load average:' '{print $2}' | sed 's/^[[:space:]]*//'
+    fi
+}
+
+get_disk_usage() {
+    df -h / 2>/dev/null | tail -1 | awk '{print $5}' || echo "N/A"
+}
+
+for i in {1..5}; do
+    echo "=== Iteration $i/5 ==="
+    echo "Time: $(date)"
+    echo "Load Average: $(get_load_average)"
+    echo "Memory Usage: $(get_memory_usage)"
+    echo "Disk Usage (/): $(get_disk_usage)"
+
+    if command -v ps >/dev/null 2>&1; then
+        top_process=$(ps aux --sort=-%cpu | head -2 | tail -1 | awk '{print $11}')
+        cpu_usage=$(ps aux --sort=-%cpu | head -2 | tail -1 | awk '{print $3}')
+        echo "Top CPU Process: $top_process ($cpu_usage%)"
+    fi
+
+    if command -v ps >/dev/null 2>&1; then
+        process_count=$(ps aux | wc -l)
+        echo "Active Processes: $process_count"
+    fi
+
+    echo "---"
+
+    if [ $i -lt 5 ]; then
+        echo "Waiting 2 seconds..."
+        sleep 2
+        echo
+    fi
+done
+
+echo
+echo "Monitoring complete!"
+echo "Final report generated at: $(date)"
+
+echo
+echo "=== Summary Report ==="
+echo "Monitoring Duration: 10 seconds (5 iterations)"
+echo "System: $(hostname)"
+echo "User: $USER"
+echo "Uptime: $(uptime -p 2>/dev/null || uptime)"
+EOF
+
+chmod +x system_monitor.sh
+./system_monitor.sh
+
+cat > loop_examples.sh << 'EOF'
+
+echo "=== For Loop Examples ==="
+
+echo "Counting 1 to 5:"
+for i in {1..5}; do
+    echo "Number: $i"
+done
+
+echo
+echo "Counting by 2s from 2 to 10:"
+for i in {2..10..2}; do
+    echo "Even number: $i"
+done
+
+echo
+echo "Looping through files:"
+for file in *.sh; do
+    if [ -f "$file" ]; then
+        echo "Script: $file ($(wc -l < "$file") lines)"
+    fi
+done
+
+echo
+echo "=== While Loop Examples ==="
+
+counter=1
+echo "While loop counting to 3:"
+while [ $counter -le 3 ]; do
+    echo "Counter: $counter"
+    counter=$((counter + 1))
+done
+
+echo
+echo "Reading file line by line:"
+if [ -f "/etc/passwd" ]; then
+    echo "First 3 users from /etc/passwd:"
+    head -3 /etc/passwd | while read line; do
+        username=$(echo "$line" | cut -d: -f1)
+        uid=$(echo "$line" | cut -d: -f3)
+        echo "User: $username (UID: $uid)"
+    done
+fi
+
+echo
+echo "=== Until Loop Example ==="
+
+countdown=3
+echo "Countdown using until loop:"
+until [ $countdown -eq 0 ]; do
+    echo "T-minus $countdown"
+    countdown=$((countdown - 1))
+    sleep 1
+done
+echo "Liftoff!"
+
+echo
+echo "=== Nested Loop Example ==="
+
+echo "Multiplication table (3x3):"
+for i in {1..3}; do
+    for j in {1..3}; do
+        result=$((i * j))
+        printf "%d x %d = %d  " $i $j $result
+    done
+    echo  # New line after each row
+done
+
+echo
+echo "=== Loop Control Examples ==="
+
+echo "Using break and continue:"
+for i in {1..10}; do
+    if [ $i -eq 3 ]; then
+        echo "Skipping $i"
+        continue
+    fi
+    if [ $i -eq 8 ]; then
+        echo "Breaking at $i"
+        break
+    fi
+    echo "Processing $i"
+done
+EOF
+
+chmod +x loop_examples.sh
+./loop_examples.sh
+cat > advanced_script.sh << 'EOF'
+
+set -euo pipefail  # Exit on error, undefined variables, pipe failures
+
+LOG_FILE="script.log"
+DEBUG=false
+
+log() {
+    local level="$1"
+    shift
+    local message="$*"
+    local timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+    echo "[$timestamp] [$level] $message" | tee -a "$LOG_FILE"
+}
+
+debug() {
+    if [ "$DEBUG" = true ]; then
+        log "DEBUG" "$*"
+    fi
+}
+
+handle_error() {
+    local exit_code=$?
+    local line_number=$1
+    log "ERROR" "Script failed at line $line_number with exit code $exit_code"
+    exit $exit_code
+}
+
+trap 'handle_error $LINENO' ERR
+
+main() {
+    log "INFO" "Script started"
+
+    if create_backup_directory; then
+        log "INFO" "Backup directory created successfully"
+    else
+        log "ERROR" "Failed to create backup directory"
+        return 1
+    fi
+
+    process_files "*.txt"
+
+    log "INFO" "Script completed successfully"
+}
+
+create_backup_directory() {
+    local backup_dir="backup_$(date +%Y%m%d_%H%M%S)"
+
+    debug "Creating backup directory: $backup_dir"
+
+    if mkdir "$backup_dir"; then
+        echo "Backup directory created: $backup_dir"
+        return 0
+    else
+        return 1
+    fi
+}
+
+process_files() {
+    local pattern="$1"
+    local count=0
+
+    debug "Processing files matching pattern: $pattern"
+
+    for file in $pattern; do
+        if [ -f "$file" ]; then
+            log "INFO" "Processing file: $file"
+            count=$((count + 1))
+            sleep 0.1
+        fi
+    done
+
+    log "INFO" "Processed $count files"
+}
+
+while getopts "dh" opt; do
+    case $opt in
+        d)
+            DEBUG=true
+            log "INFO" "Debug mode enabled"
+            ;;
+        h)
+            echo "Usage: $0 [-d] [-h]"
+            echo "  -d  Enable debug mode"
+            echo "  -h  Show this help"
+            exit 0
+            ;;
+        \?)
+            log "ERROR" "Invalid option: -$OPTARG"
+            exit 1
+            ;;
+    esac
+done
+
+main "$@"
+EOF
+
+chmod +x advanced_script.sh
+./advanced_script.sh -d
+echo '#!/bin/bash' > test_script.sh
+echo 'echo "Hello"' >> test_script.sh
+chmod +x test_script.sh
+./test_script.sh
+
+name="John"
+echo "Hello $name"
+echo 'Hello $name'
+
+current_date=$(date)
+current_date=`date`
+echo "Today is $current_date"
+
+./non_existent_command
+echo "Exit code: $?"
+
+true
+echo "Exit code: $?"
+
+file="test.txt"
+[ -f "$file" ] && echo "File exists" || echo "File doesn't exist"
+[ -r "$file" ] && echo "File is readable"
+[ -w "$file" ] && echo "File is writable"
+[ -x "$file" ] && echo "File is executable"
+echo "=== Testing Scripts ==="
+
+if [ -x greeting.sh ]; then
+    echo "✓ greeting.sh is executable"
+else
+    echo "✗ greeting.sh is not executable"
+fi
+
+if [ -x count_files.sh ]; then
+    echo "✓ count_files.sh is executable"
+else
+    echo "✗ count_files.sh is not executable"
+fi
+
+if [ -x file_checker.sh ]; then
+    echo "✓ file_checker.sh is executable"
+else
+    echo "✗ file_checker.sh is not executable"
+fi
+
+if [ -x system_monitor.sh ]; then
+    echo "✓ system_monitor.sh is executable"
+else
+    echo "✗ system_monitor.sh is not executable"
+fi
+
+echo
+echo "=== Script Line Counts ==="
+wc -l *.sh
+
+echo
+echo "=== Quick Functionality Test ==="
+echo "Testing file_checker.sh with current directory:"
+./file_checker.sh . | head -10
+#!/bin/bash
+
+echo "=== Security Audit Report: $(date) ==="
+
+echo "=== SUID files in /usr ==="
+find /usr -perm -4000 -type f 2>/dev/null
+
+echo "=== World-writable files in /home ==="
+find /home -perm -002 -type f 2>/dev/null | head -20
+
+echo "=== Files without an existing owner ==="
+find /home -nouser 2>/dev/null
+
+echo "=== Large files (>100MB) in /home ==="
+find /home -size +100M -exec ls -lh {} \; 2>/dev/null
+
+echo "=== System files changed in the last 24 hours ==="
+find /etc -mtime -1 -type f 2>/dev/null
+
+echo "=== Audit complete ==="
+mkdir ~/permission_lab
+cd ~/permission_lab
+mkdir private shared public
+touch private/secret.txt shared/team.txt public/readme.txt
+
+echo "Top secret information" > private/secret.txt
+echo "Team collaboration file" > shared/team.txt
+echo "Public documentation" > public/readme.txt
+
+ls -la
+ls -la private/ shared/ public/
+
+chmod 700 private/
+chmod 600 private/secret.txt
+
+chmod 770 shared/
+chmod 660 shared/team.txt
+
+chmod 755 public/
+chmod 644 public/readme.txt
+
+echo "=== Permission Verification ==="
+ls -la
+echo
+echo "Private directory contents:"
+ls -la private/
+echo
+echo "Shared directory contents:"
+ls -la shared/
+echo
+echo "Public directory contents:"
+ls -la public/
+
+echo
+echo "=== Access Testing ==="
+
+echo "Reading private file as owner:"
+cat private/secret.txt
+
+echo "Reading public file:"
+cat public/readme.txt
+
+echo
+echo "=== Numeric Permissions ==="
+stat -c "%a %n" private/ private/secret.txt
+stat -c "%a %n" shared/ shared/team.txt
+stat -c "%a %n" public/ public/readme.txt
+
+echo
+echo "=== Creating Test User for Access Testing ==="
+if sudo useradd -m testuser 2>/dev/null; then
+    echo "Test user created successfully"
+
+    echo "Testing access as testuser:"
+
+    sudo -u testuser cat private/secret.txt 2>&1 || echo "Expected: Permission denied for private file"
+
+    sudo -u testuser cat public/readme.txt 2>&1 && echo "Success: Public file accessible"
+
+    sudo userdel -r testuser 2>/dev/null
+    echo "Test user cleaned up"
+else
+    echo "Cannot create test user (sudo required), skipping access tests"
+fi
+
+echo
+echo "=== Additional Permission Examples ==="
+
+umask 077
+touch restrictive_file.txt
+ls -la restrictive_file.txt
+
+umask 022
+touch standard_file.txt
+ls -la standard_file.txt
+
+chmod u+x shared/team.txt
+chmod g-w shared/team.txt
+chmod o+r private/secret.txt
+chmod o-r private/secret.txt
+
+ls -la shared/team.txt private/secret.txt
+
+chmod 660 shared/team.txt
+chmod 600 private/secret.txt
+
+echo "Permissions reset to original values"
+echo "=== Setting up Shared Project Directory ==="
+
+sudo mkdir -p /opt/shared_project
+
+sudo groupadd developers 2>/dev/null || echo "Developers group already exists"
+
+sudo chgrp developers /opt/shared_project
+
+sudo chmod 2775 /opt/shared_project
+
+ls -ld /opt/shared_project
+
+stat -c "%a %n" /opt/shared_project
+
+echo "=== Testing SGID Functionality ==="
+
+sudo usermod -aG developers $USER
+
+cd /opt/shared_project
+
+touch test_file.txt
+echo "Test content" > test_file.txt
+
+ls -la test_file.txt
+
+stat -c "File: %n, Group: %G" test_file.txt
+
+mkdir test_subdir
+ls -ld test_subdir
+
+echo
+echo "=== Setting up Sticky Bit Directory ==="
+
+mkdir ~/temp_shared
+chmod 1777 ~/temp_shared
+
+ls -ld ~/temp_shared
+
+stat -c "%a %n" ~/temp_shared
+
+echo "=== Testing Sticky Bit ==="
+
+cd ~/temp_shared
+
+touch user1_file.txt
+echo "User 1 content" > user1_file.txt
+
+echo "Sticky bit prevents users from deleting others' files"
+
+ls -la user1_file.txt
+
+echo
+echo "=== Additional Special Permissions ==="
+
+cd ~/permission_lab
+
+echo '#!/bin/bash' > test_suid.sh
+echo 'echo "Running as: $(whoami)"' >> test_suid.sh
+echo 'echo "Real user: $USER"' >> test_suid.sh
+chmod 4755 test_suid.sh
+
+ls -la test_suid.sh
+
+./test_suid.sh
+
+chmod 755 test_suid.sh
+
+echo
+echo "=== Special Permission Summary ==="
+echo "SUID (4000): Runs with file owner's privileges"
+echo "SGID (2000): Runs with file group's privileges (files) or inherits group (directories)"
+echo "Sticky (1000): Only file owner can delete files in directory"
+
+mkdir special_examples
+cd special_examples
+
+echo '#!/bin/bash' > sgid_script.sh
+echo 'echo "Group ID: $(id -g)"' >> sgid_script.sh
+chmod 2755 sgid_script.sh
+
+touch combined_file
+chmod 6644 combined_file
+chmod 7644 combined_file
+
+ls -la sgid_script.sh combined_file
+
+cd ~/permission_lab
+rm -rf special_examples
+echo "=== Creating Test Environment ==="
+
+mkdir -p ~/find_lab/{docs,images,scripts,logs}
+
+touch ~/find_lab/docs/file{1..5}.txt
+touch ~/find_lab/images/photo{1..3}.jpg
+touch ~/find_lab/scripts/script{1..2}.sh
+touch ~/find_lab/logs/app.log ~/find_lab/logs/error.log
+
+touch ~/find_lab/docs/manual.pdf
+touch ~/find_lab/docs/readme.md
+touch ~/find_lab/images/image{4..6}.png
+touch ~/find_lab/scripts/backup.py
+touch ~/find_lab/logs/access.log
+touch ~/find_lab/logs/debug.log
+
+echo "This is a text document" > ~/find_lab/docs/file1.txt
+echo "#!/bin/bash" > ~/find_lab/scripts/script1.sh
+echo "echo 'Hello World'" >> ~/find_lab/scripts/script1.sh
+echo "Error: Database connection failed" > ~/find_lab/logs/error.log
+echo "INFO: Application started" > ~/find_lab/logs/app.log
+
+chmod +x ~/find_lab/scripts/*.sh
+chmod +x ~/find_lab/scripts/*.py
+
+echo "Test environment created:"
+tree ~/find_lab 2>/dev/null || find ~/find_lab -type f | sort
+
+echo
+echo "=== Basic find Commands ==="
+
+cd ~/find_lab
+
+echo "All .txt files:"
+find . -name "*.txt"
+
+find $(pwd) -name "*.txt"
+
+echo
+echo "Executable files:"
+find . -executable -type f
+
+find . -type f -perm -111
+
+echo
+echo "Files with content:"
+find . -size +0c
+
+echo
+echo "Empty files:"
+find . -size 0
+
+echo
+echo "Regular files only:"
+find . -type f | wc -l
+
+echo "Directories only:"
+find . -type d
+
+echo
+echo "=== Advanced find Commands ==="
+
+echo "Detailed listing of .log files:"
+find . -name "*.log" -exec ls -la {} \;
+
+echo
+echo "Content of .log files:"
+find . -name "*.log" -exec echo "=== {} ===" \; -exec cat {} \;
+
+echo
+echo "Text files larger than 10 bytes:"
+find . -name "*.txt" -size +10c
+
+echo
+echo "Files with 755 permissions:"
+find . -type f -perm 755
+
+echo
+echo "Files writable by owner:"
+find . -type f -perm -u+w
+
+echo
+echo "=== Time-based Searches ==="
+
+touch -t 202401150800 ~/find_lab/old_file.txt
+touch ~/find_lab/new_file.txt
+
+echo "Files modified in last minute:"
+find . -type f -mmin -1
+
+echo "Files modified in last hour:"
+find . -type f -mtime -1
+
+echo "Files older than 1 day:"
+find . -type f -mtime +1
+
+echo "Files accessed today:"
+find . -type f -atime 0
+
+echo
+echo "=== Complex find Operations ==="
+
+echo "Setting executable permissions on shell scripts:"
+find . -name "*.sh" -exec chmod 755 {} \;
+
+find . -name "*.sh" -exec ls -la {} \;
+
+mkdir backup
+echo "Backing up log files:"
+find . -name "*.log" -exec cp {} backup/ \;
+ls -la backup/
+
+echo "Number of .txt files:"
+find . -name "*.txt" | wc -l
+
+echo "Files with sizes:"
+find . -type f -exec echo "{} : $(stat -c%s {} 2>/dev/null || echo 0) bytes" \;
+
+echo
+echo "Files sorted by size:"
+find . -type f -exec stat -c "%s %n" {} \; | sort -n
+
+echo
+echo "=== Using find with xargs ==="
+
+echo "File types using xargs:"
+find . -type f | xargs file
+
+echo "Safe xargs with unusual filenames:"
+find . -type f -print0 | xargs -0 ls -la | head -5
+
+echo "Total lines in all .txt files:"
+find . -name "*.txt" | xargs wc -l
+
+echo
+echo "=== Boolean Operations ==="
+
+echo "Files ending in .txt OR .log:"
+find . \( -name "*.txt" -o -name "*.log" \)
+
+echo "Executable .sh files:"
+find . -name "*.sh" -executable
+
+echo "Files NOT ending in .txt:"
+find . -type f ! -name "*.txt"
+
+echo "Large executable files OR small text files:"
+find . \( -type f -executable -size +50c \) -o \( -name "*.txt" -size -100c \)
+echo "=== Security Audit ==="
+
+echo "SUID files in /usr:"
+sudo find /usr -perm -4000 -type f 2>/dev/null | head -10
+
+echo
+echo "SGID files in /usr:"
+sudo find /usr -perm -2000 -type f 2>/dev/null | head -10
+
+echo
+echo "Files with both SUID and SGID:"
+sudo find /usr -perm -6000 -type f 2>/dev/null
+
+echo
+echo "World-writable files in /tmp:"
+find /tmp -perm -002 -type f 2>/dev/null | head -10
+
+echo
+echo "World-writable directories without sticky bit:"
+find /tmp -type d -perm -002 ! -perm -1000 2>/dev/null
+
+echo
+echo "Files with no owner in /home:"
+sudo find /home -nouser 2>/dev/null | head -5
+
+echo
+echo "Files with no group:"
+sudo find /home -nogroup 2>/dev/null | head -5
+
+echo
+echo "=== Critical File Permissions ==="
+
+echo "Important system files:"
+ls -la /etc/passwd /etc/shadow /etc/group /etc/sudoers 2>/dev/null
+
+if [ -f /etc/ssh/sshd_config ]; then
+    echo
+    echo "SSH daemon configuration:"
+    ls -la /etc/ssh/sshd_config
+fi
+
+echo
+echo "Crontab files:"
+ls -la /etc/crontab 2>/dev/null
+ls -la /var/spool/cron/crontabs/* 2>/dev/null | head -3
+
+echo
+echo "=== umask Settings ==="
+
+echo "Current umask: $(umask)"
+echo "Current umask (symbolic): $(umask -S)"
+
+touch test_umask_file
+mkdir test_umask_dir
+echo "Files created with current umask:"
+ls -la test_umask_*
+
+echo
+echo "umask 022 creates files with 644 permissions"
+echo "umask 002 creates files with 664 permissions"
+echo "umask 077 creates files with 600 permissions"
+
+echo
+echo "=== Advanced Security Checks ==="
+
+echo "Large files in /tmp (over 100MB):"
+find /tmp -type f -size +100M 2>/dev/null | head -5
+
+echo
+echo "Recently modified files in /etc (last 7 days):"
+sudo find /etc -type f -mtime -7 2>/dev/null | head -10
+
+echo
+echo "Files with 777 permissions (potential security risk):"
+find /home -type f -perm 777 2>/dev/null | head -5
+
+echo
+echo "Hidden files in /home directories:"
+sudo find /home -name ".*" -type f 2>/dev/null | head -10
+
+echo
+echo "Executable files in /tmp:"
+find /tmp -type f -executable 2>/dev/null | head -5
+
+if command -v getcap >/dev/null 2>&1; then
+    echo
+    echo "Files with capabilities:"
+    sudo find /usr -type f -exec getcap {} \; 2>/dev/null | grep -v "=" | head -5
+fi
+
+echo
+echo "=== Security Report Summary ==="
+
+cat > security_report.txt << EOF
+Security Audit Report
+Generated: $(date)
+User: $USER
+System: $(hostname)
+
+SUID Files Found: $(sudo find /usr -perm -4000 -type f 2>/dev/null | wc -l)
+SGID Files Found: $(sudo find /usr -perm -2000 -type f 2>/dev/null | wc -l)
+World-writable Files in /tmp: $(find /tmp -perm -002 -type f 2>/dev/null | wc -l)
+Orphaned Files in /home: $(sudo find /home -nouser 2>/dev/null | wc -l)
+
+Current umask: $(umask)
+
+Critical File Permissions:
+$(ls -la /etc/passwd /etc/shadow /etc/group /etc/sudoers 2>/dev/null)
+
+Recommendations:
+- Review SUID/SGID files regularly
+- Monitor world-writable files
+- Check for orphaned files
+- Verify umask settings are appropriate
+- Audit file permissions on critical system files
+EOF
+
+echo "Security report saved to security_report.txt"
+cat security_report.txt
+
+rm -f test_umask_*
+if command -v setfacl >/dev/null 2>&1; then
+    echo "=== Access Control Lists (ACL) ==="
+
+    touch acl_test.txt
+    echo "Test content" > acl_test.txt
+
+    setfacl -m u:alice:rw acl_test.txt 2>/dev/null || echo "ACL not supported or user alice doesn't exist"
+
+    getfacl acl_test.txt 2>/dev/null || echo "ACL not supported"
+
+    rm -f acl_test.txt
+fi
+
+if command -v attr >/dev/null 2>&1; then
+    echo
+    echo "=== Extended Attributes ==="
+
+    touch xattr_test.txt
+
+    rm -f xattr_test.txt
+fi
+
+if command -v getenforce >/dev/null 2>&1 && [ "$(getenforce 2>/dev/null)" != "Disabled" ]; then
+    echo
+    echo "=== SELinux Security Context ==="
+
+    touch selinux_test.txt
+    ls -Z selinux_test.txt 2>/dev/null || echo "SELinux context not available"
+    rm -f selinux_test.txt
+fi
+ls -la filename
+ls -ld directory/
+
+ls -la script.sh
+chmod +x script.sh
+
+mount | grep $(df . | tail -1 | awk '{print $1}')
+
+locate filename
+sudo updatedb
+echo "=== Lab Verification ==="
+
+echo "Permission lab directory:"
+if [ -d ~/permission_lab ]; then
+    echo "✓ Permission lab directory exists"
+    ls -la ~/permission_lab/ | head -5
+else
+    echo "✗ Permission lab directory missing"
+fi
+
+echo
+echo "Find lab directory:"
+if [ -d ~/find_lab ]; then
+    echo "✓ Find lab directory exists"
+    find ~/find_lab -type f | wc -l | xargs echo "Files created:"
+else
+    echo "✗ Find lab directory missing"
+fi
+
+echo
+echo "Special permissions test:"
+if [ -d /opt/shared_project ]; then
+    echo "✓ Shared project directory exists"
+    ls -ld /opt/shared_project
+else
+    echo "✗ Shared project directory missing"
+fi
+
+echo
+echo "Security audit files:"
+if [ -f security_report.txt ]; then
+    echo "✓ Security report generated"
+    wc -l security_report.txt
+else
+    echo "✗ Security report missing"
+fi
+
+echo
+echo "To clean up lab files:"
+echo "rm -rf ~/permission_lab ~/find_lab"
+echo "sudo rm -rf /opt/shared_project"
+echo "rm -f security_report.txt"
+#!/bin/bash
+tar -czf /backups/daily-$(date +%Y%m%d).tar.gz /home /etc
+
+sudo chmod +x /etc/cron.daily/backup
+ip addr show
+ip a
+ifconfig
+
+ip route show
+route -n
+
+netstat -tuln
+ss -tuln
+ss -tup
+
+nslookup google.com
+dig google.com
+host google.com
+
+ping google.com
+ping -c 4 google.com
+traceroute google.com
+sudo ip addr add 192.168.1.100/24 dev eth0
+sudo ip route add default via 192.168.1.1
+
+sudo ip link set eth0 up
+sudo ip link set eth0 down
+
+systemctl status NetworkManager
+nmcli device status
+sudo systemctl status ssh
+sudo systemctl start ssh
+
+who
+w
+last
+
+sudo ufw status
+sudo ufw enable
+sudo ufw allow ssh
+sudo ufw allow 80/tcp
+sudo ufw deny 23/tcp
+/var/log/syslog
+/var/log/auth.log
+/var/log/kern.log
+/var/log/dpkg.log
+
+sudo tail -f /var/log/syslog
+sudo journalctl
+sudo journalctl -u ssh
+sudo journalctl -f
+sudo journalctl --since "1 hour ago"
+
+sudo logrotate -f /etc/logrotate.conf
+sudo apt update
+sudo apt upgrade
+sudo apt install package
+sudo apt remove package
+sudo apt autoremove
+sudo apt search keyword
+
+sudo yum update
+sudo dnf update
+sudo dnf install package
+sudo dnf remove package
+sudo unattended-upgrade --dry-run
+
+sudo apt update && sudo apt upgrade -y
+
+cat /etc/os-release
+uname -a
+
+dpkg -l
+rpm -qa
+tar -czf backup-$(date +%Y%m%d).tar.gz /home /etc
+
+rsync -av --delete /home/ /backup/home/
+rsync -av /home/ user@backup-server:/backups/home/
+
+tar --exclude='*.tmp' --exclude='*.log' -czf backup.tar.gz /home
+#!/bin/bash
+BACKUP_DIR="/backups"
+DATE=$(date +%Y%m%d_%H%M%S)
+SOURCE_DIRS="/home /etc /opt"
+
+for dir in $SOURCE_DIRS; do
+    if [ -d "$dir" ]; then
+        tar -czf "$BACKUP_DIR/$(basename $dir)_$DATE.tar.gz" "$dir"
+        echo "Backed up $dir"
+    fi
+done
+
+find "$BACKUP_DIR" -name "*.tar.gz" -mtime +7 -delete
+mysqldump -u root -p database_name > backup.sql
+mysqldump -u root -p --all-databases > all_databases.sql
+
+mysql -u root -p database_name < backup.sql
+sudo dd if=/dev/sda of=/backup/disk_image.img bs=4M status=progress
+
+sudo dd if=/dev/sda bs=4M | gzip > /backup/disk_image.img.gz
+
+sudo gunzip -c /backup/disk_image.img.gz | dd of=/dev/sda bs=4M
+top
+htop
+vmstat 1 10
+sar -u 1 10
+
+free -h
+cat /proc/meminfo
+vmstat -m
+
+iostat -x 1 10
+top -o %CPU
+ps aux --sort=-%cpu | head -10
+
+ps aux --sort=-%mem | head -10
+
+df -h
+du -sh /* | sort -hr
+lsof | grep deleted
+
+lsof -p PID
+#!/bin/bash
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+log_info() {
+    echo -e "${GREEN}[INFO]${NC} $1"
+}
+
+log_warn() {
+    echo -e "${YELLOW}[WARN]${NC} $1"
+}
+
+log_error() {
+    echo -e "${RED}[ERROR]${NC} $1"
+}
+
+check_root() {
+    if [ "$EUID" -ne 0 ]; then
+        log_error "This script must be run as root"
+        exit 1
+    fi
+}
+
+setup_users() {
+    log_info "Setting up users and groups..."
+
+    groupadd -f developers
+    groupadd -f webadmin
+
+    for user in alice bob charlie; do
+        if ! id "$user" &>/dev/null; then
+            useradd -m -s /bin/bash -G developers "$user"
+            echo "$user:password123" | chpasswd
+            log_info "Created user: $user"
+        fi
+    done
+
+    if ! id "webadmin" &>/dev/null; then
+        useradd -m -s /bin/bash -G webadmin webadmin
+        echo "webadmin:webpass123" | chpasswd
+        usermod -aG sudo webadmin
+        log_info "Created webadmin user"
+    fi
+}
+
+setup_project_directory() {
+    log_info "Setting up project directory..."
+
+    PROJECT_DIR="/opt/shared_project"
+    mkdir -p "$PROJECT_DIR"
+    chgrp developers "$PROJECT_DIR"
+    chmod 2775 "$PROJECT_DIR"
+
+    mkdir -p "$PROJECT_DIR"/{src,docs,config,logs}
+    chgrp -R developers "$PROJECT_DIR"
+    chmod -R 2775 "$PROJECT_DIR"
+
+    log_info "Project directory created: $PROJECT_DIR"
+}
+
+setup_web_server() {
+    log_info "Setting up web server..."
+
+    apt update
+    apt install -y nginx
+
+    cat > /var/www/html/index.html << 'EOF'
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linux Course Server</title>
+</head>
+<body>
+    <h1>Welcome to Linux Administration</h1>
+    <p>This server demonstrates Linux concepts learned in class.</p>
+    <p>Server time: <script>document.write(new Date());</script></p>
+</body>
+</html>
+EOF
+
+    chown -R www-data:www-data /var/www/html
+    chmod -R 644 /var/www/html
+    find /var/www/html -type d -exec chmod 755 {} \;
+
+    systemctl enable nginx
+    systemctl start nginx
+
+    log_info "Web server configured and started"
+}
+
+setup_monitoring() {
+    log_info "Setting up system monitoring..."
+
+    cat > /usr/local/bin/system-monitor.sh << 'EOF'
+
+LOG_FILE="/var/log/system-monitor.log"
+DATE=$(date '+%Y-%m-%d %H:%M:%S')
+
+{
+    echo "=== System Status - $DATE ==="
+    echo "Uptime: $(uptime)"
+    echo "Memory: $(free -h | grep '^Mem:' | awk '{print $3"/"$2}')"
+    echo "Disk: $(df -h / | tail -1 | awk '{print $5}')"
+    echo "Load: $(uptime | awk -F'load average:' '{print $2}')"
+    echo "Active users: $(who | wc -l)"
+    echo "Top processes:"
+    ps aux --sort=-%cpu | head -5
+    echo "==========================================="
+} >> "$LOG_FILE"
+
+DISK_USAGE=$(df / | tail -1 | awk '{print $5}' | sed 's/%//')
+if [ "$DISK_USAGE" -gt 80 ]; then
+    echo "WARNING: Disk usage is ${DISK_USAGE}%" | mail -s "Disk Alert" root
+fi
+EOF
+
+    chmod +x /usr/local/bin/system-monitor.sh
+
+    echo "*/5 * * * * /usr/local/bin/system-monitor.sh" | crontab -
+
+    log_info "Monitoring setup complete"
+}
+
+setup_backup() {
+    log_info "Setting up backup system..."
+
+    BACKUP_DIR="/backups"
+    mkdir -p "$BACKUP_DIR"
+
+    cat > /usr/local/bin/daily-backup.sh << 'EOF'
+
+BACKUP_DIR="/backups"
+DATE=$(date +%Y%m%d_%H%M%S)
+LOG_FILE="/var/log/backup.log"
+
+log_message() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOG_FILE"
+}
+
+BACKUP_DIRS="/etc /home /opt/shared_project"
+
+for dir in $BACKUP_DIRS; do
+    if [ -d "$dir" ]; then
+        BACKUP_NAME="$(basename $dir)_$DATE.tar.gz"
+        if tar -czf "$BACKUP_DIR/$BACKUP_NAME" "$dir" 2>/dev/null; then
+            log_message "Backup successful: $BACKUP_NAME"
+        else
+            log_message "Backup failed: $dir"
+        fi
+    fi
+done
+
+find "$BACKUP_DIR" -name "*.tar.gz" -mtime +7 -delete
+log_message "Backup cleanup completed"
+EOF
+
+    chmod +x /usr/local/bin/daily-backup.sh
+
+    echo "0 2 * * * /usr/local/bin/daily-backup.sh" >> /var/spool/cron/crontabs/root
+
+    log_info "Backup system configured"
+}
+
+apply_security() {
+    log_info "Applying security measures..."
+
+    apt update && apt upgrade -y
+
+    apt install -y fail2ban ufw
+
+    ufw --force enable
+    ufw allow ssh
+    ufw allow http
+    ufw allow https
+
+    systemctl enable fail2ban
+    systemctl start fail2ban
+
+    chmod 644 /etc/passwd
+    chmod 600 /etc/shadow
+    chmod 644 /etc/group
+
+    log_info "Security hardening completed"
+}
+
+generate_report() {
+    log_info "Generating system report..."
+
+    REPORT_FILE="/tmp/system-setup-report.txt"
+
+    {
+        echo "=== Linux System Setup Report ==="
+        echo "Generated: $(date)"
+        echo
+        echo "=== System Information ==="
+        uname -a
+        cat /etc/os-release | head -5
+        echo
+        echo "=== Users and Groups ==="
+        echo "Regular users:"
+        awk -F: '$3 >= 1000 {print $1}' /etc/passwd
+        echo "Groups:"
+        getent group developers webadmin
+        echo
+        echo "=== Services Status ==="
+        systemctl is-active nginx ssh cron
+        echo
+        echo "=== Network Information ==="
+        ip addr show | grep "inet " | head -3
+        echo
+        echo "=== Disk Usage ==="
+        df -h | head -5
+        echo
+        echo "=== Memory Usage ==="
+        free -h
+        echo
+        echo "=== Setup Complete ==="
+
+    log_info "Report generated: $REPORT_FILE"
+    cat "$REPORT_FILE"
+}
+
+main() {
+    log_info "Starting Linux system setup..."
+
+    check_root
+    setup_users
+    setup_project_directory
+    setup_web_server
+    setup_monitoring
+    setup_backup
+    apply_security
+    generate_report
+
+    log_info "System setup completed successfully!"
+}
+
+main "$@"
+#!/bin/bash
+
+clear
+echo "=================================="
+echo "=================================="
+echo
+
+echo "=== SYSTEM INFORMATION ==="
+echo "Hostname: $(hostname)"
+echo "OS: $(cat /etc/os-release | grep PRETTY_NAME | cut -d'"' -f2)"
+echo "Kernel: $(uname -r)"
+echo "Uptime: $(uptime -p)"
+echo
+
+echo "=== RESOURCE USAGE ==="
+echo "CPU Usage:"
+top -bn1 | grep "Cpu(s)" | awk '{print $2}' | sed 's/%us,//'
+echo
+echo "Memory Usage:"
+free -h | grep '^Mem:' | awk '{printf "Used: %s/%s (%.1f%%)\n", $3, $2, ($3/$2)*100}'
+echo
+echo "Disk Usage:"
+df -h / | tail -1 | awk '{printf "Used: %s/%s (%s)\n", $3, $2, $5}'
+echo
+
+echo "=== NETWORK ==="
+echo "IP Addresses:"
+ip addr show | grep "inet " | awk '{print $2}' | head -3
+echo
+echo "Active Connections:"
+ss -tuln | wc -l
+echo
+
+echo "=== USER ACTIVITY ==="
+echo "Logged in users: $(who | wc -l)"
+who
+echo
+
+echo "=== SERVICE STATUS ==="
+services=("ssh" "nginx" "cron")
+for service in "${services[@]}"; do
+    if systemctl is-active --quiet "$service"; then
+        echo "$service: ✓ Running"
+    else
+        echo "$service: ✗ Stopped"
+    fi
+done
+echo
+
+echo "=== RECENT SYSTEM EVENTS ==="
+echo "Last 5 logins:"
+last -n 5
+echo
+
+echo "Dashboard updated: $(date)"
+#!/bin/bash
+
+LOG_FILE="/var/log/maintenance.log"
+BACKUP_DIR="/maintenance_backups"
+
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
+}
+
+log "Starting system maintenance"
+apt update && apt upgrade -y
+log "System updates completed"
+
+log "Cleaning temporary files"
+find /tmp -type f -atime +7 -delete
+find /var/tmp -type f -atime +7 -delete
+log "Temporary file cleanup completed"
+
+log "Rotating logs"
+logrotate -f /etc/logrotate.conf
+log "Log rotation completed"
+
+log "Running security scan"
+find /home -perm -002 -type f > /tmp/world_writable_files.txt
+if [ -s /tmp/world_writable_files.txt ]; then
+    log "WARNING: World-writable files found"
+    cat /tmp/world_writable_files.txt >> "$LOG_FILE"
+fi
+
+log "Backing up configurations"
+mkdir -p "$BACKUP_DIR"
+tar -czf "$BACKUP_DIR/config_backup_$(date +%Y%m%d).tar.gz" /etc
+log "Configuration backup completed"
+
+log "Performing system health check"
+df -h | grep -E '(9[0-9]%|100%)' && log "WARNING: High disk usage detected"
+free | awk 'NR==2{printf "%.2f%%\n", $3*100/$2 }' | grep -E '(9[0-9]|100)' && log "WARNING: High memory usage"
+
+log "Maintenance completed"
+#!/bin/bash
+
+setup_user_environment() {
+    local username="$1"
+    local fullname="$2"
+
+    if [ -z "$username" ]; then
+        echo "Usage: setup_user_environment <username> [full_name]"
+        return 1
+    fi
+
+    if ! id "$username" &>/dev/null; then
+        useradd -m -s /bin/bash -c "$fullname" "$username"
+        echo "User $username created"
+    fi
+
+    sudo -u "$username" bash << EOF
+cd /home/$username
+
+mkdir -p {bin,scripts,projects,documents,downloads,tmp}
+
+cat > .bashrc << 'BASHRC'
+alias ll='ls -la'
+alias la='ls -la'
+alias l='ls -CF'
+alias grep='grep --color=auto'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+export EDITOR=nano
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+
+PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+
+if [ -d "\$HOME/bin" ]; then
+    PATH="\$HOME/bin:\$PATH"
+fi
+BASHRC
+
+cat > bin/backup-home.sh << 'BACKUP'
+BACKUP_DIR="$HOME/backups"
+mkdir -p "$BACKUP_DIR"
+tar -czf "$BACKUP_DIR/home_backup_$(date +%Y%m%d_%H%M%S).tar.gz" \
+    --exclude="$BACKUP_DIR" \
+    --exclude=".cache" \
+    --exclude="tmp" \
+    "$HOME"
+echo "Backup completed: $BACKUP_DIR/home_backup_$(date +%Y%m%d_%H%M%S).tar.gz"
+BACKUP
+
+chmod +x bin/backup-home.sh
+
+mkdir -p projects/sample_project/{src,docs,tests}
+echo "# Sample Project" > projects/sample_project/README.md
+echo "print('Hello, World!')" > projects/sample_project/src/hello.py
+
+cat > .vimrc << 'VIMRC'
+syntax on
+set number
+set tabstop=4
+set shiftwidth=4
+set expandtab
+VIMRC
+
+echo "User environment setup completed for $username"
+EOF
+}
+
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <username> [full_name]"
+    echo "Example: $0 john 'John Doe'"
+    exit 1
+fi
+
+setup_user_environment "$1" "$2"
+cat > system_dashboard.sh << 'EOF'
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+print_header() {
+    echo -e "${BLUE}$1${NC}"
+}
+
+print_success() {
+    echo -e "${GREEN}$1${NC}"
+}
+
+print_warning() {
+    echo -e "${YELLOW}$1${NC}"
+}
+
+print_error() {
+    echo -e "${RED}$1${NC}"
+}
+
+get_memory_usage() {
+    if command -v free >/dev/null 2>&1; then
+        free | grep '^Mem:' | awk '{printf "%.1f", $3/$2 * 100}'
+    else
+        echo "N/A"
+    fi
+}
+
+get_disk_usage() {
+    df -h / 2>/dev/null | tail -1 | awk '{print $5}' | sed 's/%//' || echo "N/A"
+}
+
+get_cpu_usage() {
+    if [ -f /proc/stat ]; then
+        grep 'cpu ' /proc/stat | awk '{usage=($2+$4)*100/($2+$3+$4+$5)} END {printf "%.1f", usage}'
+    else
+        top -bn1 | grep "Cpu(s)" | awk '{print $2}' | sed 's/%us,//' || echo "N/A"
+    fi
+}
+
+get_load_average() {
+    if [ -f /proc/loadavg ]; then
+        cat /proc/loadavg | cut -d' ' -f1-3
+    else
+        uptime | awk -F'load average:' '{print $2}' | sed 's/^[[:space:]]*//'
+    fi
+}
+
+check_service() {
+    local service="$1"
+    if command -v systemctl >/dev/null 2>&1; then
+        if systemctl is-active --quiet "$service" 2>/dev/null; then
+            print_success "$service: ✓ Running"
+        else
+            print_error "$service: ✗ Stopped"
+        fi
+    else
+        if pgrep "$service" >/dev/null 2>&1; then
+            print_success "$service: ✓ Running"
+        else
+            print_error "$service: ✗ Stopped"
+        fi
+    fi
+}
+
+main() {
+    clear
+    echo "=================================="
+    echo "    LINUX ADMINISTRATION DASHBOARD"
+    echo "=================================="
+    echo
+
+    print_header "=== SYSTEM INFORMATION ==="
+    echo "Hostname: $(hostname)"
+
+    if [ -f /etc/os-release ]; then
+        os_name=$(grep PRETTY_NAME /etc/os-release | cut -d'"' -f2)
+        echo "OS: $os_name"
+    elif [ -f /etc/redhat-release ]; then
+        echo "OS: $(cat /etc/redhat-release)"
+    else
+        echo "OS: $(uname -s)"
+    fi
+
+    echo "Kernel: $(uname -r)"
+    echo "Architecture: $(uname -m)"
+
+    if command -v uptime >/dev/null 2>&1; then
+        uptime_info=$(uptime -p 2>/dev/null || uptime | awk -F'up ' '{print $2}' | awk -F',' '{print $1}')
+        echo "Uptime: $uptime_info"
+    fi
+    echo
+
+    print_header "=== RESOURCE USAGE ==="
+
+    cpu_usage=$(get_cpu_usage)
+    echo "CPU Usage: ${cpu_usage}%"
+
+    if command -v free >/dev/null 2>&1; then
+        memory_info=$(free -h | grep '^Mem:')
+        used=$(echo $memory_info | awk '{print $3}')
+        total=$(echo $memory_info | awk '{print $2}')
+        mem_percent=$(get_memory_usage)
+        echo "Memory Usage: $used/$total (${mem_percent}%)"
+
+        if (( $(echo "$mem_percent > 80" | bc -l 2>/dev/null || echo 0) )); then
+            print_warning "⚠  High memory usage detected!"
+        fi
+    fi
+
+    echo "Disk Usage:"
+    df -h | grep -E '^/dev/' | head -5 | while read line; do
+        filesystem=$(echo $line | awk '{print $1}')
+        used=$(echo $line | awk '{print $3}')
+        total=$(echo $line | awk '{print $2}')
+        percent=$(echo $line | awk '{print $5}' | sed 's/%//')
+        mountpoint=$(echo $line | awk '{print $6}')
+
+        if [ "$percent" -gt 80 ]; then
+            print_warning "  $mountpoint: $used/$total ($percent%) - High usage!"
+        else
+            echo "  $mountpoint: $used/$total ($percent%)"
+        fi
+    done
+
+    load_avg=$(get_load_average)
+    echo "Load Average: $load_avg"
+    echo
+
+    print_header "=== NETWORK ==="
+    echo "IP Addresses:"
+
+    if command -v ip >/dev/null 2>&1; then
+        ip addr show | grep "inet " | grep -v 127.0.0.1 | awk '{print $2}' | cut -d'/' -f1 | head -3 | while read ip; do
+            echo "  $ip"
+        done
+    elif command -v ifconfig >/dev/null 2>&1; then
+        ifconfig | grep "inet " | grep -v 127.0.0.1 | awk '{print $2}' | head -3 | while read ip; do
+            echo "  $ip"
+        done
+    fi
+
+    if command -v ss >/dev/null 2>&1; then
+        active_connections=$(ss -tuln | wc -l)
+        echo "Active Network Connections: $active_connections"
+    elif command -v netstat >/dev/null 2>&1; then
+        active_connections=$(netstat -tuln | wc -l)
+        echo "Active Network Connections: $active_connections"
+    fi
+    echo
+
+    print_header "=== USER ACTIVITY ==="
+    logged_users=$(who | wc -l)
+    echo "Logged in users: $logged_users"
+
+    if [ "$logged_users" -gt 0 ]; then
+        echo "Current sessions:"
+        who | while read line; do
+            echo "  $line"
+        done
+    fi
+    echo
+
+    print_header "=== SERVICE STATUS ==="
+    services=("ssh" "sshd" "nginx" "apache2" "httpd" "mysql" "mariadb" "postgresql" "cron" "crond")
+
+    for service in "${services[@]}"; do
+        if command -v systemctl >/dev/null 2>&1; then
+            if systemctl list-unit-files | grep -q "^$service"; then
+                check_service "$service"
+            fi
+        else
+            if which "$service" >/dev/null 2>&1 || [ -f "/etc/init.d/$service" ]; then
+                check_service "$service"
+            fi
+        fi
+    done
+    echo
+
+    print_header "=== RECENT SYSTEM EVENTS ==="
+
+    echo "Last 5 logins:"
+    if command -v last >/dev/null 2>&1; then
+        last -n 5 | head -5
+    else
+        echo "  last command not available"
+    fi
+    echo
+
+    if [ -r /var/log/syslog ]; then
+        echo "Recent system messages:"
+        tail -3 /var/log/syslog | while read line; do
+            echo "  $line"
+        done
+    elif [ -r /var/log/messages ]; then
+        echo "Recent system messages:"
+        tail -3 /var/log/messages | while read line; do
+            echo "  $line"
+        done
+    fi
+    echo
+
+    print_header "=== SECURITY SUMMARY ==="
+
+    if [ -r /var/log/auth.log ]; then
+        failed_logins=$(grep "Failed password" /var/log/auth.log | wc -l 2>/dev/null || echo 0)
+        if [ "$failed_logins" -gt 0 ]; then
+            print_warning "Failed login attempts: $failed_logins"
+        else
+            print_success "No recent failed login attempts"
+        fi
+    fi
+
+    if command -v apt >/dev/null 2>&1; then
+        updates=$(apt list --upgradable 2>/dev/null | wc -l)
+        if [ "$updates" -gt 1 ]; then
+            print_warning "Available updates: $((updates - 1))"
+        else
+            print_success "System is up to date"
+        fi
+    fi
+
+    echo
+    echo "Dashboard updated: $(date)"
+    echo "Refresh with: $0"
+}
+
+check_dependencies() {
+    missing_commands=()
+
+    for cmd in awk grep sed cut; do
+        if ! command -v "$cmd" >/dev/null 2>&1; then
+            missing_commands+=("$cmd")
+        fi
+    done
+
+    if [ ${#missing_commands[@]} -gt 0 ]; then
+        echo "Warning: Missing commands: ${missing_commands[*]}"
+        echo "Some features may not work correctly."
+        echo
+    fi
+}
+
+while getopts "hc" opt; do
+    case $opt in
+        h)
+            echo "Usage: $0 [-h] [-c]"
+            echo "  -h  Show this help"
+            echo "  -c  Continuous monitoring (updates every 5 seconds)"
+            exit 0
+            ;;
+        c)
+            echo "Starting continuous monitoring (Ctrl+C to stop)..."
+            while true; do
+                main
+                sleep 5
+            done
+            ;;
+        \?)
+            echo "Invalid option: -$OPTARG" >&2
+            exit 1
+            ;;
+    esac
+done
+
+check_dependencies
+main
+EOF
+
+chmod +x system_dashboard.sh
+
+echo "Testing system dashboard..."
+./system_dashboard.sh
+
+echo
+echo "For continuous monitoring, run: ./system_dashboard.sh -c"
+cat > system_maintenance.sh << 'EOF'
+
+LOG_FILE="/var/log/maintenance.log"
+BACKUP_DIR="/opt/maintenance_backups"
+MAX_LOG_SIZE="100M"
+RETENTION_DAYS=30
+DEBUG=false
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+log() {
+    local level="$1"
+    shift
+    local message="$*"
+    local timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+
+    case "$level" in
+        "ERROR")   color="$RED" ;;
+        "WARNING") color="$YELLOW" ;;
+        "SUCCESS") color="$GREEN" ;;
+        "INFO")    color="$BLUE" ;;
+        *)         color="$NC" ;;
+    esac
+
+    echo "[$timestamp] [$level] $message" | sudo tee -a "$LOG_FILE"
+    echo -e "${color}[$level]${NC} $message"
+}
+
+debug() {
+    if [ "$DEBUG" = true ]; then
+        log "DEBUG" "$*"
+    fi
+}
+
+handle_error() {
+    local exit_code=$?
+    local line_number=$1
+    log "ERROR" "Script failed at line $line_number with exit code $exit_code"
+    exit $exit_code
+}
+
+trap 'handle_error $LINENO' ERR
+
+check_root() {
+    if [ "$EUID" -ne 0 ]; then
+        log "ERROR" "This script must be run as root (use sudo)"
+        exit 1
+    fi
+}
+
+create_backup_dir() {
+    if [ ! -d "$BACKUP_DIR" ]; then
+        mkdir -p "$BACKUP_DIR"
+        log "INFO" "Created backup directory: $BACKUP_DIR"
+    fi
+}
+
+update_system() {
+    log "INFO" "Starting system updates..."
+
+    if command -v apt >/dev/null 2>&1; then
+        apt update >/dev/null 2>&1
+        local updates=$(apt list --upgradable 2>/dev/null | wc -l)
+
+        if [ "$updates" -gt 1 ]; then
+            log "INFO" "$((updates - 1)) packages available for update"
+            apt upgrade -y >/dev/null 2>&1
+            log "SUCCESS" "System packages updated successfully"
+        else
+            log "INFO" "No package updates available"
+        fi
+
+        apt autoremove -y >/dev/null 2>&1
+        apt autoclean >/dev/null 2>&1
+
+    elif command -v yum >/dev/null 2>&1; then
+        yum update -y >/dev/null 2>&1
+        yum clean all >/dev/null 2>&1
+        log "SUCCESS" "System updated (YUM)"
+
+    elif command -v dnf >/dev/null 2>&1; then
+        dnf update -y >/dev/null 2>&1
+        dnf clean all >/dev/null 2>&1
+        log "SUCCESS" "System updated (DNF)"
+
+    else
+        log "WARNING" "No supported package manager found"
+    fi
+}
+
+cleanup_temp_files() {
+    log "INFO" "Cleaning temporary files..."
+
+    local cleaned=0
+
+    find /tmp -type f -atime +7 -delete 2>/dev/null && cleaned=$((cleaned + 1))
+    find /var/tmp -type f -atime +7 -delete 2>/dev/null && cleaned=$((cleaned + 1))
+
+    find /home -name ".cache" -type d -exec find {} -type f -atime +30 -delete \; 2>/dev/null
+
+    find /var/log -name "*.log.*" -type f -mtime +$RETENTION_DAYS -delete 2>/dev/null
+
+    if command -v apt >/dev/null 2>&1; then
+        apt clean >/dev/null 2>&1
+    fi
+
+    log "SUCCESS" "Temporary file cleanup completed"
+}
+
+rotate_logs() {
+    log "INFO" "Rotating logs..."
+
+    if command -v logrotate >/dev/null 2>&1; then
+        if [ -f /etc/logrotate.conf ]; then
+            logrotate -f /etc/logrotate.conf >/dev/null 2>&1
+            log "SUCCESS" "Log rotation completed using logrotate"
+        else
+            log "WARNING" "logrotate.conf not found"
+        fi
+    else
+        for logfile in /var/log/syslog /var/log/messages /var/log/auth.log; do
+            if [ -f "$logfile" ] && [ $(stat -c%s "$logfile" 2>/dev/null || echo 0) -gt 10485760 ]; then
+                cp "$logfile" "${logfile}.old"
+                > "$logfile"
+                log "INFO" "Manually rotated $logfile"
+            fi
+        done
+    fi
+}
+
+security_scan() {
+    log "INFO" "Running security scan..."
+
+    local security_issues=0
+
+    local writable_files=$(find /home -type f -perm -002 2>/dev/null | wc -l)
+    if [ "$writable_files" -gt 0 ]; then
+        log "WARNING" "Found $writable_files world-writable files in /home"
+        find /home -type f -perm -002 2>/dev/null | head -10 | while read file; do
+            log "WARNING" "World-writable: $file"
+        done
+        security_issues=$((security_issues + 1))
+    fi
+
+    local suid_files=$(find /home /tmp -type f -perm -4000 2>/dev/null | wc -l)
+    if [ "$suid_files" -gt 0 ]; then
+        log "WARNING" "Found $suid_files SUID files in unusual locations"
+        security_issues=$((security_issues + 1))
+    fi
+
+    if [ -f /var/log/auth.log ]; then
+        local failed_logins=$(grep "Failed password" /var/log/auth.log | tail -100 | wc -l)
+        if [ "$failed_logins" -gt 10 ]; then
+            log "WARNING" "High number of failed login attempts: $failed_logins"
+            security_issues=$((security_issues + 1))
+        fi
+    fi
+
+    if [ "$security_issues" -eq 0 ]; then
+        log "SUCCESS" "No security issues detected"
+    else
+        log "WARNING" "Security scan completed with $security_issues issue(s)"
+    fi
+}
+
+backup_configurations() {
+    log "INFO" "Backing up configurations..."
+
+    local backup_name="config_backup_$(date +%Y%m%d_%H%M%S).tar.gz"
+    local backup_path="$BACKUP_DIR/$backup_name"
+
+    local backup_dirs=("/etc" "/var/spool/cron" "/root/.ssh")
+    local existing_dirs=()
+
+    for dir in "${backup_dirs[@]}"; do
+        if [ -d "$dir" ]; then
+            existing_dirs+=("$dir")
+        fi
+    done
+
+    if [ ${#existing_dirs[@]} -gt 0 ]; then
+        tar -czf "$backup_path" "${existing_dirs[@]}" 2>/dev/null
+
+        if [ $? -eq 0 ]; then
+            log "SUCCESS" "Configuration backup created: $backup_name"
+
+            find "$BACKUP_DIR" -name "config_backup_*.tar.gz" -mtime +$RETENTION_DAYS -delete 2>/dev/null
+            log "INFO" "Old backups cleaned up"
+        else
+            log "ERROR" "Failed to create configuration backup"
+        fi
+    else
+        log "WARNING" "No configuration directories found to backup"
+    fi
+}
+
+system_health_check() {
+    log "INFO" "Performing system health check..."
+
+    local health_issues=0
+
+    df -h | grep -E '^/dev/' | while read line; do
+        local usage=$(echo $line | awk '{print $5}' | sed 's/%//')
+        local mount=$(echo $line | awk '{print $6}')
+
+        if [ "$usage" -gt 90 ]; then
+            log "WARNING" "High disk usage: $mount ($usage%)"
+            health_issues=$((health_issues + 1))
+        elif [ "$usage" -gt 80 ]; then
+            log "INFO" "Moderate disk usage: $mount ($usage%)"
+        fi
+    done
+
+    if command -v free >/dev/null 2>&1; then
+        local mem_usage=$(free | grep '^Mem:' | awk '{printf "%.0f", $3/$2 * 100}')
+        if [ "$mem_usage" -gt 90 ]; then
+            log "WARNING" "High memory usage: $mem_usage%"
+            health_issues=$((health_issues + 1))
+        fi
+    fi
+
+    local load=$(uptime | awk -F'load average:' '{print $2}' | awk -F',' '{print $1}' | sed 's/^[[:space:]]*//')
+    local cpu_cores=$(nproc 2>/dev/null || echo 1)
+
+    if (( $(echo "$load > $cpu_cores" | bc -l 2>/dev/null || echo 0) )); then
+        log "WARNING" "High system load: $load (cores: $cpu_cores)"
+        health_issues=$((health_issues + 1))
+    fi
+
+    local zombies=$(ps aux | awk '$8 ~ /^Z/ { count++ } END { print count+0 }')
+    if [ "$zombies" -gt 0 ]; then
+        log "WARNING" "Found $zombies zombie processes"
+        health_issues=$((health_issues + 1))
+    fi
+
+    if [ "$health_issues" -eq 0 ]; then
+        log "SUCCESS" "System health check passed"
+    else
+        log "WARNING" "System health check found $health_issues issue(s)"
+    fi
+}
+
+generate_report() {
+    local report_file="$BACKUP_DIR/maintenance_report_$(date +%Y%m%d_%H%M%S).txt"
+
+    cat > "$report_file" << EOF
+System Maintenance Report
+========================
+Date: $(date)
+Hostname: $(hostname)
+User: $(whoami)
+Script: $0
+
+System Information:
+- OS: $(cat /etc/os-release 2>/dev/null | grep PRETTY_NAME | cut -d'"' -f2 || uname -s)
+- Kernel: $(uname -r)
+- Uptime: $(uptime -p 2>/dev/null || uptime)
+
+Maintenance Tasks Completed:
+- System package updates
+- Temporary file cleanup
+- Log rotation
+- Security scan
+- Configuration backup
+- System health check
+
+Current System Status:
+- Disk Usage: $(df -h / | tail -1 | awk '{print $5}')
+- Memory Usage: $(free | grep '^Mem:' | awk '{printf "%.1f%%", $3/$2 * 100}' 2>/dev/null || echo "N/A")
+- Load Average: $(uptime | awk -F'load average:' '{print $2}')
+
+For detailed logs, see: $LOG_FILE
+EOF
+
+    log "INFO" "Maintenance report generated: $report_file"
+}
+
+main() {
+    log "INFO" "Starting automated system maintenance"
+
+    check_root
+    create_backup_dir
+
+    update_system
+    cleanup_temp_files
+    rotate_logs
+    security_scan
+    backup_configurations
+    system_health_check
+
+    generate_report
+
+    log "SUCCESS" "Automated maintenance completed successfully"
+}
+
+while getopts "hdst:" opt; do
+    case $opt in
+            echo "Usage: $0 [-h] [-d] [-s] [-t task]"
+            exit 0
+            DEBUG=true
+            log "INFO" "Debug mode enabled"
+            check_root
+            security_scan
+            exit 0
+            check_root
+            case "$OPTARG" in
+            esac
+            exit 0
+        \?)
+            echo "Invalid option: -$OPTARG" >&2
+            exit 1
+    esac
+done
+
+main
+
+chmod +x system_maintenance.sh
+
+cat > system_maintenance_test.sh << 'EOF'
+
+LOG_FILE="./maintenance_test.log"
+BACKUP_DIR="./maintenance_backups"
+
+log() {
+    local level="$1"
+    shift
+    local message="$*"
+    local timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+    echo "[$timestamp] [$level] $message" | tee -a "$LOG_FILE"
+}
+
+mkdir -p "$BACKUP_DIR"
+
+log "INFO" "Starting test maintenance run"
+
+log "INFO" "Simulating system update check..."
+log "SUCCESS" "No updates required (test mode)"
+
+log "INFO" "Simulating temporary file cleanup..."
+find /tmp -type f -name "test_*" -mtime +1 2>/dev/null | head -5 | while read file; do
+    log "INFO" "Would clean: $file"
+done
+log "SUCCESS" "Cleanup simulation completed"
+
+log "INFO" "Creating test configuration backup..."
+backup_name="test_backup_$(date +%Y%m%d_%H%M%S).tar.gz"
+tar -czf "$BACKUP_DIR/$backup_name" /etc/hostname /etc/hosts 2>/dev/null
+log "SUCCESS" "Test backup created: $backup_name"
+
+log "INFO" "Running test health check..."
+disk_usage=$(df -h / | tail -1 | awk '{print $5}' | sed 's/%//')
+if [ "$disk_usage" -gt 80 ]; then
+    log "WARNING" "Disk usage is high: $disk_usage%"
+else
+    log "SUCCESS" "Disk usage is acceptable: $disk_usage%"
+fi
+
+log "SUCCESS" "Test maintenance completed"
+echo "Check $LOG_FILE for detailed log"
+EOF
+
+chmod +x system_maintenance_test.sh
+
+echo "Testing maintenance script (safe version)..."
+./system_maintenance_test.sh
+cat > user_environment_setup.sh << 'EOF'
+
+DEFAULT_SHELL="/bin/bash"
+SKELETON_DIR="/etc/skel"
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+log() {
+    local level="$1"
+    shift
+    local message="$*"
+
+    case "$level" in
+        "ERROR")   color="$RED" ;;
+        "SUCCESS") color="$GREEN" ;;
+        "WARNING") color="$YELLOW" ;;
+        "INFO")    color="$BLUE" ;;
+        *)         color="$NC" ;;
+    esac
+
+    echo -e "${color}[$level]${NC} $message"
+}
+
+setup_user_environment() {
+    local username="$1"
+    local fullname="$2"
+    local department="$3"
+
+    if [ -z "$username" ]; then
+        log "ERROR" "Username is required"
+        return 1
+    fi
+
+    log "INFO" "Setting up environment for user: $username"
+
+    if ! id "$username" &>/dev/null; then
+        log "INFO" "Creating user account..."
+
+        if [ -n "$fullname" ]; then
+            sudo useradd -m -s "$DEFAULT_SHELL" -c "$fullname" "$username"
+        else
+            sudo useradd -m -s "$DEFAULT_SHELL" "$username"
+        fi
+
+        if [ $? -eq 0 ]; then
+            log "SUCCESS" "User $username created successfully"
+        else
+            log "ERROR" "Failed to create user $username"
+            return 1
+        fi
+    else
+        log "INFO" "User $username already exists, updating environment"
+    fi
+
+    sudo -u "$username" bash << USEREOF
+cd /home/$username
+
+log() {
+    echo "[INFO] \$*"
+}
+
+log "Creating directory structure..."
+mkdir -p {bin,scripts,projects,documents,downloads,tmp,backup}
+mkdir -p projects/{personal,work,learning}
+mkdir -p documents/{templates,archive}
+
+log "Setting up .bashrc..."
+cat > .bashrc << 'BASHRC'
+
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+HISTFILESIZE=20000
+shopt -s histappend
+
+shopt -s checkwinsize
+
+if ! shopt -oq posix; then
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
+fi
+
+if [ -x /usr/bin/dircolors ]; then
+    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+    alias ls='ls --color=auto'
+    alias grep='grep --color=auto'
+    alias fgrep='fgrep --color=auto'
+    alias egrep='egrep --color=auto'
+fi
+
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias h='history'
+alias c='clear'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias ~='cd ~'
+alias grep='grep --color=auto'
+alias tree='tree -C'
+
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+
+alias df='df -h'
+alias du='du -h'
+alias free='free -h'
+alias ps='ps aux'
+alias psg='ps aux | grep'
+alias ports='netstat -tuln'
+
+if command -v git >/dev/null 2>&1; then
+    alias gs='git status'
+    alias ga='git add'
+    alias gc='git commit'
+    alias gp='git push'
+    alias gl='git pull'
+    alias gd='git diff'
+    alias gb='git branch'
+    alias gco='git checkout'
+fi
+
+export EDITOR=nano
+export PAGER=less
+export BROWSER=firefox
+
+if [ "\$EUID" -eq 0 ]; then
+    PS1='\[\033[01;31m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]# '
+else
+    PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+fi
+
+if [ -d "\$HOME/bin" ]; then
+    PATH="\$HOME/bin:\$PATH"
+fi
+
+if [ -f ~/.bashrc_local ]; then
+    source ~/.bashrc_local
+fi
+
+echo "Welcome to \$(hostname), \$USER!"
+echo "Today is \$(date +'%A, %B %d, %Y')"
+if command -v fortune >/dev/null 2>&1; then
+    echo
+    fortune
+fi
+BASHRC
+
+log "Setting up .bash_profile..."
+cat > .bash_profile << 'PROFILE'
+
+if [ -f ~/.bashrc ]; then
+    . ~/.bashrc
+fi
+
+export PATH="\$HOME/bin:\$PATH"
+PROFILE
+
+log "Creating utility scripts..."
+
+cat > bin/backup-home.sh << 'BACKUP'
+
+BACKUP_DIR="\$HOME/backup"
+DATE=\$(date +%Y%m%d_%H%M%S)
+BACKUP_FILE="\$BACKUP_DIR/home_backup_\$DATE.tar.gz"
+
+echo "Creating backup of home directory..."
+
+mkdir -p "\$BACKUP_DIR"
+
+tar -czf "\$BACKUP_FILE" \
+    --exclude="\$BACKUP_DIR" \
+    --exclude=".cache" \
+    --exclude=".tmp" \
+    --exclude="tmp" \
+    --exclude="*.log" \
+    "\$HOME" 2>/dev/null
+
+if [ \$? -eq 0 ]; then
+    echo "Backup completed successfully: \$BACKUP_FILE"
+    ls -lh "\$BACKUP_FILE"
+
+    find "\$BACKUP_DIR" -name "home_backup_*.tar.gz" -mtime +30 -delete
+    echo "Old backups cleaned up"
+else
+    echo "Backup failed!"
+    exit 1
+fi
+BACKUP
+
+cat > bin/sysinfo.sh << 'SYSINFO'
+
+echo "=== System Information ==="
+echo "Hostname: \$(hostname)"
+echo "Date: \$(date)"
+echo "Uptime: \$(uptime -p 2>/dev/null || uptime)"
+echo "Kernel: \$(uname -r)"
+echo "Shell: \$SHELL"
+echo
+echo "=== Resource Usage ==="
+echo "CPU Load: \$(uptime | awk -F'load average:' '{print \$2}')"
+if command -v free >/dev/null 2>&1; then
+    echo "Memory: \$(free -h | grep '^Mem:' | awk '{print \$3 "/" \$2}')"
+fi
+echo "Disk Usage: \$(df -h / | tail -1 | awk '{print \$5}')"
+echo
+echo "=== Network ==="
+if command -v ip >/dev/null 2>&1; then
+    ip addr show | grep "inet " | grep -v 127.0.0.1 | awk '{print "IP: " \$2}' | head -3
+fi
+SYSINFO
+
+cat > bin/new-project.sh << 'PROJECT'
+
+if [ -z "\$1" ]; then
+    echo "Usage: \$0 <project-name>"
+    exit 1
+fi
+
+PROJECT_NAME="\$1"
+PROJECT_DIR="\$HOME/projects/\$PROJECT_NAME"
+
+if [ -d "\$PROJECT_DIR" ]; then
+    echo "Project \$PROJECT_NAME already exists!"
+    exit 1
+fi
+
+echo "Creating project: \$PROJECT_NAME"
+
+mkdir -p "\$PROJECT_DIR"/{src,docs,tests,config,scripts}
+
+echo "# \$PROJECT_NAME" > "\$PROJECT_DIR/README.md"
+echo "A description of the \$PROJECT_NAME project." >> "\$PROJECT_DIR/README.md"
+
+echo "# Changelog for \$PROJECT_NAME" > "\$PROJECT_DIR/CHANGELOG.md"
+echo "" >> "\$PROJECT_DIR/CHANGELOG.md"
+echo "## [\$(date +%Y-%m-%d)] - Initial version" >> "\$PROJECT_DIR/CHANGELOG.md"
+echo "- Project created" >> "\$PROJECT_DIR/CHANGELOG.md"
+
+if command -v git >/dev/null 2>&1; then
+    cat > "\$PROJECT_DIR/.gitignore" << GITIGNORE
+*.tmp
+*.temp
+*.log
+
+.DS_Store
+Thumbs.db
+
+*.swp
+*.swo
+*~
+
+build/
+dist/
+*.o
+*.so
+GITIGNORE
+
+    cd "\$PROJECT_DIR"
+    git init
+    git add .
+    git commit -m "Initial project setup"
+fi
+
+echo "Project \$PROJECT_NAME created in \$PROJECT_DIR"
+echo "Structure:"
+tree "\$PROJECT_DIR" 2>/dev/null || find "\$PROJECT_DIR" -type d
+PROJECT
+
+chmod +x bin/*.sh
+
+log "Setting up configuration files..."
+
+cat > .vimrc << 'VIMRC'
+" Basic vim configuration
+syntax on
+set number
+set tabstop=4
+set shiftwidth=4
+set expandtab
+set autoindent
+set showmatch
+set hlsearch
+set incsearch
+set ignorecase
+set smartcase
+set ruler
+set wildmenu
+set scrolloff=3
+colorscheme default
+VIMRC
+
+if command -v git >/dev/null 2>&1; then
+    log "Setting up git configuration template..."
+    cat > .gitconfig_template << 'GITCONFIG'
+[user]
+    name = Your Name
+    email = your.email@example.com
+
+[core]
+    editor = nano
+    autocrlf = input
+
+[alias]
+    st = status
+    co = checkout
+    br = branch
+    ci = commit
+    df = diff
+    lg = log --oneline --graph --all
+
+[push]
+    default = simple
+
+[pull]
+    rebase = false
+GITCONFIG
+fi
+
+log "Setting up SSH directory..."
+mkdir -p .ssh
+chmod 700 .ssh
+touch .ssh/authorized_keys
+chmod 600 .ssh/authorized_keys
+
+log "Creating sample project..."
+mkdir -p projects/sample_project/{src,docs,tests}
+echo "# Sample Project" > projects/sample_project/README.md
+echo "This is a sample project to demonstrate the directory structure." >> projects/sample_project/README.md
+
+cat > projects/sample_project/src/hello.py << 'PYTHON'
+"""
+Sample Python script
+"""
+
+def main():
+    print("Hello, World!")
+    print("Welcome to your new development environment!")
+
+if __name__ == "__main__":
+    main()
+PYTHON
+
+chmod +x projects/sample_project/src/hello.py
+
+log "Creating document templates..."
+mkdir -p documents/templates
+
+cat > documents/templates/meeting_notes.md << 'MEETING'
+
+**Date:** [DATE]
+**Time:** [TIME]
+**Attendees:** [LIST ATTENDEES]
+
+- [ ] Item 1
+- [ ] Item 2
+- [ ] Item 3
+
+
+[Notes]
+
+[Notes]
+
+- [ ] [Action] - [Assigned to] - [Due date]
+
+**Date:** [DATE]
+**Time:** [TIME]
+MEETING
+
+cat > documents/templates/project_plan.md << 'PLAN'
+
+[Brief description of the project]
+
+- Objective 1
+- Objective 2
+- Objective 3
+
+- **Phase 1:** [Description] - [Dates]
+- **Phase 2:** [Description] - [Dates]
+- **Phase 3:** [Description] - [Dates]
+
+- Resource 1
+- Resource 2
+- Resource 3
+
+| Risk | Impact | Probability | Mitigation |
+|------|--------|-------------|------------|
+| Risk 1 | High/Medium/Low | High/Medium/Low | Strategy |
+
+- Criteria 1
+- Criteria 2
+- Criteria 3
+PLAN
+
+echo "User environment setup completed for $username"
+echo "Directory structure:"
+tree /home/$username 2>/dev/null || find /home/$username -type d | sort
+USEREOF
+
+    log "SUCCESS" "Environment setup completed for $username"
+
+    sudo chown -R "$username:$username" "/home/$username"
+
+    if [ -n "$department" ]; then
+        case "$department" in
+            "IT"|"Development")
+                sudo usermod -aG sudo,adm "$username" 2>/dev/null
+                log "INFO" "Added $username to IT groups"
+                ;;
+            "Marketing"|"Sales")
+                sudo usermod -aG users "$username" 2>/dev/null
+                log "INFO" "Added $username to business groups"
+                ;;
+        esac
+    fi
+
+    temp_password=$(openssl rand -base64 12 2>/dev/null || date +%s | sha256sum | base64 | head -c 12)
+    echo "$username:$temp_password" | sudo chpasswd
+    sudo chage -d 0 "$username"  # Force password change on first login
+
+    log "SUCCESS" "User $username setup completed"
+    log "INFO" "Temporary password: $temp_password"
+    log "WARNING" "User must change password on first login"
+
+    return 0
+}
+
+setup_multiple_users() {
+    local user_file="$1"
+
+    if [ ! -f "$user_file" ]; then
+        log "ERROR" "User file not found: $user_file"
+        return 1
+    fi
+
+    log "INFO" "Setting up users from file: $user_file"
+
+    while IFS=',' read -r username fullname department email; do
+        [[ "$username" =~ ^#.*$ ]] && continue
+        [[ -z "$username" ]] && continue
+
+        log "INFO" "Processing user: $username"
+        setup_user_environment "$username" "$fullname" "$department"
+
+        if [ -n "$email" ]; then
+            log "INFO" "Email for $username: $email"
+        fi
+
+    done < "$user_file"
+}
+
+create_sample_user_file() {
+    cat > users_sample.csv << 'CSV'
+alice,Alice Johnson,IT,alice@company.com
+bob,Bob Smith,Development,bob@company.com
+charlie,Charlie Brown,Marketing,charlie@company.com
+diana,Diana Prince,Sales,diana@company.com
+CSV
+
+    log "SUCCESS" "Sample user file created: users_sample.csv"
+}
+
+main() {
+    case "$1" in
+        "single")
+            if [ -z "$2" ]; then
+                log "ERROR" "Username required for single user setup"
+                echo "Usage: $0 single <username> [fullname] [department]"
+                exit 1
+            fi
+            setup_user_environment "$2" "$3" "$4"
+            ;;
+        "multiple")
+            if [ -z "$2" ]; then
+                log "ERROR" "User file required for multiple user setup"
+                echo "Usage: $0 multiple <user_file>"
+                exit 1
+            fi
+            setup_multiple_users "$2"
+            ;;
+        "sample")
+            create_sample_user_file
+            ;;
+        *)
+            echo "Usage: $0 {single|multiple|sample}"
+            echo ""
+            echo "Commands:"
+            echo "  single <username> [fullname] [department]"
+            echo "    Set up environment for a single user"
+            echo ""
+            echo "  multiple <user_file>"
+            echo "    Set up environments for multiple users from CSV file"
+            echo ""
+            echo "  sample"
+            echo "    Create a sample user CSV file"
+            echo ""
+            echo "Examples:"
+            echo "  $0 single john \"John Doe\" \"IT\""
+            echo "  $0 multiple users.csv"
+            echo "  $0 sample"
+            exit 1
+            ;;
+    esac
+}
+
+if [ "$EUID" -ne 0 ]; then
+    log "ERROR" "This script must be run as root (use sudo)"
+    exit 1
+fi
+
+main "$@"
+EOF
+
+chmod +x user_environment_setup.sh
+
+echo "Creating sample user setup..."
+./user_environment_setup.sh sample
+
+echo "Sample user file created. To test:"
+echo "sudo ./user_environment_setup.sh single testuser \"Test User\" \"IT\""
+
+cat > test_environment_setup.sh << 'EOF'
+
+echo "=== User Environment Setup Test ==="
+echo "This script demonstrates the user environment setup process"
+echo
+
+echo "Creating directory structure for test user..."
+mkdir -p test_user_home/{bin,scripts,projects,documents,downloads,tmp,backup}
+mkdir -p test_user_home/projects/{personal,work,learning}
+
+cat > test_user_home/.bashrc << 'BASHRC'
+export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+export PATH="$HOME/bin:$PATH"
+BASHRC
+
+cat > test_user_home/bin/backup-home.sh << 'BACKUP'
+echo "This would create a backup of the home directory"
+BACKUP
+
+chmod +x test_user_home/bin/backup-home.sh
+
+echo "Test environment created in: test_user_home/"
+echo "Directory structure:"
+tree test_user_home/ 2>/dev/null || find test_user_home/ -type d | sort
+
+echo
+echo "Sample files created:"
+ls -la test_user_home/
+ls -la test_user_home/bin/
+
+echo
+echo "Test completed successfully!"
+EOF
+
+chmod +x test_environment_setup.sh
+./test_environment_setup.sh
+cat > integration_test.sh << 'EOF'
+
+echo "=== System Administration Labs Integration Test ==="
+
+echo "1. Testing system dashboard..."
+if [ -x system_dashboard.sh ]; then
+    echo "✓ Dashboard script is executable"
+    timeout 5s ./system_dashboard.sh >/dev/null 2>&1 && echo "✓ Dashboard runs successfully"
+else
+    echo "✗ Dashboard script not found or not executable"
+fi
+
+echo
+echo "2. Testing maintenance script..."
+if [ -x system_maintenance_test.sh ]; then
+    echo "✓ Maintenance test script is executable"
+    ./system_maintenance_test.sh >/dev/null 2>&1 && echo "✓ Maintenance script runs successfully"
+else
+    echo "✗ Maintenance test script not found"
+fi
+
+echo
+echo "3. Testing user environment setup..."
+if [ -x test_environment_setup.sh ]; then
+    echo "✓ User environment test script is executable"
+    ./test_environment_setup.sh >/dev/null 2>&1 && echo "✓ User environment setup runs successfully"
+else
+    echo "✗ User environment test script not found"
+fi
+
+echo
+echo "4. Checking created files..."
+files_to_check=(
+    "system_dashboard.sh"
+    "system_maintenance.sh"
+    "system_maintenance_test.sh"
+    "user_environment_setup.sh"
+    "test_environment_setup.sh"
+    "users_sample.csv"
+)
+
+for file in "${files_to_check[@]}"; do
+    if [ -f "$file" ]; then
+        echo "✓ $file exists"
+    else
+        echo "✗ $file missing"
+    fi
+done
+
+echo
+echo "5. Checking log files..."
+if [ -f maintenance_test.log ]; then
+    echo "✓ Maintenance log created"
+    echo "  Log entries: $(wc -l < maintenance_test.log)"
+else
+    echo "✗ No maintenance log found"
+fi
+
+echo
+echo "6. Checking backup directories..."
+if [ -d maintenance_backups ]; then
+    echo "✓ Maintenance backup directory exists"
+    echo "  Backup files: $(ls maintenance_backups/ | wc -l)"
+else
+    echo "✗ No maintenance backup directory found"
+fi
+
+if [ -d test_user_home ]; then
+    echo "✓ Test user home directory exists"
+    echo "  Directory structure: $(find test_user_home -type d | wc -l) directories"
+else
+    echo "✗ No test user home directory found"
+fi
+
+echo
+echo "=== Integration Test Summary ==="
+echo "All system administration lab components have been tested."
+echo "Check individual outputs above for detailed results."
+EOF
+
+chmod +x integration_test.sh
+./integration_test.sh
+
+cat > cleanup_labs.sh << 'EOF'
+
+echo "Cleaning up lab files..."
+
+rm -rf test_user_home/
+rm -rf maintenance_backups/
+rm -f maintenance_test.log
+rm -f users_sample.csv
+
+
+echo "Cleanup completed."
+echo "Main scripts preserved: system_dashboard.sh, system_maintenance.sh, user_environment_setup.sh"
+EOF
+
+chmod +x cleanup_labs.sh
+
+echo
+echo "=== Lab 11 Completed Successfully ==="
+echo
+echo "Created scripts:"
+echo "1. system_dashboard.sh - System monitoring dashboard"
+echo "2. system_maintenance.sh - Automated maintenance (requires sudo)"
+echo "3. system_maintenance_test.sh - Safe test version"
+echo "4. user_environment_setup.sh - User environment setup (requires sudo)"
+echo "5. test_environment_setup.sh - Safe test version"
+echo "6. integration_test.sh - Test all components"
+echo "7. cleanup_labs.sh - Clean up test files"
+echo
+echo "To run cleanup: ./cleanup_labs.sh"
+#!/bin/bash
+chmod +x script.sh
+./script.sh
+name="Alice"
+echo $name
+echo "Hello, ${name}!"
+
+read name
+read -p "Enter name: " name
+echo "Script name: $0"
+echo "First argument: $1"
+echo "Total arguments: $#"
+if [[ condition ]]; then
+elif [[ condition ]]; then
+else
+fi
+if [[ $# -eq 0 ]]; then
+    echo "No arguments given."
+    exit 1
+fi
+
+if [[ "$1" == "-v" ]]; then
+    echo "Verbose mode"
+fi
+case "$variable" in
+esac
+case "$1" in
+    -l) echo "Listing mode" ;;
+    -d) echo "Delete mode" ;;
+esac
+ls -lha /usr/share
+ls -li /etc
+ls -la /usr/share | tee details.txt | sort -k5 -n
+find /etc -type f -size 16c 2>/dev/null
+find ~ -maxdepth 1 -type f -name '[A-Z]*.txt'
+find /boot -type f -name '*.cfg' 2>/dev/null
+find /etc -inum 98765
+cp /etc/resolvconf/update.d/libc /tmp/
+mv notes.txt ../
+cp documents/report.pdf backup/
+ls /etc > etcfiles.txt
+echo "--- end of list ---" >> etcfiles.txt
+find /etc -type f 2> find_errors.txt
+ls -lS /var/log | head -n 11
+ls /usr/bin | wc -l
+find /etc -name "*.conf" 2>/dev/null | tee conf_files.txt | wc -l
+echo "$(ps -e --no-headers | wc -l)@$(basename $SHELL)@$(hostname)" >> ~/processinfo.txt
+echo "$USER:$(date +%Y-%m-%d):$(ls /etc | wc -l)" >> ~/sysinfo.txt
+cat newfiles.txt | xargs -I{} touch ~/{}
+cat dirs_to_remove.txt | xargs rmdir
+tail -n 3 /var/log/dpkg.log
+grep -m 1 -i "error" /var/log/dpkg.log
+grep -v "nologin" /etc/passwd
+cut -d':' -f1 /etc/passwd
+cut -d':' -f1,6 /etc/passwd
+grep "/bin/bash" /etc/passwd | cut -d':' -f6
+grep -v ':$' /etc/group | cut -d':' -f1
+tr 'a-z' 'A-Z' < names.txt > upper.txt
+tr -d '\n' < sentence.txt | tr ' ' '_' > oneline.txt
+tr -d ':' < data.txt
+sort words.txt | uniq -c | sort -nr
+find /boot -type f 2>/dev/null | sed 's/.*\.//' | sort | uniq -c | sort -nr
+ls -ltr /tmp | tail -n +2
+ls -l /var/log | sort -k5 -rn
+comm -12 list_a.txt list_b.txt
+comm -23 list_a.txt list_b.txt
+wc -l /etc/passwd
+ps -e --no-headers | wc -l
+find /var/log -type f 2>/dev/null | wc -l
+grep -i "error" /var/log/dpkg.log | wc -l
+
+grep -ci "error" /var/log/dpkg.log
+awk -F',' '{print "Column 3: (" NR ") " $3 "!"}' data.csv
+awk -F':' '{print $1 " -> " $7}' /etc/passwd
+ln -s /bin/bash ~/myShell
+ln /etc/hostname ~/backup.conf
+ls -li ~/backup.conf /etc/hostname
+chmod u=,g=r,o=rx examenscript.sh
+chmod u+x *.sh
+chmod u-w,o=r file.txt
+chmod 502 report.txt
+chmod 634 ~/executables/*
+find ~/project -type f -exec chmod 644 {} \;
+alias lsize='ls -lhS'
+echo "alias mygrep='grep -i --color'" >> ~/.bashrc
+
+source ~/.bashrc
+#!/bin/bash
+if [[ $# -gt 1 ]]; then
+    echo "Error: too many arguments."
+    exit 1
+elif [[ $# -eq 1 ]]; then
+    echo "Hello, $1!"
+else
+    echo "Hello, World!"
+fi
+#!/bin/bash
+if [[ $# -eq 0 ]]; then
+    echo "Error: no argument provided."
+    exit 1
+elif [[ $# -gt 1 ]]; then
+    echo "Error: too many arguments."
+    exit 1
+fi
+echo "Argument received: $1"
+#!/bin/bash
+if [[ $# -ne 1 ]]; then
+    echo "Error: exactly one argument required."
+    exit 1
+fi
+case "$1" in
+    -r) echo "Read mode" ;;
+    -w) echo "Write mode" ;;
+    -x) echo "Execute mode" ;;
+esac
+#!/bin/bash
+LOGFILE="/home/$USER/studylog.txt"
+
+if [[ $# -eq 0 ]]; then
+    read -p "Name: " naam
+    read -p "Time slot (e.g. 14:00-16:00): " tijdslot
+    read -p "Date (YYYY-MM-DD): " datum
+    timestamp=$(date "+%Y-%m-%d %H:%M")
+    echo "${naam}#${tijdslot}#${datum}#${timestamp}" >> "$LOGFILE"
+
+elif [[ "$1" == "-l" && $# -eq 1 ]]; then
+    read -p "How many recent entries to show? " aantal
+    tail -n "$aantal" "$LOGFILE"
+
+elif [[ "$1" == "-d" && $# -eq 1 ]]; then
+    > "$LOGFILE"
+    echo "Log file cleared."
+
+elif [[ $# -gt 1 ]]; then
+    echo "Error: Incorrect usage. No arguments provided or too many arguments."
+    exit 1
+
+else
+    echo "Invalid option! Use -l to view recent entries or -d to clear the log file."
+    exit 1
+fi
